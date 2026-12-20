@@ -2,13 +2,73 @@
 <html class="no-js" lang="de" dir="ltr" prefix="og: http://ogp.me/ns#">
 
 <head>
+    
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seantis AG</title>
-    <meta name="description"
-        content="Seantis AG entwickelt Webapplikationen für die medizinische Forschung, die öffentliche Verwaltung sowie für die Aviatik.">
-    <meta property="og:description" content="Zu oft scheitern Softwareprojekte an starren Plänen und unrealistischen Annahmen. Bei Software ist der Projektumfang selten von Anfang an klar – Anforderungen ändern sich, Prioritäten verschieben sich. Darum setzen wir in der Softwareentwicklung auf Agile Methoden. So entsteht genau das, was unsere Kunden wirklich brauchen – Schritt für Schritt, transparent und zu planbaren Kosten.">
+    <meta name="color-scheme" content="light dark">
+    
+<script>
+(() => {
+    const key = 'seantis-theme';
+    const root = document.documentElement;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference = 'system';
+    let toggle, choice;
+
+    function apply(value) {
+        preference = value === 'dark' || value === 'light' ? value : 'system';
+        const dark = preference === 'system' ? system.matches : preference === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (toggle) {
+            toggle.setAttribute('aria-pressed', String(dark));
+            toggle.title = dark ? 'Hellen Modus aktivieren' : 'Dunklen Modus aktivieren';
+            choice.value = preference;
+        }
+    }
+
+    function restore() {
+        try {
+            apply(localStorage.getItem(key));
+        } catch {
+            apply(preference);
+        }
+    }
+
+    function choose(value) {
+        apply(value);
+        try {
+            if (value === 'system') localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+        } catch {
+            // The controls also work when the browser blocks storage.
+        }
+    }
+
+    restore();
+    document.addEventListener('DOMContentLoaded', () => {
+        toggle = document.querySelector('.theme-toggle');
+        choice = document.getElementById('theme-choice');
+        apply(preference);
+        toggle.addEventListener('click', () => choose(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+        choice.addEventListener('change', () => choose(choice.value));
+    });
+    system.addEventListener('change', () => apply(preference));
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) restore();
+    });
+})();
+</script>
+    <title>Agile Softwareentwicklung | Seantis AG</title>
+    <meta name="description" content="Zu Beginn eines Projekts ist der Umfang selten klar. In kurzen Entwicklungszyklen legen wir mit unseren Kunden fest, welche Funktionen als Nächstes entstehen.">
+    <meta property="og:description" content="Zu Beginn eines Projekts ist der Umfang selten klar. In kurzen Entwicklungszyklen legen wir mit unseren Kunden fest, welche Funktionen als Nächstes entstehen.">
+    
+    
+        <link rel="canonical" href="https://www.seantis.ch/softwareentwicklung/">
+    
     <meta property="og:site_name" content="seantis">
 <meta property="og:url" content="https://www.seantis.ch/softwareentwicklung/">
 <meta property="og:title" content="Agile Softwareentwicklung">
@@ -21,24 +81,35 @@
     <link rel="stylesheet" href="/static/css/foundation.min.css?h=883e6026">
     <link rel="stylesheet" href="/static/css/fira.css?h=bcd50a1c">
     <link rel="stylesheet" href="/static/css/fontawesome.min.css?h=20d2d431">
-    <link rel="stylesheet" href="/static/css/custom.css?h=75704da9">
+    <link rel="stylesheet" href="/static/css/custom.css?h=2928734f">
     <link rel="stylesheet" href="/static/css/aos.css?h=9a26a349" />
 
     <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
+    <link rel="stylesheet" href="/static/css/sidebar.css?h=9f6d8173">
+
 </head>
 
 <body class="model-page">
 
-    <div class="off-canvas position-left" id="offCanvas" data-off-canvas>
+    
+    
+
+    
+
+    <a href="#inhalt" class="skip-link" lang="de">Zum Inhalt</a>
+    <div lang="de" class="off-canvas position-left" id="offCanvas" data-off-canvas>
 
         <!-- Close button -->
-        <button class="close-button" aria-label="Close menu" type="button" data-close>
-            <span aria-hidden="true">&times;</span>
+        <button class="close-button" aria-label="Menü schliessen" type="button" data-close>
+            <svg class="lucide lucide-x" width="24" height="24" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#x"></use>
+    </svg>
         </button>
 
         <!-- Menu -->
-        <ul class="menu" data-dropdown-menu>
-            
+        <ul class="vertical menu">
             
             <li class=" "><a href="/portrait/">Über uns</a></li>
             
@@ -61,160 +132,254 @@
     </div>
 
     <div class="off-canvas-content" data-off-canvas-content>
-        <!-- <div class="announcement"><a href="/news/job-python-entwickler/">&rarr; Jobs: Full Stack Python-Entwickler(in) (60-100%)<i class="fab fa-python"></i></a></div> -->
-        <!-- <div class="announcement"><a href="/news/deep-learning-rheumatologie/">&rarr; Wissenschaftliche Publikation zur Anwendung von Deep Learning in der Rheumatologie <i class="far fa-newspaper"></i></a></div> -->
-        <!-- <div class="announcement"><a href="/news/covid-19/">&rarr; Studie zu COVID-19 für Rheumapatienten <i class="far fa-newspaper"></i></a></div> -->
-        <!-- <div class="announcement"><a href="/news/job-apprenticeship-application-developer/">👩‍💻 Lehrstelle als Informatiker (Fachrichtung Applikationsentwicklung) ab Sommer 2021 oder 2022</a></div> -->
-        <!-- <div class="announcement"><a href="/blog/nzz-hackback/">🛡Gastkommentar Cyber Security @NZZ #donthackback ⚔️</a></div>-->
-        <!-- <div class="announcement"><a href="/success-stories/aircraft-configurator-pilatus/">Digitaler Konfigurator für die Pilatus Flugzeugwerke 🛩</a></div>-->
-        <!-- <div class="announcement"><a href="/portrait/informationssicherheit-iso-27001/"> ISO 27001 zertifiziertes Informationssicherheits-Managementsystem 🛡</a></div>-->
-        <!-- <div class="announcement"><a href="/blog/publikationsportal-wahlen-open-source/"> Unser Praxisbeispiel in der Open Source Studie Schweiz 2021 🗳</a></div> -->
-        <!-- <div class="announcement"><a href="/blog/cybersecurity-resilienz-resignation/">🧀 Schweizer Käse statt Burgmauern für bessere Informationssicherheit 🏰</a></div> -->
-        <!-- <div class="announcement"><a href="/news/onegov-award-meggen/">Webportal Gemeinde Meggen gewinnt OneGov Award 2023</a></div>-->
-        <div class="announcement"><a href="/news/swisscom-seantis-partnerschaft/">Swisscom Trust Services und seantis besiegeln Partnerschaft</a></div>
-
-        <div data-sticky-container>
-            <div class="sticky" data-sticky data-sticky-on="small" data-margin-top="0">
-                <div class="title-bar" data-responsive-toggle="responsive-menu" data-hide-for="medium"
-                    style="display:none">
-                    <button type="button" class="menu-icon" data-toggle="offCanvas"></button>
-                    <div class="title-bar-title"> <a href="/">Home</a></div>
-                    <div class="title-bar-right contact"><a href="/contact/">Kontakt</a></div>
-                </div>
-
-                <div class="top" id="responsive-menu" style="display:none">
-                    <div class="grid-container">
-                        <div class="top-bar">
-                            <div class="top-bar-left">
-                                <ul class="menu hide-for-small-only">
-                                    <li><a href="/">Home</a></li>
-                                </ul>
-                            </div>
-                            <div class="top-bar-right">
-                                <ul class="menu" data-dropdown-menu>
-                                    
-                                    <li class=" "><a
-                                            href="/portrait/">Über uns</a></li>
-                                    
-                                    <li class=" active"><a
-                                            href="/softwareentwicklung/">Softwareentwicklung</a></li>
-                                    
-                                    <li class=" "><a
-                                            href="/services/">Services</a></li>
-                                    
-                                    <li class=" "><a
-                                            href="/success-stories/">Erfolgsgeschichten</a></li>
-                                    
-                                    <li class=" "><a
-                                            href="/news/">News</a></li>
-                                    
-                                    <li class=" "><a
-                                            href="/careers/">Jobs</a></li>
-                                    
-                                    <li class=" "><a
-                                            href="/blog/">Blog</a></li>
-                                    
-                                    <li class="contact "><a
-                                            href="/contact/">Kontakt</a></li>
-                                    
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="grid-container">
-            <div class="header">
-                <div class="top-bar">
-                    <div class="top-bar-left">
-                        <a href="/"><img id="logo" src="/static/img/logo.svg"
-                                alt="Zur Startseite" /></a>
-                    </div>
-                    <div class="top-bar-right">
-                        <form action="/search/">
-                            <div class="input-group show-for-medium">
-                                <input class="input-group-field" type="search" name="q" id="tipue_search_input">
-                                <div class="input-group-button">
-                                    <input type="submit" class="button" value="Suche">
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+        <header class="site-header" lang="de">
+            <nav class="grid-container site-nav" aria-label="Hauptnavigation">
+                <a class="nav-home" href="/" aria-label="Home" >
+                    <svg class="lucide lucide-house" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#house"></use>
+    </svg>
+                </a>
+                
         
+            <a class="nav-link " href="/portrait/"
+                >
+                
+                Über uns
+            </a>
+        
+            <a class="nav-link " href="/softwareentwicklung/"
+                aria-current="true">
+                
+                Softwareentwicklung
+            </a>
+        
+            <a class="nav-link " href="/services/"
+                >
+                
+                Services
+            </a>
+        
+            <a class="nav-link " href="/success-stories/"
+                >
+                
+                Erfolgsgeschichten
+            </a>
+        
+    
+                <div class="nav-extra">
+                    <button class="theme-toggle" type="button" aria-label="Dunkler Modus" aria-pressed="false">
+                        <svg class="lucide lucide-moon" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#moon"></use>
+    </svg>
+                        <svg class="lucide lucide-sun" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#sun"></use>
+    </svg>
+                    </button>
+                    
+        
+            <a class="nav-link " href="/news/"
+                >
+                
+                News
+            </a>
+        
+            <a class="nav-link " href="/careers/"
+                >
+                
+                Jobs
+            </a>
+        
+            <a class="nav-link " href="/blog/"
+                >
+                
+                Blog
+            </a>
+        
+            <a class="nav-link contact" href="/contact/"
+                >
+                <svg class="lucide lucide-user-round" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#user-round"></use>
+    </svg>
+                Kontakt
+            </a>
+        
+    
+                </div>
+                <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
+                    aria-label="Menü öffnen">
+                    <svg class="lucide lucide-menu" width="26" height="26" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#menu"></use>
+    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="brand" lang="de">
+            <div class="grid-container">
+                
+                <a class="brand-logo" href="/" style="--logo: url('/static/img/logo.svg?h=13e2ad85')">
+                    <img src="/static/img/logo.svg?h=13e2ad85" alt="Seantis – Startseite" width="226" height="65">
+                </a>
+                <div class="site-search">
+                    <button type="button" class="search-toggle" aria-label="Suche" aria-controls="search-form"
+                        aria-expanded="false">
+                        <svg class="lucide lucide-search" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#search"></use>
+    </svg>
+                    </button>
+                    <form id="search-form" action="/search/" role="search">
+                        <input type="search" name="q" id="tipue_search_input" aria-label="Suchbegriff">
+                        <button type="submit" class="button"><svg class="lucide lucide-search" width="17" height="17" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#search"></use>
+    </svg> Suchen</button>
+                    </form>
+                </div>
+            </div>
+        </div>
 
-    <div class="head">
+        <div class="site-content">
+            
+                <div class="head page-intro" id="inhalt" tabindex="-1">
         <div class="grid-container">
             <div class="grid-x grid-padding-x">
-                <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                    <h1>Agile Softwareentwicklung</h1>
-                    <p class="lead">Zu oft scheitern Softwareprojekte an starren Plänen und unrealistischen Annahmen. Bei Software ist der Projektumfang selten von Anfang an klar – Anforderungen ändern sich, Prioritäten verschieben sich. Darum setzen wir in der Softwareentwicklung auf Agile Methoden. So entsteht genau das, was unsere Kunden wirklich brauchen – Schritt für Schritt, transparent und zu planbaren Kosten.</p>
+                <div class="cell">
+                    
+                        <p class="page-label">
+                            Agile Softwareentwicklung
+                            
+                        </p>
+                    
+                    <h1>Planbare Kosten bei wechselnden Anforderungen</h1>
+                    
+                        <p class="lead">Zu Beginn eines Projekts ist der Umfang selten klar. In kurzen Entwicklungszyklen legen wir mit unseren Kunden fest, welche Funktionen als Nächstes entstehen.</p>
+                    
+                    
                 </div>
             </div>
         </div>
     </div>
 
-    
-    
-    
+            
 
-    <div class="grid-container">
-        <div class="grid-x grid-padding-x" data-aos="fade-up">
-            <div class="large-12 cell">
-                <div class="dotted">
-                    <img class="full" src="/softwareentwicklung/mood.jpg" alt="seantis">
-                </div>
-            </div>
+            
+    
+    <main class="main-content">
+        <div class="grid-container sidebar-layout">
+            
+            
+                
+    <figure class="page-figure page-text" data-aos="fade-up">
+        <div class="dotted">
+            
+                <img src="/softwareentwicklung/mood@800.jpg" alt="Ein Git-Diagramm zeigt, wie Änderungen in getrennten Zweigen entwickelt und wieder zusammengeführt werden." width="800" height="454"
+        srcset="/softwareentwicklung/mood@400.jpg 400w, /softwareentwicklung/mood@800.jpg 800w, /softwareentwicklung/mood@1440.jpg 1440w"
+        sizes="(max-width: 48em) calc(100vw - 40px), 696px"
+        loading="eager">
+            
         </div>
-    </div>
-    
-    
+        
+    </figure>
 
+            
+            
+                
+    <aside class="side-panel topic-panel" aria-label="Themen und Kontakt">
+        <nav aria-labelledby="topics-title">
+            <h2 id="topics-title">Auf dieser Seite</h2>
+            
+                <a href="#eisernes-dreieck"><span>Das Eiserne Dreieck</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#komplexitaet"><span>Komplexität von Softwareprojekten</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#mvp"><span>Minimum Viable Product (MVP)</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#iterationen"><span>Iterationen als Kostendach</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#funktionierende-software"><span>Funktionierende Software</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#transparenz-und-qualitaet"><span>Transparenz und Qualität</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#literatur"><span>Literaturverzeichnis</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
+            
+        </nav>
+        <div class="topic-contact">
+            <h3>Kontakt</h3>
+            
+    <address>
+        <a href="mailto:info@seantis.ch?subject=Anfrage%20%E2%80%93%20Agile%20Softwareentwicklung">
+            <svg class="lucide lucide-mail" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#mail"></use>
+    </svg>info@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            <svg class="lucide lucide-phone" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#phone"></use>
+    </svg>+41 41 511 22 50
+        </a>
+    </address>
 
+        </div>
+    </aside>
 
-    <div class="grid-container">
-        <div class="grid-x grid-margin-x">
-            <div class="large-7 large-offset-1 medium-9 medium-offset-1 cell">
-                <div class="main-content">
-                    <h2>Das Eiserne Dreieck</h2>
-<p>Im klassischen Projektmanagement wird das Eiserne Dreieck als Verhältnis zwischen Zeit, Kosten und Umfang (bzw. Qualität) beschrieben: Ein Projekt erreicht nur dann seine Ziele, wenn diese drei Grössen im Gleichgewicht gehalten werden. Wer am Umfang festhält, muss mehr Zeit oder Geld investieren; wer Budget und Termine hart setzt, muss beim Umfang flexibel sein.</p>
+            
+            <div class="page-text">
+                <h2 id="eisernes-dreieck" tabindex="-1">Das Eiserne Dreieck</h2><p>Im klassischen Projektmanagement wird das Eiserne Dreieck als Verhältnis zwischen Zeit, Kosten und Umfang (bzw. Qualität) beschrieben: Ein Projekt erreicht nur dann seine Ziele, wenn diese drei Grössen im Gleichgewicht gehalten werden. Wer am Umfang festhält, muss mehr Zeit oder Geld investieren; wer Budget und Termine hart setzt, muss beim Umfang flexibel sein.</p>
 <p>Das Problem bei der Entwicklung von Software: Der Projektumfang ist nie wirklich fix, sondern ändert sich aufgrund sich verändernder Anforderungen laufend und sprengt so den ursprünglichen Termin- und Kostenrahmen.</p>
-<h2>Komplexität von Softwareprojekten</h2>
-<p>Softwareentwicklung ist schwer planbar und lässt sich durch das Hinzufügen zusätzlicher Ressourcen nicht einfach skalieren. Einer der klassischen Aufsätze zur Softwareentwicklung von Frederick P. Brooks («The Mythical Man-Month») zeigt, dass mehr Personal nicht zwangsläufig zu einer schnelleren Projektabwicklung führt. Im Gegenteil: Zusätzliche Mitarbeitende können den Fortschritt sogar verlangsamen, da der Kommunikationsaufwand steigt und Einarbeitung notwendig ist («Adding manpower to a late software project makes it later»). Brooks verdeutlicht, dass Zeit und Aufwand nicht beliebig skalierbar sind – der Projektzeitrahmen lässt sich also nicht einfach durch mehr Ressourcen verkürzen. Deshalb ist es sinnvoll, Zeit und Kosten zu fixieren und den Umfang flexibel zu halten.</p>
+<h2 id="komplexitaet" tabindex="-1">Komplexität von Softwareprojekten</h2><p>Softwareentwicklung ist schwer planbar und lässt sich durch das Hinzufügen zusätzlicher Ressourcen nicht einfach skalieren. Einer der klassischen Aufsätze zur Softwareentwicklung von Frederick P. Brooks («The Mythical Man-Month») zeigt, dass mehr Personal nicht zwangsläufig zu einer schnelleren Projektabwicklung führt. Im Gegenteil: Zusätzliche Mitarbeitende können den Fortschritt sogar verlangsamen, da der Kommunikationsaufwand steigt und Einarbeitung notwendig ist («Adding manpower to a late software project makes it later»). Brooks verdeutlicht, dass Zeit und Aufwand nicht beliebig skalierbar sind – der Projektzeitrahmen lässt sich also nicht einfach durch mehr Ressourcen verkürzen. Deshalb ist es sinnvoll, Zeit und Kosten zu fixieren und den Umfang flexibel zu halten.</p>
 <p><strong>Darum stellen wir das klassische Eiserne Dreieck für Softwareprojekte vom Kopf auf die Füsse: Nicht mehr der Umfang – und somit die Funktionen der zu entwickelnden Software – wird als fix gegeben betrachtet, sondern die Projektdauer sowie der Kostenrahmen. Der Umfang bleibt sehr bewusst flexibel.</strong></p>
-<h2>Minimum Viable Product (MVP)</h2>
-<p>Statt zu Beginn alles perfekt planen zu wollen, beginnen wir bei Seantis mit einem <a href="/startup">Minimum Viable Product (MVP)</a>. Ein MVP ist die erste Entwicklungsstufe eines Produkts, die unter realistischen Bedingungen beim Kunden getestet werden kann; nur Funktionen, die zum eigentlichen Zweck unbedingt nötig sind, werden implementiert. Diese kleinste lieferbare Produktversion ermöglicht es, in kurzer Zeit Feedback zu sammeln und Ressourcen sparam einzusetzen.</p>
+<h2 id="mvp" tabindex="-1">Minimum Viable Product (MVP)</h2><p>Statt zu Beginn alles perfekt planen zu wollen, beginnen wir bei Seantis mit einem <a href="/startup">Minimum Viable Product (MVP)</a>. Ein MVP ist die erste Entwicklungsstufe eines Produkts, die unter realistischen Bedingungen beim Kunden getestet werden kann; nur Funktionen, die zum eigentlichen Zweck unbedingt nötig sind, werden implementiert. Diese kleinste lieferbare Produktversion ermöglicht es, in kurzer Zeit Feedback zu sammeln und Ressourcen sparam einzusetzen.</p>
 <p>Der Ansatz ist kostengünstig und risikoarm, solange das MVP noch das zugrunde liegende Geschäftsmodell bzw. den abzubildenden Kernprozess repräsentiert. Das MVP wird entwickelt, um eine  IT-Implementierung oder Innovationen zu testen; durch den fokussierten Funktionsumfang sinkt das Risiko von Fehlentwicklungen und der Aufwand bleibt überschaubar.</p>
-<h2>Iterationen als Kostendach</h2>
-<p>Nachdem das MVP ausgeliefert und getestet worden ist, arbeiten wir in kurzen Entwicklungszyklen (Cycles) von typischerweise 10 Tagen Dauer. Dies entspricht den Prinzipien der Agilen Softwareentwicklung: Funktionierende Software regelmässig und möglichst in kurzen Zeitabständen auszuliefern. So schaffen wir früh messbaren Nutzen und können flexibel auf neue Anforderungen reagieren.</p>
+<h2 id="iterationen" tabindex="-1">Iterationen als Kostendach</h2><p>Nachdem das MVP ausgeliefert und getestet worden ist, arbeiten wir in kurzen Entwicklungszyklen (Cycles) von typischerweise 10 Tagen Dauer. Dies entspricht den Prinzipien der Agilen Softwareentwicklung: Funktionierende Software regelmässig und möglichst in kurzen Zeitabständen auszuliefern. So schaffen wir früh messbaren Nutzen und können flexibel auf neue Anforderungen reagieren.</p>
 <p>Jeder Cycle funktioniert dabei als Kostendach. Das Kostendach definiert eine Kostenobergrenze. Dieses Modell sichert primär die Auftraggeberseite ab. Wir kombinieren den Ansatz eines Kostendachs mit agilen Prinzipien: Für jeden Entwicklungszyklus vereinbaren wir ein Budget und eine feste Dauer. Der zu entwicklende Funktionsumfang wird zu Beginn jedes Zyklus gemeinsam mit dem Kunden definiert.</p>
 <p>Was bis zum Zyklusende nicht abgeschlossen werden kann, wandert in den nächsten Zyklus – der Umfang bleibt flexibel und Anpassungen möglich, Zeit und Kosten aber sind begrenzt.</p>
-<h2>Funktionierende Software</h2>
-<p>Agile Methoden fordern, dass funktionierende Software das wichtigste Fortschrittsmass ist. In unseren Entwicklungszyklen stellen wir sicher, dass das Team am Ende jeder Iteration eine lauffähige Version liefert, die die vereinbarten Funktionen erweitert oder verbessert. Durch die kontinuierliche Integration und automatische Tests wird die Software nach jedem Zyklus produktiv einsetzbar. Fehler oder Qualitätsprobleme bleiben dank dieser kurzen Feedbackschleifen klein und sind schnell korrigierbar.</p>
-<h2>Transparenz und Qualität</h2>
-<p>Das Eiserne Dreieck zeigt, dass Projekte nur erfolgreich sind, wenn Zeit, Kosten und Umfang zusammenpassen. Seantis adressiert diese Herausforderung mit agiler Softwareentwicklung: Wir starten mit einem MVP, um das Risiko gering zu halten und schnell echten Nutzen zu schaffen. Anschliessend entwickeln wir die Software in kurzen Iterationen, die als Kostendach fungieren und unseren Kunden klare Budgets geben. Jede Iteration liefert funktionierende Software und ermöglicht Feedback, sodass Umfang und Prioritäten flexibel angepasst werden können. Mit diesem Ansatz schaffen wir Transparenz und Vertrauen: Unsere Kunden wissen, dass Zeit und Geld gut investiert sind, und unser Team kann sich auf das Wesentliche konzentrieren – die Unterstützung unserer Kunden mit qualitativ hochwertiger Software.</p>
-<div class="direct-contact" style="margin-top: 3em">
-                        <div class="grid-x grid-margin-x">
-                            <div class="large-6 medium-6 small-7 cell">
-                                <h3>Ansprechpartner</h3>
-                                <h5>Fabian Reinhard</h5>
-                                <p>Solution Architect</p>
-                                <p><i class="far fa-envelope"></i> <a href="mailto:fabian.reinhard@seantis.ch">fabian.reinhard@seantis.ch</a><br />
-                                <i class="fas fa-phone"></i> +41 41 511 22 50</p>
-                            </div>
-                            <div class="large-6 medium-6 small-5 cell">
-                                <div class="dotted">
-                                    <img class="full" src="../static/img/team/Fabian-Reinhard.jpg" alt="Fabian Reinhard">
-                                </div>
-                            </div>
-                        </div>
-                    </div><h3>Literaturverzeichnis</h3>
-<ul>
+<h2 id="funktionierende-software" tabindex="-1">Funktionierende Software</h2><p>Agile Methoden fordern, dass funktionierende Software das wichtigste Fortschrittsmass ist. In unseren Entwicklungszyklen stellen wir sicher, dass das Team am Ende jeder Iteration eine lauffähige Version liefert, die die vereinbarten Funktionen erweitert oder verbessert. Durch die kontinuierliche Integration und automatische Tests wird die Software nach jedem Zyklus produktiv einsetzbar. Fehler oder Qualitätsprobleme bleiben dank dieser kurzen Feedbackschleifen klein und sind schnell korrigierbar.</p>
+<h2 id="transparenz-und-qualitaet" tabindex="-1">Transparenz und Qualität</h2><p>Das Eiserne Dreieck zeigt, dass Projekte nur erfolgreich sind, wenn Zeit, Kosten und Umfang zusammenpassen. Seantis adressiert diese Herausforderung mit agiler Softwareentwicklung: Wir starten mit einem MVP, um das Risiko gering zu halten und schnell echten Nutzen zu schaffen. Anschliessend entwickeln wir die Software in kurzen Iterationen, die als Kostendach fungieren und unseren Kunden klare Budgets geben. Jede Iteration liefert funktionierende Software und ermöglicht Feedback, sodass Umfang und Prioritäten flexibel angepasst werden können. Mit diesem Ansatz schaffen wir Transparenz und Vertrauen: Unsere Kunden wissen, dass Zeit und Geld gut investiert sind, und unser Team kann sich auf das Wesentliche konzentrieren – die Unterstützung unserer Kunden mit qualitativ hochwertiger Software.</p>
+<h3 id="literatur" tabindex="-1">Literaturverzeichnis</h3><ul>
 <li>Robert C. Martin (2019): Clean Agile: Back to Basics</li>
 <li>Robert C. Martin (2017): Clean Architecture: A Craftsman's Guide to Software Structure and Design</li>
 <li>Robert C. Martin (2011): The Clean Coder: A Code of Conduct for Professional Programmers</li>
@@ -231,82 +396,103 @@
 <li>Martin Fowler (2018): Refactoring: Improving the Design of Existing Code</li>
 </ul>
 
-                    
-                </div>
             </div>
         </div>
+        
+    
 
-    </div>
+    </main>
 
+        </div>
 
+        
+    <footer lang="de">
+        <div class="grid-container">
+            <div class="footer-content">
+                <div>
+                    <h2>Seantis AG</h2>
+                    <p>Pilatusstrasse 3, 6003 Luzern</p>
+                    
+    <address>
+        <a href="mailto:info@seantis.ch">
+            <svg class="lucide lucide-mail" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#mail"></use>
+    </svg>info@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            <svg class="lucide lucide-phone" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#phone"></use>
+    </svg>+41 41 511 22 50
+        </a>
+    </address>
 
-        <footer>
-            <div class="grid-container">
-                <div class="grid-x grid-padding-x">
-                    <div class="large-8 medium-8 cell">
-                        <h4>Building data-driven web applications with an open-source toolset and an agile mindset</h4>
-                        <p>Wir entwickeln qualitativ hochstehende Software. Dazu setzen wir auf die besten Open Source
-                            Entwickler-Tools und arbeiten gemäss Agiler Methodik.</p>
-                        <a href="http://www.swissmadesoftware.org">
-                            <img id="swissmadesoftware" src="/static/img/swissmadesoftware.png"
-                                alt="Swiss made software" />
-                        </a>
-                        <div class="bosw">
-                            <a href="https://www.bestofswissweb.ch">
-                                <img src="/static/img/bosw-2019.png" alt="Best of Swiss Web 2019" />
-                                <img src="/static/img/bosw-2016.svg" alt="Best of Swiss Web 2016" />
-                            </a>
-                            <a href="https://www.berufsbildungplus.ch">
-                                <img src="/static/img/vignette-sbfi.png" alt="Lehrbetrieb" />
-                            </a>
-                            <a href="/portrait/informationssicherheit-iso-27001/">
-                                <img src="/static/img/attesta-iso-label-EN-27001-white.png"
-                                    alt="ISO/IEC 27001:2022" />
-                            </a>
-                        </div>
-                    </div>
-                    <div class="large-4 medium-4 cell">
-                        <h5>Cloud Platform</h5>
-                        <ul>
-                            <li><a href="http://www.healthdata.ai">HealthData.ai</a></li>
-                            <li><a href="https://admin.digital">OneGov Cloud</a></li>
-                            <li><a href="http://www.mycontrol.aero">myControl.aero</a></li>
-                        </ul>
-                        <a class="button" href="/contact/">Kontakt</a>
-                    </div>
                 </div>
-
-                <div class="grid-x grid-padding-x">
-                    <div class="large-12 cell">
-                        <div id="copyright">© 2005 - 2026 by Seantis AG | Lektor powered &
-                            built with Python | <a href="/datenschutzerklaerung/">Datenschutzerklärung</a></div>
-                    </div>
+                <nav aria-label="Cloud-Plattformen">
+                    <h2>Cloud-Plattformen</h2>
+                    <a href="http://www.healthdata.ai">HealthData.ai</a>
+                    <a href="https://admin.digital">OneGov Cloud</a>
+                    <a href="http://www.mycontrol.aero">myControl.aero</a>
+                </nav>
+                <div class="footer-badges">
+                    <a href="http://www.swissmadesoftware.org">
+                        <img src="/static/img/swissmadesoftware@380.png" alt="Swiss made software" id="swissmadesoftware" width="380" height="89"
+        srcset="/static/img/swissmadesoftware@190.png 190w, /static/img/swissmadesoftware@380.png 380w, /static/img/swissmadesoftware@570.png 570w"
+        sizes="190px"
+        loading="lazy">
+                    </a>
+                    <a href="https://www.berufsbildungplus.ch">
+                        <img src="/static/img/vignette-sbfi@160.png" alt="Lehrbetrieb" width="160" height="160"
+        srcset="/static/img/vignette-sbfi@80.png 80w, /static/img/vignette-sbfi@160.png 160w, /static/img/vignette-sbfi@240.png 240w"
+        sizes="76px"
+        loading="lazy">
+                    </a>
+                    <a href="/portrait/informationssicherheit-iso-27001/">
+                        <img src="/static/img/attesta-iso-label-EN-27001-white@160.png" alt="ISO/IEC 27001:2022" width="160" height="160"
+        srcset="/static/img/attesta-iso-label-EN-27001-white@80.png 80w, /static/img/attesta-iso-label-EN-27001-white@160.png 160w, /static/img/attesta-iso-label-EN-27001-white@240.png 240w"
+        sizes="76px"
+        loading="lazy">
+                    </a>
                 </div>
-
             </div>
-        </footer>
+            <div id="copyright">
+                <span>© 2005–2026 Seantis AG</span>
+                <a href="/contact/">So erreichen Sie uns</a>
+                <a href="/datenschutzerklaerung/">Datenschutzerklärung</a>
+                <label class="theme-choice">
+                    Farbschema
+                    <select id="theme-choice">
+                        <option value="system">Automatisch</option>
+                        <option value="light">Hell</option>
+                        <option value="dark">Dunkel</option>
+                    </select>
+                    <svg class="lucide lucide-chevron-down" width="16" height="16" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#chevron-down"></use>
+    </svg>
+                </label>
+            </div>
+        </div>
+    </footer>
+
     </div>
 
     <script src="/static/js/jquery.min.js?h=ee48592d"></script>
 
     <script src="/static/js/aos.js?h=e38950c1"></script>
     <script>
-        AOS.init();
+        AOS.init({ disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
     </script>
 
     <script src="/static/js/what-input.min.js?h=d37c555d"></script>
     <script src="/static/js/foundation.min.js?h=507bf6ca"></script>
-    <script src="/static/js/tipuesearch_set.js?h=51d521ed"></script>
-    <script src="/static/js/tipuesearch.min.js?h=bd976a7c"></script>
-    <script src="/static/js/app.js?h=a7d8dbf4"></script>
+    <script src="/static/js/app.js?h=e4906acf"></script>
 
     <script>
-        $(document).foundation();
-
-        $(function () {
-            $(".storybox-" + (new Date().getTime() % 4 + 1)).css("display", "block");
-        });
-
          
     </script>
 

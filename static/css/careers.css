@@ -1,0 +1,18 @@
+.application-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .625rem;
+    max-width: 100%;
+    padding: .8rem 1.25rem;
+    border-radius: 2rem;
+    background: var(--blue);
+    color: var(--on-blue);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.application-link:is(:hover, :focus-visible) {
+    background: var(--action-hover);
+    color: var(--on-blue);
+}

@@ -1,0 +1,588 @@
+/* Grid rows keep the slide height stable. Foundation columns align the panel. */
+.features {
+    --panel-padding: clamp(1.5rem, 2.35vw, 2.125rem);
+    display: grid;
+    grid-template-rows: minmax(1.5rem, 1fr) auto auto;
+}
+
+.feature-slides,
+.feature {
+    display: grid;
+    grid-area: 1 / 1 / -1;
+    grid-template-rows: subgrid;
+}
+
+.feature[aria-hidden="true"] {
+    visibility: hidden;
+}
+
+.feature img {
+    grid-area: 1 / 1 / -1;
+    align-self: start;
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Retain enough height for the aircraft on wide displays. */
+    max-height: max(24vw, clamp(20.5rem, 28vw, 25rem));
+    object-fit: cover;
+    object-position: center 25%;
+    /* Leave room for the bottom of the panel below the photo. */
+    margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.feature[aria-hidden="true"] img {
+    display: none;
+}
+
+.feature-row {
+    grid-area: 2 / 1;
+    display: grid;
+    width: 100%;
+}
+
+.features > .feature-row {
+    grid-row: 3;
+}
+
+.feature-caption,
+.feature-controls:not([hidden]) {
+    background: var(--panel-blue);
+    color: white;
+    padding: var(--panel-padding);
+}
+
+.feature-caption {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+}
+
+.feature h2 {
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    line-height: 1.12;
+    letter-spacing: -.03em;
+    margin: 0;
+}
+
+.feature h2 span,
+.section-intro h1 span {
+    display: block;
+    font-weight: 300;
+}
+
+.feature p {
+    font-size: clamp(1rem, 1.35vw, 1.1rem);
+    line-height: 1.45;
+    hyphens: manual;
+    margin-bottom: .85rem;
+}
+
+.feature a {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    color: var(--sky);
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.feature a:hover {
+    color: white;
+}
+
+.feature-controls:not([hidden]) {
+    --slider-hover-bg: transparent;
+    --slider-hover-color: var(--sky);
+    padding-top: 0;
+    font-variant-numeric: tabular-nums;
+    font-size: .875rem;
+}
+
+.feature-controls button {
+    color: white;
+    border: 1px solid rgba(255, 255, 255, .65);
+}
+
+.feature-controls button:hover {
+    border-color: var(--sky);
+    color: var(--sky);
+}
+
+.feature-count {
+    margin-inline-end: auto;
+}
+
+.feature-track {
+    width: 4rem;
+    background: rgba(255, 255, 255, .35);
+}
+
+.feature-track::before {
+    background: var(--sky);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .feature[aria-hidden="false"] h2,
+    .feature[aria-hidden="false"] p,
+    .feature[aria-hidden="false"] a {
+        animation: feature-in .3s ease;
+    }
+
+    @keyframes feature-in {
+        from { opacity: 0; }
+    }
+}
+
+@media screen and (max-width: 60em) {
+    .features {
+        --panel-padding: 1.25rem;
+    }
+
+    .feature-caption {
+        gap: .75rem;
+    }
+
+    .feature h2 {
+        font-size: clamp(1.4rem, 3.125vw, 1.6rem);
+    }
+}
+
+@media screen and (max-width: 39.9375em) {
+    .features {
+        grid-template-rows: auto auto auto;
+    }
+
+    .feature img {
+        grid-area: 1 / 1;
+        margin-bottom: 0;
+    }
+
+    .feature > .feature-row {
+        margin-top: -5vw;
+    }
+
+    .feature h2 {
+        font-size: clamp(1.4rem, 6.25vw, 2rem);
+    }
+}
+
+/* Homepage sections */
+.section-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6%;
+    padding: clamp(3.5rem, 6vw, 5.75rem) 0 3rem;
+}
+
+.section-intro.about {
+    padding-top: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.section-intro .section-label {
+    display: flex;
+    gap: .75rem;
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: 1.1rem;
+}
+
+.section-label svg {
+    flex: 0 0 31px;
+    height: 1lh;
+}
+
+@media screen {
+    [data-theme="dark"] .section-label circle:first-child { fill: #287fc2; }
+    [data-theme="dark"] .section-label circle:nth-child(2) { fill: #41b6e6; }
+    [data-theme="dark"] .section-label circle:last-child { fill: var(--sky); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .section-label.aos-init:not(.aos-animate) circle {
+        opacity: 0;
+    }
+
+    .section-label.aos-animate circle {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: reveal-dot .32s ease-out backwards;
+    }
+
+    .section-label.aos-animate circle:nth-child(2) {
+        animation-delay: .09s;
+    }
+
+    .section-label.aos-animate circle:nth-child(3) {
+        animation-delay: .18s;
+    }
+
+    @keyframes reveal-dot {
+        from {
+            opacity: 0;
+            transform: translateY(3px) scale(.6);
+        }
+    }
+}
+
+.section-intro h1,
+.section-intro h2 {
+    font-size: clamp(2rem, 3.5vw, 3.15rem);
+    line-height: 1.09;
+    letter-spacing: -.04em;
+    margin: 0;
+}
+
+.section-intro h1 {
+    font-size: clamp(2.5rem, 4.6vw, 4rem);
+}
+
+.section-intro h1 span {
+    color: var(--blue);
+}
+
+.section-intro > div + div {
+    padding-top: 2.35rem;
+    color: var(--copy);
+    hyphens: manual;
+}
+
+.section-intro p:last-child {
+    margin: 0;
+}
+
+#solutions {
+    background-color: var(--mist);
+    padding-block: 1.875rem;
+}
+
+#solutions .grid-x {
+    row-gap: 1.875rem;
+}
+
+#solutions .card {
+    margin-bottom: 0;
+    padding: 2.5rem clamp(1rem, 3vw, 3rem);
+    text-align: center;
+}
+
+#solutions .cell > a {
+    display: flex;
+    height: 100%;
+}
+
+#solutions .card img {
+    height: 3rem;
+    object-fit: contain;
+}
+
+#solutions .card-section {
+    margin-top: 1.75rem;
+    border-top: 1px solid rgba(255, 255, 255, .35);
+    padding: 1.5rem 0 0;
+}
+
+#solutions .h5 {
+    letter-spacing: -.025em;
+    margin-bottom: 0;
+    font-size: 1.125rem;
+    font-weight: 400;
+}
+
+#healthdata .card {
+    background: var(--panel-blue) url('../img/health-data.png') 25% 12.5% / cover;
+}
+
+#admindigital .card {
+    background: var(--panel-blue) url('../img/admin-digital.png') 80% center / cover;
+}
+
+#mycontrol .card {
+    background: var(--panel-blue) url('../img/mycontrol.png') 15% center / cover;
+}
+
+#solutions .listing {
+    margin-bottom: 0;
+}
+
+/* Customer logos */
+#customers {
+    background: var(--mist);
+    margin-top: 4rem;
+    padding-bottom: 3.5rem;
+}
+
+.customer-logos,
+.customer-page {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem 1.875rem;
+}
+
+.customer-logos.is-paged {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.customer-logos::-webkit-scrollbar {
+    display: none;
+}
+
+.customer-page {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.customer-logos a {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    height: 7.5rem;
+    padding: 1rem;
+    background: white;
+}
+
+.customer-logos a:hover {
+    box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.customer-logos a:focus-visible {
+    outline-offset: -3px;
+}
+
+#customers img {
+    max-height: 4.25rem;
+    max-width: 100%;
+    width: 11rem;
+    object-fit: contain;
+}
+
+.customer-tools {
+    margin-top: 1.75rem;
+}
+
+@media screen {
+    [data-theme="dark"] .customer-logos a {
+        background: #b8c8d7;
+        isolation: isolate;
+    }
+
+    /* Blend white backgrounds into the tile while keeping pale lettering visible. */
+    [data-theme="dark"] .customer-logos img {
+        mix-blend-mode: multiply;
+    }
+
+    [data-theme="dark"] .customer-logos a:is(:hover, :focus-visible) {
+        background: #d6e1eb;
+        box-shadow: none;
+    }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    [data-theme="dark"] .customer-logos a {
+        transition: background-color .18s ease;
+    }
+}
+
+@media screen and (max-width: 63.9375em) {
+    .customer-logos,
+    .customer-page {
+        column-gap: 1.25rem;
+    }
+
+    .customer-logos a {
+        height: 6.5rem;
+        padding: .85rem;
+    }
+}
+
+@media screen and (max-width: 39.9375em) {
+    #customers {
+        padding-bottom: 2rem;
+    }
+
+    .customer-logos,
+    .customer-page {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .875rem;
+    }
+
+    .customer-logos a {
+        height: 5.75rem;
+    }
+
+    .customer-tools {
+        margin-top: 1.25rem;
+    }
+}
+
+/* Selected success stories */
+#erfolgsgeschichten {
+    padding-block: clamp(2.5rem, 4.3vw, 4rem) clamp(3rem, 5vw, 4.75rem);
+}
+
+#erfolgsgeschichten .section-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0 0 clamp(1.6rem, 3vw, 2.5rem);
+}
+
+#erfolgsgeschichten .section-label {
+    margin-bottom: .8rem;
+}
+
+#erfolgsgeschichten .grid-x {
+    row-gap: 2rem;
+}
+
+.story {
+    display: block;
+}
+
+.story img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.65rem;
+}
+
+.story-label {
+    margin: 0 0 .65rem;
+    font-size: .825rem;
+    line-height: 1.45;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.story-label span {
+    color: var(--blue);
+}
+
+.story h3 {
+    color: var(--ink);
+    font-size: clamp(1.6rem, 2.25vw, 2.1rem);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    text-wrap: pretty;
+    margin: 0 0 .8rem;
+}
+
+.story h3 span {
+    display: block;
+}
+
+.story-summary {
+    color: var(--copy);
+    font-size: 1.08rem;
+    line-height: 1.5;
+    max-width: 56ch;
+    margin: 0 0 .85rem;
+}
+
+.story-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: var(--blue);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.story:hover .story-link {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+
+.more-stories {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.75rem;
+}
+
+.more-stories .story {
+    border-top: 1px solid var(--line);
+    padding-top: 1.6rem;
+}
+
+@media screen and (min-width: 64em) {
+    .grid-padding-x > .more-stories {
+        padding-left: clamp(2rem, 3.5vw, 4rem);
+    }
+}
+
+@media screen and (min-width: 40em) and (max-width: 63.9375em) {
+    .more-stories {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.875rem;
+    }
+}
+
+@media screen and (max-width: 39.9375em) {
+    #erfolgsgeschichten .section-intro {
+        padding-bottom: 1.5rem;
+    }
+
+    #erfolgsgeschichten h2 {
+        font-size: clamp(1.55rem, 8.4vw, 2.25rem);
+    }
+
+    .story img {
+        margin-bottom: 1.25rem;
+    }
+
+    .story-label {
+        letter-spacing: .05em;
+        font-size: .76rem;
+    }
+}
+
+#award {
+    padding-top: 0;
+}
+
+@media screen and (max-width: 55em) {
+    .section-intro {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .section-intro > div + div {
+        padding: 0;
+    }
+}
+
+@media screen and (max-width: 45em) {
+    .section-intro {
+        padding-block: 3rem 2rem;
+    }
+
+    .section-intro h1 {
+        font-size: clamp(2rem, 11vw, 3rem);
+    }
+
+    .section-intro h2 {
+        font-size: min(9vw, 2rem);
+    }
+
+    #customers .card {
+        height: 6rem;
+    }
+}

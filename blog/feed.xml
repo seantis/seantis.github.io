@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Blog Feed</title><link href="https://www.seantis.ch/blog/" rel="alternate"/><link href="https://www.seantis.ch/blog/feed.xml" rel="self"/><id>urn:uuid:4210e351-ad17-3131-ab0c-e12f9d2e3869</id><updated>2026-10-28T00:00:00Z</updated><author><name/></author><subtitle>Trends und Expertise. Was uns betrifft und wie wir darüber denken.</subtitle><entry><title>Ist das noch das Original? Nachvollziehbarkeit in der digitalen Planauflage</title><link href="https://www.seantis.ch/blog/nachvollziehbarkeit-planauflage/" rel="alternate"/><updated>2026-10-28T00:00:00Z</updated><author><name>seantis</name></author><id>urn:uuid:5a548ba5-f91b-3dcf-ad88-dda37f2968be</id><content type="html">&lt;p&gt;Diese Frage stellte Fabian Reinhard am &lt;a href="https://www.onegov.ch/info-sprint/22-info-sprint-selbstbestimmtes-handeln-wie-geht-das-27-10-26-14-19-uhr-zuerich/"&gt;22. Info Sprint des Vereins OneGov.ch&lt;/a&gt; an den Anfang seines Referats.&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Blog Feed</title><link href="https://www.seantis.ch/blog/" rel="alternate"/><link href="https://www.seantis.ch/blog/feed.xml" rel="self"/><id>urn:uuid:4210e351-ad17-3131-ab0c-e12f9d2e3869</id><updated>2026-10-28T00:00:00Z</updated><author><name/></author><subtitle>Was uns betrifft und wie wir darüber denken.</subtitle><entry><title>Ist das noch das Original? Nachvollziehbarkeit in der digitalen Planauflage</title><link href="https://www.seantis.ch/blog/nachvollziehbarkeit-planauflage/" rel="alternate"/><updated>2026-10-28T00:00:00Z</updated><author><name>seantis</name></author><id>urn:uuid:5a548ba5-f91b-3dcf-ad88-dda37f2968be</id><content type="html">&lt;p&gt;Diese Frage stellte Fabian Reinhard am &lt;a href="https://www.onegov.ch/info-sprint/22-info-sprint-selbstbestimmtes-handeln-wie-geht-das-27-10-26-14-19-uhr-zuerich/"&gt;22. Info Sprint des Vereins OneGov.ch&lt;/a&gt; an den Anfang seines Referats.&lt;/p&gt;
 &lt;p&gt;Die digitale Planauflage stellt Gemeinden vor besondere Herausforderungen: Baugesuche müssen öffentlich zugänglich sein, gleichzeitig gilt es, den Datenschutz sicherzustellen. Und nach Ablauf der Auflagefrist müssen die Dokumente aus Gründen der Datensparsamkeit wieder gelöscht werden.&lt;/p&gt;
 &lt;p&gt;Wie lässt sich unter diesen Voraussetzungen die Nachvollziehbarkeit sicherstellen? Die Lösung kombiniert verschiedene Technologien:&lt;/p&gt;
 &lt;ul&gt;
@@ -266,7 +266,7 @@ sind, um uns gegen derartige Bedrohungen wirksam zu wappnen.&lt;/p&gt;
 &lt;p&gt;Aber auch die beste Vulnerability Disclosure Policy bringt nichts, wenn man sie nicht findet. Dabei hilft ein Standard namens &lt;a href="https://securitytxt.org/"&gt;security.txt&lt;/a&gt;. Das Prinzip hinter security.txt könnte einfacher nicht sein: Unternehmen hinterlegen auf ihrer Webseite und von ihnen betreuten Anwendungen eine Textdatei, die die wichtigsten Sicherheitskontakte auflistet und die Vulnerability Disclosure Policy verlinkt.&lt;/p&gt;
 &lt;p&gt;Dieser Mechanismus wird mittlerweile auch vom Nationalen Zentrum für Cybersicherheit (NCSC) empfohlen, wie sie in einer Mitteilung kürzlich schrieben: &lt;a href="https://www.ncsc.admin.ch/ncsc/de/home/aktuell/im-fokus/2023/security_txt.html"&gt;Hinterlegen Sie Ihren Sicherheitskontakt auf Ihrer Website&lt;/a&gt;&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Unsere &lt;code&gt;security.txt&lt;/code&gt; - Datei findet sich unter &lt;a href="http://www.seantis.ch/.well-known/security.txt"&gt;www.seantis.ch/.well-known/security.txt&lt;/a&gt; sowie auf fast allen unseren Applikationen.&lt;/li&gt;
+&lt;li&gt;Unsere &lt;code&gt;security.txt&lt;/code&gt; - Datei findet sich unter &lt;a href="https://www.seantis.ch/.well-known/security.txt"&gt;www.seantis.ch/.well-known/security.txt&lt;/a&gt; sowie auf fast allen unseren Applikationen.&lt;/li&gt;
 &lt;li&gt;In der &lt;code&gt;security.txt&lt;/code&gt; ist unsere Vulnerability Disclosure Policy verlinkt: &lt;a href="https://www.seantis.ch/security/"&gt;https://www.seantis.ch/security/&lt;/a&gt; &lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Wie verbreitet ist die Publikation einer Vulnerability Disclosure Policy bei Schweizer Firmen und Organisationen?&lt;/strong&gt;&lt;/p&gt;
@@ -583,17 +583,17 @@ sind, um uns gegen derartige Bedrohungen wirksam zu wappnen.&lt;/p&gt;
 &lt;p&gt;Auf der neuen Ferienpass-Plattform wird die Zuteilung von Teilnehmern zu Angeboten mit einer modifizierten Version des Gale und Shapely Stable-Marriage-Algorithmus umgesetzt.&lt;/p&gt;
 &lt;p&gt;Um die neue Zuteilung zu verstehen ist es nützlich, das Grundprinzip dahinter zu kennen. Der Mechanismus löst nämlich ein anderes Problem als die Zuteilung bei Ferienpässen. Das gelöste Problem nennt sich “Stable Marriages Problem”, auf Deutsch, das Problem der «Stabilen Ehen».&lt;/p&gt;
 &lt;p&gt;Stellen wir uns vor, wir haben eine Gruppe unverheirateter Männer und eine gleich grosse Gruppe unverheirateter Frauen:&lt;/p&gt;
-&lt;p&gt;&lt;img src="/blog/stable-marriage/image-1.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/stable-marriage/image-1.png" alt="Alfred, Billy und Charles stehen Anna, Bettina und Christina gegenüber."&gt;&lt;/p&gt;
 &lt;p&gt;Wir möchten nun jeden Mann mit einer Frau verheiraten, so dass am Schluss keine Singles übrig bleiben. Dass dies etwas archaisch ist, ignorieren wir hier einfach - das Stable Marriages Problem wurde schliesslich in den 60ern formuliert.&lt;/p&gt;
 &lt;p&gt;Dabei möchten wir, dass die so entstandenen Ehen alle stabil sind. Was bedeutet das? Wir betrachten eine Ehe als stabil, wenn kein Mann eine andere Frau finden kann, welche lieber mit ihm als mit ihrem Ehemann zusammen wäre. Wenn sich solch ein Paar finden würde, dann wären die Ehen nämlich instabil, denn es würde ein Nährboden zur Untreue geschaffen.&lt;/p&gt;
-&lt;p&gt;&lt;img src="/blog/stable-marriage/image-2.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/stable-marriage/image-2.png" alt="Zwei Menschen aus unterschiedlichen Ehepaaren sind ineinander verliebt."&gt;&lt;/p&gt;
 &lt;h2&gt;Darum prüfe Alternativen, wer sich ewig bindet&lt;/h2&gt;
 &lt;p&gt;Das Problem der Stable Marriages löst der Gale und Shapely Algorithmus, indem er alle Männer auffordert alle Frauen nach Präferenz zu ordnen. Alfred möchte beispielsweise am liebsten Anna heiraten. Möchte Anna dies nicht, so möchte er Bettina und wenn nicht Bettina, dann Christina heiraten:&lt;/p&gt;
-&lt;p&gt;&lt;img src="/blog/stable-marriage/image-3.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/stable-marriage/image-3.png" alt="Alfreds erste Wahl ist Anna, seine zweite Bettina und seine dritte Christina."&gt;&lt;/p&gt;
 &lt;p&gt;Mit einer solchen Liste ausgestattet, fragt Alfred zuerst Anna. Anna sagt dabei entweder “vielleicht” oder “nein”. Ist Alfred der Erste, der Anna fragt, so sagt sie “vielleicht”, denn es könnte ja sein, dass ihr kein weiterer Mann je wieder einen Heiratsantrag stellt.&lt;/p&gt;
 &lt;p&gt;Wenn jetzt Billy ebenfalls am liebsten Anna heiraten möchte, so fragt er Anna, nachdem Alfred bereits gefragt hat - und hier wird es interessant. Nun ist Anna nämlich bereits verlobt, sie kann aber nach ihrer eigenen Präferenz nun beurteilen, ob sie lieber Alfred oder Billy heiraten würde. Bleibt sie bei Alfred, so sagt sie nein zu Billy. Wechselt sie zu Billy, so sagt sie Alfred ab.
 Nehmen wir an, Anna mag Billy lieber, dann ist Alfred nun wieder Single und fragt als nächstes seine zweite Wahl, nämlich Bettina:&lt;/p&gt;
-&lt;p&gt;&lt;img src="/blog/stable-marriage/image-4.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/stable-marriage/image-4.png" alt="Anna und Billy haben sich füreinander entschieden. Alfred fragt nun Bettina."&gt;&lt;/p&gt;
 &lt;p&gt;Die Männer fragen also alle Frauen in der Reihenfolge ihrer Präferenz und die Frauen akzeptieren zuerst den ersten Antrag und entscheiden sich dann jeweils anders, wenn sich jemand besseres findet.&lt;/p&gt;
 &lt;p&gt;Das Resultat, bei dem alle verheiratet sind, ist eine Gruppe von Ehen, die stabil sind. Denn alle Männer haben die beste Frau gefunden, welche bereit ist Ja zu sagen. Und alle Frauen haben den jeweils besten Mann behalten.&lt;/p&gt;
 &lt;h2&gt;Weitere Anwendungen des Algorithmus&lt;/h2&gt;
@@ -638,14 +638,14 @@ Nun ist die Zufriedenheit eine kaum messbare und abstrakte Grösse. Vereinfacht 
 Unabhängig davon haben wir auch Extreme ausprobiert, wie z.B. ein Ferienpass mit 5 Angeboten und 500 Teilnehmern.&lt;/p&gt;
 &lt;h3&gt;Resultat des gierigen Algorithmus&lt;/h3&gt;
 &lt;p&gt;Die Resultate sprechen für sich. Bei 100 Angeboten und 100 Teilnehmern mit jeweils rund 5 Einträgen auf der Wunschliste ist dies das Resultat des gierigen Algorithmus:&lt;/p&gt;
-&lt;p&gt;&lt;img src="/blog/stable-marriage/results-1.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/stable-marriage/results-1.png" alt="Beim gierigen Algorithmus streut die Zufriedenheit stark. Die höchsten Balken liegen bei 60 bis 70 und 90 bis 100 %."&gt;&lt;/p&gt;
 &lt;p&gt;Auf der rechten Seite des Diagramms sehen wir, dass 20 Teilnehmer 90-100% zufrieden sind. 11 Teilnehmer sind 80-90% zufrieden, 9 Teilnehmer sind 70-80% zufrieden und so weiter.
 Auf der linken Seite sehen wir das 12 Teilnehmer nur 0-10% zufrieden sind.&lt;/p&gt;
 &lt;p&gt;Oben rechts ist ersichtlich, dass die globale Zufriedenheit sich auf 61.88% beläuft und 56% der Durchführungen genug Teilnehmer haben. Die Standardabweichung gibt an, was sich anhand der Balken zeigt: die Zufriedenheit ist pro Teilnehmer sehr unterschiedlich.&lt;/p&gt;
 &lt;p&gt;Zur Erinnerung: Dieser Ansatz maximiert die Durchführbarkeit, ohne Rücksicht auf die Zufriedenheit.&lt;/p&gt;
 &lt;h3&gt;Resultat abgewandelten Stable-Marriage-Algorithmus&lt;/h3&gt;
 &lt;p&gt;Das Resultat des gewählten Algorithmus, der auf dem Stable-Marriage-Algorithmus von Gale und Shapely basiert, ist wesentlich besser:&lt;/p&gt;
-&lt;p&gt;&lt;img src="/blog/stable-marriage/results-2.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/stable-marriage/results-2.png" alt="Der angepasste Stable-Marriage-Algorithmus erreicht 95,56 % Zufriedenheit. 55 % der Kurse können stattfinden."&gt;&lt;/p&gt;
 &lt;p&gt;Fast alle Teilnehmer sind sehr zufrieden und wir haben nur eine leicht tiefere Durchführbarkeit. Ein klarer Gewinner.&lt;/p&gt;
 &lt;p&gt;Das Resultat überrascht vielleicht etwas (und deutet darauf hin, dass es zwischen dem gierigen und dem gewählten Algorithmus noch andere Optionen gibt). Aber es bestätigt, was sich bei unseren Experimenten doch immer wieder gezeigt hat. Die Zufriedenheit lässt sich maximieren, die Durchführbarkeit nicht.&lt;/p&gt;
 &lt;p&gt;Die Durchführbarkeit wird nämlich von den Wunschlisten der Teilnehmer dominiert. Will man mehr Angebote durchführen, so braucht man mehr Teilnehmer. Glücklicherweise ist das Maximieren der Zufriedenheit ein guter Weg, um neue Teilnehmer zu gewinnen!&lt;/p&gt;
@@ -727,7 +727,7 @@ haben wir deshalb JSON Dateien generiert und das Resultat Online gestellt. Das
 erlaubt es uns und anderen mit diesen Daten zu arbeiten, ohne sich mit dem
 komplexen XML auseinandersetzen zu müssen:&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Swiss Municipalities as JSON: &lt;a href="https://github.com/seantis/swiss-municipalities"&gt;https://github.com/seantis/swiss-municipalities&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;&lt;img src="/blog/historisiertes-gemeindeverzeichnis-der-schweiz-als-json/BFS.png" alt=""&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;img src="/blog/historisiertes-gemeindeverzeichnis-der-schweiz-als-json/BFS.png" alt="Gemeindeverzeichnis 2015 im JSON-Format mit BFS-Nummern, Gemeindenamen und Bezirken."&gt;&lt;/strong&gt;&lt;/p&gt;
 </content></entry><entry><title>Intelligente Volltextsuche OneGov Cloud</title><link href="https://www.seantis.ch/blog/intelligente-volltextsuche-onegov-cloud/" rel="alternate"/><updated>2015-09-25T00:00:00Z</updated><author><name>seantis</name></author><id>urn:uuid:aeacc825-0889-37d2-9aba-f0a5528d31e3</id><content type="html">&lt;p&gt;Dank Suchvervollständigung wird bereits beim Eintippen angezeigt welche
 Suchbegriffe mindestens ein Resultat versprechen.&lt;/p&gt;
 &lt;p&gt;&lt;img src="/blog/intelligente-volltextsuche-onegov-cloud/search.gif" alt="Suchvervollständigung"&gt;&lt;/p&gt;
@@ -870,7 +870,7 @@ format can inlcude all forms of common data exchange formats such als XML (HL7
 V3) or JSON.&lt;/p&gt;
 &lt;p&gt;&lt;img src="/blog/health-service-bus/HSB.png" alt="HSB"&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Learn more about OCQMS: &lt;a href="https://www.healthdata.ai"&gt;www.healthdata.ai&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
-</content></entry><entry><title>Übersichtliches Formular für die Familienanamnese</title><link href="https://www.seantis.ch/blog/uebersichtliches-formular-fuer-die-familienanamnese/" rel="alternate"/><updated>2014-10-10T00:00:00Z</updated><author><name>seantis</name></author><id>urn:uuid:957f1ea6-1e44-3fbe-9673-750b586aa70e</id><content type="html">&lt;p&gt;&lt;img src="/blog/uebersichtliches-formular-fuer-die-familienanamnese/FamilienAnamnese.png" alt=""&gt;&lt;br&gt;
+</content></entry><entry><title>Übersichtliches Formular für die Familienanamnese</title><link href="https://www.seantis.ch/blog/uebersichtliches-formular-fuer-die-familienanamnese/" rel="alternate"/><updated>2014-10-10T00:00:00Z</updated><author><name>seantis</name></author><id>urn:uuid:957f1ea6-1e44-3fbe-9673-750b586aa70e</id><content type="html">&lt;p&gt;&lt;img src="/blog/uebersichtliches-formular-fuer-die-familienanamnese/FamilienAnamnese.png" alt="Die Familienanamnese zeigt für jede Erkrankung, welche Angehörigen betroffen sind und wo Angaben fehlen."&gt;&lt;br&gt;
 In der neuen Version von OCQMS wurde die Familienanamnese noch übersichtlicher
 gestaltet.&lt;/p&gt;
 &lt;p&gt;Die Anforderungen an ein Formular zur Familienanamnese:&lt;/p&gt;
@@ -883,7 +883,7 @@ gestaltet.&lt;/p&gt;
 &lt;li&gt;Zu jeder Krankheit kann eine Notiz erfasst werden.&lt;/li&gt;
 &lt;li&gt;Es können weitere Erkrankungen, welche nicht auf der definierten Liste sind hinzugefügt werden.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src="/blog/uebersichtliches-formular-fuer-die-familienanamnese/EintragFamilie.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/uebersichtliches-formular-fuer-die-familienanamnese/EintragFamilie.png" alt="Das Formular erfasst für jede Verwandtengruppe, ob und in welchem Alter eine chronische Darmentzündung auftrat."&gt;&lt;/p&gt;
 </content></entry><entry><title>System Integration via APIs</title><link href="https://www.seantis.ch/blog/system-integration-via-apis/" rel="alternate"/><updated>2014-09-29T00:00:00Z</updated><author><name>seantis</name></author><id>urn:uuid:4d392253-cdb7-39aa-a00c-1ecc61b76fde</id><content type="html">&lt;p&gt;&lt;a href="https://www.healthdata.ai"&gt;OCQMS&lt;/a&gt; offers APIs to integrate
 the application into different software environments. Application programming
 interfaces (API) are widely considered to be the most flexible and robust way
@@ -963,7 +963,7 @@ method of completing data fields.&lt;/p&gt;
 &lt;h3&gt;IPython notebook&lt;/h3&gt;
 &lt;p&gt;The interactive IPython notebook (&lt;a href="http://ipython.org/notebook.html"&gt;http://ipython.org/notebook.html&lt;/a&gt;) can be
 for exploratory data analysis.&lt;/p&gt;
-&lt;p&gt;&lt;img src="/blog/research-data-repository/datapreprocessing.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/research-data-repository/datapreprocessing.png" alt="Python code for preprocessing research data before analysis."&gt;&lt;/p&gt;
 </content></entry><entry><title>Intrusion Prevention: Potentielle Einbrecher automatisch aussperren</title><link href="https://www.seantis.ch/blog/intrusion-prevention-potentielle-einbrecher-automatisch-aussperren/" rel="alternate"/><updated>2014-07-02T00:00:00Z</updated><author><name>seantis</name></author><id>urn:uuid:ea4042c8-a7db-3414-ba48-c78b471e65f2</id><content type="html">&lt;p&gt;Webserver stehen in einer potentiell unsicheren Umgebung und sind daher durch
 «brute force»-Angriffe verwundbar. Ein Einbrecher versucht dabei mit «roher
 Gewalt» (simplem Ausprobieren Tausender möglicher Passwörter) in ein System
@@ -990,7 +990,7 @@ Ansatz in der Datenanalyse. Mittels Clustering können Muster für die
 Klassifikation von PsA Patienten identifiziert werden.&lt;/p&gt;
 &lt;p&gt;Eine kurze Beschreibung des Ansatzes findet sich im SCQM Jahresbericht [PDF,
 S. 15]: &lt;a href="http://www.scqm.ch/uber-scqm/annual-reports/annual-report-2013"&gt;http://www.scqm.ch/uber-scqm/annual-reports/annual-report-2013&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src="/blog/data-driven-analysis-in-der-rheumaforschung/Cluster.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/data-driven-analysis-in-der-rheumaforschung/Cluster.png" alt="Vier Skelettzeichnungen zeigen unterschiedliche Muster des Gelenkbefalls bei Psoriasis-Arthritis."&gt;&lt;/p&gt;
 </content></entry><entry><title>Clinical Data Management in OCQMS</title><link href="https://www.seantis.ch/blog/clinical-data-management-in-ocqms/" rel="alternate"/><updated>2014-05-26T00:00:00Z</updated><author><name>seantis</name></author><id>urn:uuid:c1dcb0ba-986a-3c2a-8f42-6f5eafb3c056</id><content type="html">&lt;h3&gt;Data Entry&lt;/h3&gt;
 &lt;p&gt;Data is entered at the contributing hospitals by study nurses and medical
 docters. The data entry forms have a clear structure that makes them easy to
@@ -1038,7 +1038,7 @@ comparison to all cohort data. The charts can also help to discover outliers
 and correct erroneous values if needed.&lt;/p&gt;
 &lt;p&gt;The summary statistics are implemented using the open source statistical
 programming language R (&lt;a href="http://www.r-project.org"&gt;www.r-project.org&lt;/a&gt;).&lt;/p&gt;
-&lt;p&gt;&lt;img src="/blog/realtime-benchmarking-for-medical-data/summarystats.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/realtime-benchmarking-for-medical-data/summarystats.png" alt="The box plots show a median height of 152 cm at CHUV and 153.7 cm in the full cohort."&gt;&lt;/p&gt;
 </content></entry><entry><title>Warum Ärzte von Klinikinformationssystemen (KIS) enttäuscht sind</title><link href="https://www.seantis.ch/blog/aerzte-von-klinikinformationssystemen-kis-enttaeuscht/" rel="alternate"/><updated>2014-03-23T00:00:00Z</updated><author><name>seantis</name></author><id>urn:uuid:f0bfb7e3-bdef-38e6-ba3f-fa130883b6a3</id><content type="html">&lt;p&gt;Mehr als die Hälfte der Schweizer Spitalärzte sind unzufrieden mit dem
 Klinikinformationssystem (KIS) ihres Spitals. Der Swiss eHealth Barometer 2013
 zeigt für die KIS-Lösungen ein sehr durchzogenes Bild
@@ -1098,7 +1098,7 @@ Café - where servers come to chat». Ein Bot für Github meldet Issues direkt i
 den entsprechenden Raum und Applikationen wie z.B.
 &lt;a href="http://myControl.aero"&gt;myControl.aero&lt;/a&gt; rufen voller Freude in den
 Chatraum wenn sich ein neuer User angemeldet hat oder ein Abo verkauft wurde.&lt;/p&gt;
-&lt;p&gt;&lt;img src="/blog/einfache-zusammenarbeit-alles-hat-eine-url/bikeshedding.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/einfache-zusammenarbeit-alles-hat-eine-url/bikeshedding.png" alt="Projektchat mit verlinkten Nachrichten und einer eingebetteten Vorschau."&gt;&lt;/p&gt;
 &lt;h3&gt;Alles hat eine URL&lt;/h3&gt;
 &lt;p&gt;Was verbindet alle diese Tools? Ein einfaches Prinzip: alles hat eine URL.&lt;br&gt;
 Konzepte, Tickets, Chats haben alle eine eigene URL. Dies stellt sicher, dass
@@ -1109,7 +1109,7 @@ data with clinical scores (disease activity scores). The goal is to improve
 medication reconciliation by providing clinicians with more visual feedback
 for time-oriented medication data.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;More information about OCQMS: &lt;a href="https://www.healthdata.ai"&gt;www.healthdata.ai&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src="/blog/medication-timeline/Timeline.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/medication-timeline/Timeline.png" alt="Lines show disease activity over time. Bars below show when each medication was taken."&gt;&lt;/p&gt;
 </content></entry><entry><title>Visualisierung Krankenkassenprämien 2014</title><link href="https://www.seantis.ch/blog/visualisierung-krankenkassenpraemien-2014/" rel="alternate"/><updated>2014-02-18T00:00:00Z</updated><author><name>seantis</name></author><id>urn:uuid:88345afe-998e-338a-a644-cce5cb29babb</id><content type="html">&lt;p&gt;Die interaktive Karte mit allen Krankenkassenprämien der Schweiz wurde vor gut
 einem Jahr am Swiss Open Data Hackday in Basel entwickelt.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Die interaktive Karte ist leider nicht mehr online verfügbar.&lt;/strong&gt;&lt;/p&gt;
@@ -1117,8 +1117,8 @@ einem Jahr am Swiss Open Data Hackday in Basel entwickelt.&lt;/p&gt;
 einfachen Zugriff auf den konsolidierten Prämiensatz des BAGs.&lt;/p&gt;
 &lt;p&gt;SHIP - Swiss Healthcare Insurance Premiums:
 &lt;a href="https://pypi.python.org/pypi/ship"&gt;https://pypi.python.org/pypi/ship&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src="/blog/visualisierung-krankenkassenpraemien-2014/ship2014.png" alt=""&gt;&lt;/p&gt;
-</content></entry><entry><title>Shared Access to Medical Records</title><link href="https://www.seantis.ch/blog/shared-access-to-medical-records/" rel="alternate"/><updated>2014-01-31T00:00:00Z</updated><author><name>seantis</name></author><id>urn:uuid:f2e678f5-c9b9-3267-8bb4-60573a8f3b2b</id><content type="html">&lt;p&gt;&lt;img src="/blog/shared-access-to-medical-records/dataaccess.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="/blog/visualisierung-krankenkassenpraemien-2014/ship2014.png" alt="Die Schweizer Karte zeigt regionale Unterschiede bei den Krankenkassenprämien 2014."&gt;&lt;/p&gt;
+</content></entry><entry><title>Shared Access to Medical Records</title><link href="https://www.seantis.ch/blog/shared-access-to-medical-records/" rel="alternate"/><updated>2014-01-31T00:00:00Z</updated><author><name>seantis</name></author><id>urn:uuid:f2e678f5-c9b9-3267-8bb4-60573a8f3b2b</id><content type="html">&lt;p&gt;&lt;img src="/blog/shared-access-to-medical-records/dataaccess.png" alt="OCQMS lists the hospitals with access to a patient record and lets users select another hospital."&gt;&lt;/p&gt;
 &lt;h3&gt;Permission Levels&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;Granting access results in the sharing of all data - not just part of a patients record (e.g. a single visit).&lt;/li&gt;

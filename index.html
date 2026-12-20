@@ -2,13 +2,73 @@
 <html class="no-js" lang="de" dir="ltr" prefix="og: http://ogp.me/ns#">
 
 <head>
+    
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seantis AG</title>
-    <meta name="description"
-        content="Seantis AG entwickelt Webapplikationen für die medizinische Forschung, die öffentliche Verwaltung sowie für die Aviatik.">
-    <meta property="og:description" content="">
+    <meta name="color-scheme" content="light dark">
+    
+<script>
+(() => {
+    const key = 'seantis-theme';
+    const root = document.documentElement;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference = 'system';
+    let toggle, choice;
+
+    function apply(value) {
+        preference = value === 'dark' || value === 'light' ? value : 'system';
+        const dark = preference === 'system' ? system.matches : preference === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (toggle) {
+            toggle.setAttribute('aria-pressed', String(dark));
+            toggle.title = dark ? 'Hellen Modus aktivieren' : 'Dunklen Modus aktivieren';
+            choice.value = preference;
+        }
+    }
+
+    function restore() {
+        try {
+            apply(localStorage.getItem(key));
+        } catch {
+            apply(preference);
+        }
+    }
+
+    function choose(value) {
+        apply(value);
+        try {
+            if (value === 'system') localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+        } catch {
+            // The controls also work when the browser blocks storage.
+        }
+    }
+
+    restore();
+    document.addEventListener('DOMContentLoaded', () => {
+        toggle = document.querySelector('.theme-toggle');
+        choice = document.getElementById('theme-choice');
+        apply(preference);
+        toggle.addEventListener('click', () => choose(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+        choice.addEventListener('change', () => choose(choice.value));
+    });
+    system.addEventListener('change', () => apply(preference));
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) restore();
+    });
+})();
+</script>
+    <title>Data Driven Web Applications | Seantis AG</title>
+    <meta name="description" content="Seantis entwickelt in Luzern Webapplikationen für die medizinische Forschung, die öffentliche Verwaltung und die Aviatik.">
+    <meta property="og:description" content="Seantis entwickelt in Luzern Webapplikationen für die medizinische Forschung, die öffentliche Verwaltung und die Aviatik.">
+    <meta property="og:title" content="Data Driven Web Applications | Seantis AG">
+    
+        <link rel="canonical" href="https://www.seantis.ch/">
+    
     <meta property="og:site_name" content="seantis">
 <meta property="og:url" content="https://www.seantis.ch/">
 <meta property="og:type" content="website">
@@ -20,24 +80,36 @@
     <link rel="stylesheet" href="/static/css/foundation.min.css?h=883e6026">
     <link rel="stylesheet" href="/static/css/fira.css?h=bcd50a1c">
     <link rel="stylesheet" href="/static/css/fontawesome.min.css?h=20d2d431">
-    <link rel="stylesheet" href="/static/css/custom.css?h=75704da9">
+    <link rel="stylesheet" href="/static/css/custom.css?h=2928734f">
     <link rel="stylesheet" href="/static/css/aos.css?h=9a26a349" />
 
     <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
+    <link rel="stylesheet" href="/static/css/frontpage.css?h=9398b2d4">
+    <script defer src="/static/js/customer-logos.js?h=a4cd9319"></script>
+
 </head>
 
 <body class="model-frontpage">
 
-    <div class="off-canvas position-left" id="offCanvas" data-off-canvas>
+    
+    
+
+    
+
+    <a href="#inhalt" class="skip-link" lang="de">Zum Inhalt</a>
+    <div lang="de" class="off-canvas position-left" id="offCanvas" data-off-canvas>
 
         <!-- Close button -->
-        <button class="close-button" aria-label="Close menu" type="button" data-close>
-            <span aria-hidden="true">&times;</span>
+        <button class="close-button" aria-label="Menü schliessen" type="button" data-close>
+            <svg class="lucide lucide-x" width="24" height="24" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#x"></use>
+    </svg>
         </button>
 
         <!-- Menu -->
-        <ul class="menu" data-dropdown-menu>
-            
+        <ul class="vertical menu">
             
             <li class=" "><a href="/portrait/">Über uns</a></li>
             
@@ -60,151 +132,298 @@
     </div>
 
     <div class="off-canvas-content" data-off-canvas-content>
-        <!-- <div class="announcement"><a href="/news/job-python-entwickler/">&rarr; Jobs: Full Stack Python-Entwickler(in) (60-100%)<i class="fab fa-python"></i></a></div> -->
-        <!-- <div class="announcement"><a href="/news/deep-learning-rheumatologie/">&rarr; Wissenschaftliche Publikation zur Anwendung von Deep Learning in der Rheumatologie <i class="far fa-newspaper"></i></a></div> -->
-        <!-- <div class="announcement"><a href="/news/covid-19/">&rarr; Studie zu COVID-19 für Rheumapatienten <i class="far fa-newspaper"></i></a></div> -->
-        <!-- <div class="announcement"><a href="/news/job-apprenticeship-application-developer/">👩‍💻 Lehrstelle als Informatiker (Fachrichtung Applikationsentwicklung) ab Sommer 2021 oder 2022</a></div> -->
-        <!-- <div class="announcement"><a href="/blog/nzz-hackback/">🛡Gastkommentar Cyber Security @NZZ #donthackback ⚔️</a></div>-->
-        <!-- <div class="announcement"><a href="/success-stories/aircraft-configurator-pilatus/">Digitaler Konfigurator für die Pilatus Flugzeugwerke 🛩</a></div>-->
-        <!-- <div class="announcement"><a href="/portrait/informationssicherheit-iso-27001/"> ISO 27001 zertifiziertes Informationssicherheits-Managementsystem 🛡</a></div>-->
-        <!-- <div class="announcement"><a href="/blog/publikationsportal-wahlen-open-source/"> Unser Praxisbeispiel in der Open Source Studie Schweiz 2021 🗳</a></div> -->
-        <!-- <div class="announcement"><a href="/blog/cybersecurity-resilienz-resignation/">🧀 Schweizer Käse statt Burgmauern für bessere Informationssicherheit 🏰</a></div> -->
-        <!-- <div class="announcement"><a href="/news/onegov-award-meggen/">Webportal Gemeinde Meggen gewinnt OneGov Award 2023</a></div>-->
-        <div class="announcement"><a href="/news/swisscom-seantis-partnerschaft/">Swisscom Trust Services und seantis besiegeln Partnerschaft</a></div>
-
-        <div data-sticky-container>
-            <div class="sticky" data-sticky data-sticky-on="small" data-margin-top="0">
-                <div class="title-bar" data-responsive-toggle="responsive-menu" data-hide-for="medium"
-                    style="display:none">
-                    <button type="button" class="menu-icon" data-toggle="offCanvas"></button>
-                    <div class="title-bar-title"> <a href="/">Home</a></div>
-                    <div class="title-bar-right contact"><a href="/contact/">Kontakt</a></div>
-                </div>
-
-                <div class="top" id="responsive-menu" style="display:none">
-                    <div class="grid-container">
-                        <div class="top-bar">
-                            <div class="top-bar-left">
-                                <ul class="menu hide-for-small-only">
-                                    <li><a href="/">Home</a></li>
-                                </ul>
-                            </div>
-                            <div class="top-bar-right">
-                                <ul class="menu" data-dropdown-menu>
-                                    
-                                    <li class=" "><a
-                                            href="/portrait/">Über uns</a></li>
-                                    
-                                    <li class=" "><a
-                                            href="/softwareentwicklung/">Softwareentwicklung</a></li>
-                                    
-                                    <li class=" "><a
-                                            href="/services/">Services</a></li>
-                                    
-                                    <li class=" "><a
-                                            href="/success-stories/">Erfolgsgeschichten</a></li>
-                                    
-                                    <li class=" "><a
-                                            href="/news/">News</a></li>
-                                    
-                                    <li class=" "><a
-                                            href="/careers/">Jobs</a></li>
-                                    
-                                    <li class=" "><a
-                                            href="/blog/">Blog</a></li>
-                                    
-                                    <li class="contact "><a
-                                            href="/contact/">Kontakt</a></li>
-                                    
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="grid-container">
-            <div class="header">
-                <div class="top-bar">
-                    <div class="top-bar-left">
-                        <a href="/"><img id="logo" src="/static/img/logo.svg"
-                                alt="Zur Startseite" /></a>
-                    </div>
-                    <div class="top-bar-right">
-                        <form action="/search/">
-                            <div class="input-group show-for-medium">
-                                <input class="input-group-field" type="search" name="q" id="tipue_search_input">
-                                <div class="input-group-button">
-                                    <input type="submit" class="button" value="Suche">
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+        <header class="site-header" lang="de">
+            <nav class="grid-container site-nav" aria-label="Hauptnavigation">
+                <a class="nav-home" href="/" aria-label="Home" aria-current="page">
+                    <svg class="lucide lucide-house" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#house"></use>
+    </svg>
+                </a>
+                
         
+            <a class="nav-link " href="/portrait/"
+                >
+                
+                Über uns
+            </a>
+        
+            <a class="nav-link " href="/softwareentwicklung/"
+                >
+                
+                Softwareentwicklung
+            </a>
+        
+            <a class="nav-link " href="/services/"
+                >
+                
+                Services
+            </a>
+        
+            <a class="nav-link " href="/success-stories/"
+                >
+                
+                Erfolgsgeschichten
+            </a>
+        
+    
+                <div class="nav-extra">
+                    <button class="theme-toggle" type="button" aria-label="Dunkler Modus" aria-pressed="false">
+                        <svg class="lucide lucide-moon" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#moon"></use>
+    </svg>
+                        <svg class="lucide lucide-sun" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#sun"></use>
+    </svg>
+                    </button>
+                    
+        
+            <a class="nav-link " href="/news/"
+                >
+                
+                News
+            </a>
+        
+            <a class="nav-link " href="/careers/"
+                >
+                
+                Jobs
+            </a>
+        
+            <a class="nav-link " href="/blog/"
+                >
+                
+                Blog
+            </a>
+        
+            <a class="nav-link contact" href="/contact/"
+                >
+                <svg class="lucide lucide-user-round" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#user-round"></use>
+    </svg>
+                Kontakt
+            </a>
+        
+    
+                </div>
+                <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
+                    aria-label="Menü öffnen">
+                    <svg class="lucide lucide-menu" width="26" height="26" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#menu"></use>
+    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="brand" lang="de">
+            <div class="grid-container">
+                
+                <a class="brand-logo" href="/" style="--logo: url('/static/img/logo.svg?h=13e2ad85')">
+                    <img src="/static/img/logo.svg?h=13e2ad85" alt="Seantis – Startseite" width="226" height="65">
+                </a>
+                <div class="site-search">
+                    <button type="button" class="search-toggle" aria-label="Suche" aria-controls="search-form"
+                        aria-expanded="false">
+                        <svg class="lucide lucide-search" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#search"></use>
+    </svg>
+                    </button>
+                    <form id="search-form" action="/search/" role="search">
+                        <input type="search" name="q" id="tipue_search_input" aria-label="Suchbegriff">
+                        <button type="submit" class="button"><svg class="lucide lucide-search" width="17" height="17" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#search"></use>
+    </svg> Suchen</button>
+                    </form>
+                </div>
+            </div>
+        </div>
 
-    <div id="hero">
-        <div class="grid-container">
-            <div id="splash" class="storybox-1" style="display:none;">
-                <div class="grid-x grid-margin-x">
-                    <div class="large-5 large-offset-6 medium-offset-5 medium-6 cell">
-                        <div id="square">
-                            <h3>Daten werden komplexer. Unsere Lösungen bleiben einfach.</h3>
-                            <p>Für die medizinische Forschung nutzen wir Deep Learning zum Scoring von Röntgenbildern.</p>
-                            <p><a href="/success-stories/deep-learning-xray/">&rarr; Projekt DeepXray</a></p>
+        <div class="site-content">
+            
+
+            
+<main id="inhalt" tabindex="-1">
+    <section class="features" aria-label="Projekte im Fokus" aria-roledescription="Karussell">
+        <div class="feature-slides" aria-live="polite" aria-atomic="true">
+            <article class="feature" aria-hidden="false">
+                
+    <img src="/static/img/pc24@800.jpg" alt="Eine Pilatus PC-24 im Flug über einen See" width="800" height="289"
+        srcset="/static/img/pc24@480.jpg 480w, /static/img/pc24@800.jpg 800w, /static/img/pc24@1120.jpg 1120w, /static/img/pc24.jpg 1440w"
+        sizes="100vw" fetchpriority="high"
+        loading="eager">
+
+                
+    <div class="grid-container feature-row">
+        <div class="grid-x grid-padding-x align-right">
+            <div class="cell small-12 medium-6 large-5">
+                
+                    <div class="feature-caption">
+                        <h2>Ein digitaler Konfigurator <span>für die Pilatus Flugzeugwerke.</span></h2>
+                        <div>
+                            <p>Im Auftrag von Pilatus Aircraft hat seantis einen digitalen Konfigurator für den PC-24 Businessjet entwickelt.</p>
+                            <a href="/success-stories/aircraft-configurator-pilatus/">Erfolgsgeschichte Pilatus Aircraft <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
                         </div>
                     </div>
-                </div>
-            </div>
-            <div id="splash" class="storybox-2" style="display:none;">
-                <div class="grid-x grid-margin-x">
-                    <div class="large-5 large-offset-6 medium-offset-5 medium-6 cell">
-                        <div id="square">
-                            <h3>Ein digitaler Konfigurator für die Pilatus Flugzeugwerke</h3>
-                            <p>Im Auftrag der Pilatus Aircraft hat seantis einen digitalen Konfigurator für den PC-24 Businessjet entwickelt.</p>
-                            <p><a href="/success-stories/aircraft-configurator-pilatus/">&rarr; Erfolgsgeschichte Pilatus Aircraft</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="splash" class="storybox-3" style="display:none;">
-                <div class="grid-x grid-margin-x">
-                    <div class="large-5 large-offset-6 medium-offset-5 medium-6 cell">
-                        <div id="square">
-                            <h3>Wir entwickeln Software im Herzen der Schweiz</h3>
-                            <p>Du hast eine ganz neue digitale Produktidee oder planst ein digitales Startup. Gemeinsam konzeptioniern und realisieren wir einen Prototype um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
-                            <p><a href="/startup/">&rarr; Agile Softwareentwicklung</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="splash" class="storybox-4" style="display:none;">
-                <div class="grid-x grid-margin-x">
-                    <div class="large-5 large-offset-6 medium-offset-5 medium-6 cell">
-                        <div id="square">
-                            <h3>Cloud für die öffentliche Verwaltung 🇨🇭</h3>
-                            <p>Alle reden von Digitalisierung. admin.digital ist die sichere und vertrauenswürdige Open Source Cloud Plattform für Schweizer Kantone und Gemeinden.</p>
-                            <p><a href="https://www.admin.digital">&rarr; admin.digital</a></p>
-                        </div>
-                    </div>
-                </div>
+                
             </div>
         </div>
     </div>
 
+            </article>
+            <article class="feature" aria-hidden="true">
+                
+    <img src="/static/img/brain@800.jpg" alt="Anatomisches Modell des Schädels mit Blutgefässen" width="800" height="289"
+        srcset="/static/img/brain@480.jpg 480w, /static/img/brain@800.jpg 800w, /static/img/brain@1120.jpg 1120w, /static/img/brain.jpg 1440w"
+        sizes="100vw" fetchpriority="low"
+        loading="lazy">
+
+                
+    <div class="grid-container feature-row">
+        <div class="grid-x grid-padding-x align-right">
+            <div class="cell small-12 medium-6 large-5">
+                
+                    <div class="feature-caption">
+                        <h2>Daten werden komplexer. <span>Unsere Lösungen bleiben einfach.</span></h2>
+                        <div>
+                            <p>Für die medizinische Forschung nutzen wir Deep Learning zum Scoring von Röntgenbildern.</p>
+                            <a href="/success-stories/deep-learning-xray/">Projekt DeepXray <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+
+            </article>
+            <article class="feature" aria-hidden="true">
+                
+    <img src="/static/img/lucerne@800.jpg" alt="Die Reuss und die Luzerner Altstadt im Abendlicht" width="800" height="289"
+        srcset="/static/img/lucerne@480.jpg 480w, /static/img/lucerne@800.jpg 800w, /static/img/lucerne@1120.jpg 1120w, /static/img/lucerne@1440.jpg 1440w, /static/img/lucerne@1920.jpg 1920w, /static/img/lucerne@2560.jpg 2560w"
+        sizes="100vw" fetchpriority="low"
+        loading="lazy">
+
+                
+    <div class="grid-container feature-row">
+        <div class="grid-x grid-padding-x align-right">
+            <div class="cell small-12 medium-6 large-5">
+                
+                    <div class="feature-caption">
+                        <h2>Wir entwickeln Software <span>im Herzen der Schweiz.</span></h2>
+                        <div>
+                            <p>Du planst ein digitales Startup? Gemeinsam entwickeln wir einen Prototyp, um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
+                            <a href="/startup/">Agile Softwareentwicklung <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+
+            </article>
+            <article class="feature" aria-hidden="true">
+                
+    <img src="/static/img/coding@800.jpg" alt="Ein Entwickler prüft den Quellcode am Bildschirm" width="800" height="289"
+        srcset="/static/img/coding@480.jpg 480w, /static/img/coding@800.jpg 800w, /static/img/coding@1120.jpg 1120w, /static/img/coding.jpg 1440w"
+        sizes="100vw" fetchpriority="low"
+        loading="lazy">
+
+                
+    <div class="grid-container feature-row">
+        <div class="grid-x grid-padding-x align-right">
+            <div class="cell small-12 medium-6 large-5">
+                
+                    <div class="feature-caption">
+                        <h2>Cloud für die <span>öffentliche Verwaltung.</span></h2>
+                        <div>
+                            <p>admin.digital ist die sichere und vertrauenswürdige Open Source Cloud-Plattform für Schweizer Kantone und Gemeinden.</p>
+                            <a href="https://www.admin.digital">admin.digital <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+
+            </article>
+        </div>
+        
+    <div class="grid-container feature-row">
+        <div class="grid-x grid-padding-x align-right">
+            <div class="cell small-12 medium-6 large-5">
+                
+            <div class="feature-controls slider-controls" hidden>
+                <span class="feature-index"></span>
+                <span class="feature-track slider-progress" aria-hidden="true"></span>
+                <span class="feature-count"></span>
+                <button type="button" aria-label="Vorheriges Projekt" data-step="-1">
+                    <svg class="lucide lucide-arrow-left" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-left"></use>
+    </svg>
+                </button>
+                <button type="button" aria-label="Nächstes Projekt" data-step="1">
+                    <svg class="lucide lucide-arrow-right" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg>
+                </button>
+            </div>
+        
+            </div>
+        </div>
+    </div>
+
+    </section>
+
     <div class="main-content">
         <div class="grid-container">
-            <div class="grid-x grid-margin-x">
-                <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                    <div class="intro">
-                        <h1>Data Driven Web Applications</h1>
-                        <p>Wir entwickeln Webapplikationen für die <a href="http://www.healthdata.ai">medizinische Forschung</a>, <a href="https://www.admin.digital">die öffentliche Verwaltung</a> sowie für die <a href="http://www.mycontrol.aero">Aviatik</a>.</p>
-                        <p>Bei unseren Projekten geht es um die Verarbeitung und Aufbereitung komplexer Daten. Wir sorgen für die einfache und korrekte Erfassung der Daten, deren statistische Auswertung und Visualisierung.</p>
-                    </div>
+            <div class="section-intro about">
+                <div>
+                    
+    <p class="section-label" data-aos="accent" data-aos-offset="20" data-aos-once="true">
+        <svg width="31" height="10" viewBox="0 0 31 10" aria-hidden="true" focusable="false">
+            <circle cx="3" cy="5" r="2.75" fill="#004b87"/>
+            <circle cx="13.5" cy="5" r="3.5" fill="#0077c8"/>
+            <circle cx="26" cy="5" r="4.25" fill="#41b6e6"/>
+        </svg>
+        Über uns
+    </p>
+
+                    <h1 lang="en">Data Driven <span>Web Applications</span></h1>
+                </div>
+                <div>
+                    <p>Wir entwickeln Webapplikationen für die <a href="http://www.healthdata.ai">medizinische Forschung</a>, <a href="https://www.admin.digital">die öffentliche Verwaltung</a> sowie für die <a href="http://www.mycontrol.aero">Aviatik</a>.</p>
+                    <p>Bei unseren Projekten geht es um die Verarbeitung und Aufbereitung komplexer Daten. Wir sorgen für die einfache und korrekte Erfassung der Daten, deren statistische Auswertung und Visualisierung.</p>
                 </div>
             </div>
         </div>
@@ -212,33 +431,33 @@
         <div id="solutions">
             <div class="listing team products" data-aos="fade-up">
                 <div class="grid-container">
-                    <div class="grid-x grid-padding-x" data-equalizer data-equalize-on="small">
+                    <div class="grid-x grid-padding-x">
                         <div class="large-4 medium-4 cell" id="healthdata">
                             <a href="http://www.healthdata.ai">
-                                <div class="card" data-equalizer-watch>
-                                    <img src="/static/img/healthdata.svg" alt="HealthData.ai">
+                                <div class="card">
+                                    <img loading="lazy" src="/static/img/healthdata.svg" alt="HealthData.ai">
                                     <div class="card-section">
-                                        <h5>Medical Research in Practice</h5>
+                                        <h2 class="h5" lang="en">Medical Research in Practice</h2>
                                     </div>
                                 </div>
                             </a>
                         </div>
                         <div class="large-4 medium-4 cell" id="admindigital">
                             <a href="https://www.admin.digital">
-                                <div class="card" data-equalizer-watch>
-                                    <img src="/static/img/admin-digital.svg" alt="admin.digital">
+                                <div class="card">
+                                    <img loading="lazy" src="/static/img/admin-digital.svg" alt="admin.digital">
                                     <div class="card-section">
-                                        <h5>Smart Government Platform</h5>
+                                        <h2 class="h5" lang="en">Smart Government Platform</h2>
                                     </div>
                                 </div>
                             </a>
                         </div>
                         <div class="large-4 medium-4 cell" id="mycontrol">
                             <a href="http://www.mycontrol.aero">
-                                <div class="card" data-equalizer-watch>
-                                    <img src="/static/img/mycontrol.svg" alt="myControl.aero">
+                                <div class="card">
+                                    <img loading="lazy" src="/static/img/mycontrol.svg" alt="myControl.aero">
                                     <div class="card-section">
-                                        <h5>Pilot Logbook in the Cloud</h5>
+                                        <h2 class="h5" lang="en">Pilot Logbook in the Cloud</h2>
                                     </div>
                                 </div>
                             </a>
@@ -251,23 +470,37 @@
         <div id="platform">
             <div class="grid-container">
 
-                <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                        <h4><small>Agile Mindset - Open Source Toolset</small></h4>
-                        <h3>Softwareentwicklung mit hohem Qualitätsanspruch nach Agiler Methodik</h3>
+                <div class="section-intro">
+                    <div>
+                        
+    <p class="section-label" data-aos="accent" data-aos-offset="20" data-aos-once="true">
+        <svg width="31" height="10" viewBox="0 0 31 10" aria-hidden="true" focusable="false">
+            <circle cx="3" cy="5" r="2.75" fill="#004b87"/>
+            <circle cx="13.5" cy="5" r="3.5" fill="#0077c8"/>
+            <circle cx="26" cy="5" r="4.25" fill="#41b6e6"/>
+        </svg>
+        Agile Mindset – Open Source Toolset
+    </p>
+
+                        <h2>Softwareentwicklung mit hohem Qualitätsanspruch nach Agiler Methodik</h2>
                     </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
+                    <div>
                         <p>Wir entwickeln qualitativ hochstehende Software. Dazu setzen wir auf die besten Open Source Entwickler-Tools und arbeiten gemäss Agiler Methodik.</p>
-                        <p>Du hast eine ganz neue digitale Produktidee oder planst ein digitales Startup. Gemeinsam konzeptioniern und realisieren wir einen Prototype um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
-                        <p><a href="/startup/">&rarr; mehr erfahren</a></p>
+                        <p>Du hast eine ganz neue digitale Produktidee oder planst ein digitales Startup. Gemeinsam konzipieren und realisieren wir einen Prototyp, um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
+                        <a href="/startup/">Mehr erfahren <svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
                     </div>
                 </div>
                 <div class="grid-x grid-padding-x" data-aos="fade-up">
                     <div class="cell">
                         <div class="dotted">
-                            <img class="full" src="/static/img/team/office.jpg" alt="Team">
+                            <img src="/static/img/team/office@800.jpg" alt="Eingangsbereich des Seantis-Büros in Luzern" class="full" width="800" height="450"
+        srcset="/static/img/team/office@400.jpg 400w, /static/img/team/office@800.jpg 800w, /static/img/team/office@1200.jpg 1200w, /static/img/team/office@1600.jpg 1600w"
+        sizes="(min-width: 75em) 1120px, calc(100vw - 40px)"
+        loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -276,394 +509,347 @@
 
         <div id="customers">
             <div class="grid-container">
-                <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                        <div class="intro">
-                            <h4><small>Gemeinsam zum Erfolg</small></h4>
-                            <h3>Überzeugende Lösungen &ndash; erfolgreiche Kunden</h3>
-                            <p>Der Kunde steht immer im Zentrum. Mit unseren langjährigen Kunden pflegen wir offene und vertrauensvolle Beziehungen.</p>
-                            <p><a href="/portrait/">&rarr; mehr erfahren</a></p>
-                        </div>
-                    </div>
-                </div>
+                <div class="section-intro">
+                    <div>
+                        
+    <p class="section-label" data-aos="accent" data-aos-offset="20" data-aos-once="true">
+        <svg width="31" height="10" viewBox="0 0 31 10" aria-hidden="true" focusable="false">
+            <circle cx="3" cy="5" r="2.75" fill="#004b87"/>
+            <circle cx="13.5" cy="5" r="3.5" fill="#0077c8"/>
+            <circle cx="26" cy="5" r="4.25" fill="#41b6e6"/>
+        </svg>
+        Gemeinsam zum Erfolg
+    </p>
 
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.usz.ch"><img src="/static/img/customers/usz.png" alt="UniversitätsSpital Zürich"></a>
-                        </div>
+                        <h2>Überzeugende Lösungen &ndash; erfolgreiche Kunden</h2>
                     </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.chuv.ch"><img src="/static/img/customers/chuv.png" alt="Centre hospitalier universitaire vaudois"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="https://www.hug.ch"><img src="/static/img/customers/hug.png" alt="Hôpitaux Universitaires Gèneve"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.msd.ch"><img src="/static/img/customers/msd.svg" alt="MSD"></a>
-                        </div>
+                    <div>
+                        <p>Der Kunde steht immer im Zentrum. Mit unseren langjährigen Kunden pflegen wir offene und vertrauensvolle Beziehungen.</p>
+                        <a href="/portrait/">Mehr erfahren <svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
                     </div>
                 </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.zg.ch"><img src="/static/img/customers/zg.svg" alt="Kanton Zug"></a>
-                        </div>
+                <section class="customer-gallery" aria-label="Kundenlogos">
+                    <div class="customer-logos" id="customer-logos">
+                        <a href="http://www.pilatus-aircraft.com">
+    <img src="/static/img/customers/pilatus.svg" alt="Pilatus Aircraft"
+        loading="lazy">
+</a>
+                        <a href="http://www.usz.ch">
+    <img src="/static/img/customers/usz@352.png" alt="UniversitätsSpital Zürich" width="352" height="100"
+        srcset="/static/img/customers/usz@176.png 176w, /static/img/customers/usz@352.png 352w, /static/img/customers/usz@528.png 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.zg.ch">
+    <img src="/static/img/customers/zg.svg" alt="Kanton Zug"
+        loading="lazy">
+</a>
+                        <a href="http://www.unibe.ch">
+    <img src="/static/img/customers/universitaet-bern.svg" alt="Universität Bern"
+        loading="lazy">
+</a>
+                        <a href="http://www.gl.ch">
+    <img src="/static/img/customers/gl.svg" alt="Kanton Glarus"
+        loading="lazy">
+</a>
+                        <a href="http://www.msd.ch">
+    <img src="/static/img/customers/msd.svg" alt="MSD"
+        loading="lazy">
+</a>
+                        <a href="http://www.concordia.ch">
+    <img src="/static/img/customers/concordia.svg" alt="Concordia"
+        loading="lazy">
+</a>
+                        <a href="https://www.hug.ch">
+    <img src="/static/img/customers/hug@352.png" alt="Hôpitaux Universitaires Genève" width="352" height="81"
+        srcset="/static/img/customers/hug@176.png 176w, /static/img/customers/hug@352.png 352w, /static/img/customers/hug.png 430w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.lu.ch">
+    <img src="/static/img/customers/lu.svg" alt="Kanton Luzern"
+        loading="lazy">
+</a>
+                        <a href="http://www.chuv.ch">
+    <img src="/static/img/customers/chuv@352.png" alt="Centre hospitalier universitaire vaudois" width="352" height="74"
+        srcset="/static/img/customers/chuv@176.png 176w, /static/img/customers/chuv@352.png 352w, /static/img/customers/chuv.png 490w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="https://www.geistlich-pharma.com">
+    <img src="/static/img/customers/geistlich-pharma@352.jpg" alt="Geistlich Pharma" width="352" height="201"
+        srcset="/static/img/customers/geistlich-pharma@176.jpg 176w, /static/img/customers/geistlich-pharma@352.jpg 352w, /static/img/customers/geistlich-pharma@528.jpg 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.sg.ch">
+    <img src="/static/img/customers/sg.svg" alt="Kanton St.Gallen"
+        loading="lazy">
+</a>
+                        <a href="http://www.ilo.org">
+    <img src="/static/img/customers/ilo@352.png" alt="International Labour Organization" width="352" height="127"
+        srcset="/static/img/customers/ilo@176.png 176w, /static/img/customers/ilo@352.png 352w, /static/img/customers/ilo.png 477w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.bs.ch">
+    <img src="/static/img/customers/bs@352.png" alt="Kanton Basel-Stadt" width="352" height="211"
+        srcset="/static/img/customers/bs@176.png 176w, /static/img/customers/bs@352.png 352w, /static/img/customers/bs@528.png 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.mt.com">
+    <img src="/static/img/customers/mt.svg" alt="Mettler Toledo"
+        loading="lazy">
+</a>
+                        <a href="http://www.ebikon.ch">
+    <img src="/static/img/customers/ebikon@352.png" alt="Gemeinde Ebikon" width="352" height="63"
+        srcset="/static/img/customers/ebikon@176.png 176w, /static/img/customers/ebikon@352.png 352w, /static/img/customers/ebikon.png 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.gr.ch">
+    <img src="/static/img/customers/gr.svg" alt="Kanton Graubünden"
+        loading="lazy">
+</a>
+                        <a href="http://www.projuventute.ch">
+    <img src="/static/img/customers/pro-juventute.svg" alt="Pro Juventute"
+        loading="lazy">
+</a>
+                        <a href="http://www.sh.ch">
+    <img src="/static/img/customers/sh.svg" alt="Kanton Schaffhausen"
+        loading="lazy">
+</a>
+                        <a href="http://www.scqm.ch">
+    <img src="/static/img/customers/scqm.svg" alt="Swiss Clinical Quality Management in Rheumatic Diseases"
+        loading="lazy">
+</a>
+                        <a href="http://www.ar.ch">
+    <img src="/static/img/customers/ar.svg" alt="Kanton Appenzell Ausserrhoden"
+        loading="lazy">
+</a>
+                        <a href="http://stadt.winterthur.ch">
+    <img src="/static/img/customers/winterthur.svg" alt="Stadt Winterthur"
+        loading="lazy">
+</a>
+                        <a href="http://www.ibdnet.ch">
+    <img src="/static/img/customers/ibdnet.svg" alt="IBDnet"
+        loading="lazy">
+</a>
+                        <a href="http://www.nokera.com">
+    <img src="/static/img/customers/nokera.svg" alt="NOKERA"
+        loading="lazy">
+</a>
+                        <a href="http://www.baar.ch">
+    <img src="/static/img/customers/baar@352.png" alt="Gemeinde Baar" width="352" height="103"
+        srcset="/static/img/customers/baar@176.png 176w, /static/img/customers/baar@352.png 352w, /static/img/customers/baar@528.png 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.ai.ch">
+    <img src="/static/img/customers/ai.svg" alt="Kanton Appenzell Innerrhoden"
+        loading="lazy">
+</a>
+                        <a href="http://www.ssipm.ch">
+    <img src="/static/img/customers/ssipm@352.png" alt="SSIPM" width="352" height="78"
+        srcset="/static/img/customers/ssipm@176.png 176w, /static/img/customers/ssipm@352.png 352w, /static/img/customers/ssipm@528.png 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.sz.ch">
+    <img src="/static/img/customers/sz.svg" alt="Kanton Schwyz"
+        loading="lazy">
+</a>
+                        <a href="https://www.baselland.ch">
+    <img src="/static/img/customers/bl.svg" alt="Kanton Basel-Landschaft"
+        loading="lazy">
+</a>
+                        <a href="http://www.duerrenaesch.ch">
+    <img src="/static/img/customers/duerrenaesch.svg" alt="Gemeinde Dürrenäsch"
+        loading="lazy">
+</a>
+                        <a href="http://www.ottenbach.ch">
+    <img src="/static/img/customers/ottenbach@352.png" alt="Gemeinde Ottenbach" width="352" height="124"
+        srcset="/static/img/customers/ottenbach@176.png 176w, /static/img/customers/ottenbach@352.png 352w, /static/img/customers/ottenbach@528.png 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.neuenkirch.ch">
+    <img src="/static/img/customers/neuenkirch.svg" alt="Gemeinde Neuenkirch"
+        loading="lazy">
+</a>
                     </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.gr.ch"><img src="/static/img/customers/gr.svg" alt="Kanton Graubünden"></a>
-                        </div>
+                    <div class="customer-tools slider-controls" hidden>
+                        <span class="customer-position slider-position" aria-hidden="true">
+                            <span class="current"></span>
+                            <span class="customer-progress slider-progress"></span>
+                            <span class="total"></span>
+                        </span>
+                        <button type="button" aria-label="Vorherige Kundenlogos" aria-controls="customer-logos" data-step="-1">
+                            <svg class="lucide lucide-arrow-left" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-left"></use>
+    </svg>
+                        </button>
+                        <button type="button" aria-label="Nächste Kundenlogos" aria-controls="customer-logos" data-step="1">
+                            <svg class="lucide lucide-arrow-right" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg>
+                        </button>
+                        <span class="show-for-sr" role="status" aria-atomic="true"></span>
                     </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.sg.ch"><img src="/static/img/customers/sg.svg" alt="Kanton St.Gallen"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.sz.ch"><img src="/static/img/customers/sz.svg" alt="Kanton Schwyz"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.lu.ch"><img src="/static/img/customers/lu.svg" alt="Kanton Luzern"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ai.ch"><img src="/static/img/customers/ai.svg" alt="Kanton Appenzell Innerrhoden"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.gl.ch"><img src="/static/img/customers/gl.svg" alt="Kanton Glarus"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.sh.ch"><img src="/static/img/customers/sh.svg" alt="Kanton Schaffhausen"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ar.ch"><img src="/static/img/customers/ar.svg" alt="Kanton Appenzell Ausserrhoden"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.bs.ch"><img src="/static/img/customers/bs.png" alt="Kanton Basel-Stadt"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="https://www.baselland.ch"><img src="/static/img/customers/bl.svg" alt="Kanton Basel-Landschaft"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://stadt.winterthur.ch"><img src="/static/img/customers/winterthur.svg" alt="Stadt Winterthur"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.baar.ch"><img src="/static/img/customers/baar.png" alt="Gemeinde Baar"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="https://www.geistlich-pharma.com"><img src="/static/img/customers/geistlich-pharma.jpg" alt="Geistlich Pharma"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ilo.org"><img src="/static/img/customers/ilo.png" alt="International Labour Organization"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ottenbach.ch"><img src="/static/img/customers/ottenbach.png" alt="Gemeinde Ottenbach"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.projuventute.ch"><img src="/static/img/customers/pro-juventute.svg" alt="Pro Juventute"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.scqm.ch"><img src="/static/img/customers/scqm.svg" alt="Swiss Clinical Quality Management in Rheumatic Diseases"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ibdnet.ch"><img src="/static/img/customers/ibdnet.svg" alt="IBDnet"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.mt.com"><img src="/static/img/customers/mt.svg" alt="Mettler Toledo"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ebikon.ch"><img src="/static/img/customers/ebikon.png" alt="Gemeinde Ebikon"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.duerrenaesch.ch"><img src="/static/img/customers/duerrenaesch.svg" alt="Gemeinde Dürrenäsch"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.ssipm.ch"><img src="/static/img/customers/ssipm.png" alt="SSIPM"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.neuenkirch.ch"><img src="/static/img/customers/neuenkirch.svg" alt="Gemeinde Neuenkirch"></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.unibe.ch"><img src="/static/img/customers/universitaet-bern.svg" alt="Univesität Bern"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.concordia.ch"><img src="/static/img/customers/concordia.svg" alt="Concordia"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.nokera.com"><img src="/static/img/customers/nokera.svg" alt="NOKERA"></a>
-                        </div>
-                    </div>
-                    <div class="large-3 small-6 medium-3 cell">
-                        <div class="card">
-                            <a href="http://www.pilatus-aircraft.com"><img src="/static/img/customers/pilatus.svg" alt="Pilatus Aircraft"></a>
-                        </div>
-                    </div>
-                </div>
+                </section>
             </div>
         </div>
 
-        <div class="listing">
-            <div class="grid-container">
+        
+        <section id="erfolgsgeschichten" class="grid-container" aria-labelledby="stories-heading">
+            <div class="section-intro">
+                <div>
+                    
+    <p class="section-label" data-aos="accent" data-aos-offset="20" data-aos-once="true">
+        <svg width="31" height="10" viewBox="0 0 31 10" aria-hidden="true" focusable="false">
+            <circle cx="3" cy="5" r="2.75" fill="#004b87"/>
+            <circle cx="13.5" cy="5" r="3.5" fill="#0077c8"/>
+            <circle cx="26" cy="5" r="4.25" fill="#41b6e6"/>
+        </svg>
+        Aus der Praxis
+    </p>
+
+                    <h2 id="stories-heading">Erfolgsgeschichten</h2>
+                </div>
+                <a class="story-link" href="/success-stories/">Alle Erfolgsgeschichten <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
+            </div>
+            
                 <div class="grid-x grid-padding-x">
-                    <div class="large-5 large-offset-1 medium-10 medium-offset-1 cell">
-                        <div class="intro">
-                            <h4><small>Lösungen, die einfach funktionieren</small></h4>
-                            <h3>Erfolgsgeschichten</h3>
-                            <p>Gemeinsam mit unseren Kunden schreiben wir seit mehr als zehn Jahren Erfolgsgeschichten mit Software.</p>
-                            <p><a href="/success-stories/">&rarr; mehr erfahren</a></p>
-                        </div>
+                    <div class="cell large-7">
+                        
+    <a class="story" href="/success-stories/planung-helikopterfluege/" aria-labelledby="story-planung-helikopterfluege">
+        
+            
+            
+                <img src="/success-stories/planung-helikopterfluege/og_image@800.jpg" alt="Helikopter im Anflug auf einen verschneiten Landeplatz" width="800" height="420"
+        srcset="/success-stories/planung-helikopterfluege/og_image@400.jpg 400w, /success-stories/planung-helikopterfluege/og_image@800.jpg 800w, /success-stories/planung-helikopterfluege/og_image.jpg 1194w"
+        sizes="(min-width: 75em) 664px, (min-width: 64em) 58vw, calc(100vw - 40px)"
+        loading="lazy">
+            
+        
+        
+            <p class="story-label">
+                <span>Aviatik</span>
+                &nbsp;·&nbsp;
+                Linth Air Service
+            </p>
+        
+        <h3 id="story-planung-helikopterfluege">
+            
+            Helikopterflüge auf der Karte planen
+        </h3>
+        <p class="story-summary">Wer Start und Ziel auswählt, sieht sofort die Flugzeit und den Preis pro Sitzplatz. Die Karte zeigt auch, wo der Helikopter landen darf.</p>
+        <span class="story-link">So funktioniert die Flugplanung <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></span>
+    </a>
+
+                    </div>
+                    <div class="cell large-5 more-stories">
+                        
+                            
+    <a class="story" href="/success-stories/landsgemeinde/" aria-labelledby="story-landsgemeinde">
+        
+        
+            <p class="story-label">
+                <span>Direkte Demokratie</span>
+                &nbsp;·&nbsp;
+                Kanton Glarus
+            </p>
+        
+        <h3 id="story-landsgemeinde">
+            <span>Die Landsgemeinde</span>
+            im Liveticker verfolgen
+        </h3>
+        <p class="story-summary">Videos zeigen die Versammlung auf dem Zaunplatz in Glarus. Dokumente aus dem Landesarchiv lassen sich im Volltext durchsuchen.</p>
+        <span class="story-link">Zum Portal der Landsgemeinde <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></span>
+    </a>
+
+                        
+                            
+    <a class="story" href="/success-stories/reservationssystem-zug/" aria-labelledby="story-reservationssystem-zug">
+        
+        
+            <p class="story-label">
+                <span>Verwaltung</span>
+                &nbsp;·&nbsp;
+                Kanton Zug
+            </p>
+        
+        <h3 id="story-reservationssystem-zug">
+            <span>Ein Reservationssystem</span>
+            für Kanton und Gemeinden
+        </h3>
+        <p class="story-summary">Über die Open-Source-Plattform admin.digital können Zuger Gemeinden, Schulen und kantonale Ämter ihre Räume online zur Reservation anbieten.</p>
+        <span class="story-link">Zum Zuger Reservationssystem <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></span>
+    </a>
+
+                        
                     </div>
                 </div>
-                <div class="grid-x grid-padding-x" data-equalizer data-equalize-on="medium">
-                    
-                        <div class="large-4 medium-6 cell">
-                            <div class="card" data-equalizer-watch>
-                                
-                                
-                                <div class="card-head ">
-                                    <a href="/success-stories/abrechnungssystem-kantonsrat-zug/">
-                                        <img src="/success-stories/abrechnungssystem-kantonsrat-zug/og_image@600.jpg" alt="Digitale Entschädigungsabrechnung für den Kantonsrat Zug">
-                                    </a>
-                                </div>
-                                
-                                <div class="card-section">
-                                    <h4>Digitale Entschädigungsabrechnung für den Kantonsrat Zug</h4>
-                                    <p>Mit dem Abrechnungssystem von admin.digital führt der Kantonsrat Zug Sitzungsteilnahmen und Entschädigungen in einem durchgängigen digitalen Ablauf zusammen. Von der Erfassung bis zur Abrechnung unterstützt die Lösung Ratsmitglieder, Kommissionspräsidien und Verwaltung bei ihren jeweiligen Aufgaben.</p>
-                                    <a href="/success-stories/abrechnungssystem-kantonsrat-zug/">&rarr; mehr erfahren</a>
-                                </div>
-                            </div>
-                        </div>
-                    
-                        <div class="large-4 medium-6 cell">
-                            <div class="card" data-equalizer-watch>
-                                
-                                
-                                <div class="card-head ">
-                                    <a href="/success-stories/planung-helikopterfluege/">
-                                        <img src="/success-stories/planung-helikopterfluege/og_image@600.jpg" alt="Helikopterflüge digital planen und buchen">
-                                    </a>
-                                </div>
-                                
-                                <div class="card-section">
-                                    <h4>Helikopterflüge digital planen und buchen</h4>
-                                    <p>Für die Linth Air Service hat Seantis ein intuitives Online-Buchungstool für Helikopterflüge entwickelt. Kundinnen und Kunden setzen Start- und Zielpunkte direkt auf einer interaktiven Karte; darauf basierend berechnet das System automatisch Distanz, Flugzeit und Sitzplatzkosten für unterschiedliche Helikoptertypen.</p>
-                                    <a href="/success-stories/planung-helikopterfluege/">&rarr; mehr erfahren</a>
-                                </div>
-                            </div>
-                        </div>
-                    
-                        <div class="large-4 medium-6 cell">
-                            <div class="card" data-equalizer-watch>
-                                
-                                
-                                <div class="card-head ">
-                                    <a href="/success-stories/reservationssystem-zug/">
-                                        <img src="/success-stories/reservationssystem-zug/9bd35044599a2@600.jpeg" alt="Kanton Zug setzt auf Open-Source für Raumreservationen">
-                                    </a>
-                                </div>
-                                
-                                <div class="card-section">
-                                    <h4>Kanton Zug setzt auf Open-Source für Raumreservationen</h4>
-                                    <p>Die Zuger Gemeinden führen gemeinsam mit dem Kanton ein einheitliches Online-Reservationstool für Räume und Infrastrukturen ein. Die auf der Open-Source-Plattform admin.digital basierende Lösung wird in den kommenden Monaten schrittweise in allen Gemeinden ausgerollt.</p>
-                                    <a href="/success-stories/reservationssystem-zug/">&rarr; mehr erfahren</a>
-                                </div>
-                            </div>
-                        </div>
-                    
-                        <div class="large-4 medium-6 cell">
-                            <div class="card" data-equalizer-watch>
-                                
-                                
-                                <div class="card-head ">
-                                    <a href="/success-stories/landsgemeinde/">
-                                        <img src="/success-stories/landsgemeinde/og_image@600.jpg" alt="Digitales Publikationsportal für die Landsgemeinde Glarus">
-                                    </a>
-                                </div>
-                                
-                                <div class="card-section">
-                                    <h4>Digitales Publikationsportal für die Landsgemeinde Glarus</h4>
-                                    <p>Die Landsgemeinde Glarus wird durch ein neues digitales Publikationsportal unterstützt, das vor, während und nach der Versammlung zum Einsatz kommt.</p>
-                                    <a href="/success-stories/landsgemeinde/">&rarr; mehr erfahren</a>
-                                </div>
-                            </div>
-                        </div>
-                    
-                        <div class="large-4 medium-6 cell">
-                            <div class="card" data-equalizer-watch>
-                                
-                                
-                                <div class="card-head padded">
-                                    <a href="/success-stories/privatim/">
-                                        <img src="/success-stories/privatim/og_image@600.png" alt="Austauschplattform für Datenschutzbeauftragte">
-                                    </a>
-                                </div>
-                                
-                                <div class="card-section">
-                                    <h4>Austauschplattform für Datenschutzbeauftragte</h4>
-                                    <p>Die neu entwickelte Austauschplattform für Datenschutzbeauftragte erleichtert die Zusammenarbeit zwischen Schweizer Kantonen, Gemeinden und dem Bund im Bereich Datenschutz.</p>
-                                    <a href="/success-stories/privatim/">&rarr; mehr erfahren</a>
-                                </div>
-                            </div>
-                        </div>
-                    
-                        <div class="large-4 medium-6 cell">
-                            <div class="card" data-equalizer-watch>
-                                
-                                
-                                <div class="card-head ">
-                                    <a href="/success-stories/online-planauflage/">
-                                        <img src="/success-stories/online-planauflage/online-planauflage@600.jpg" alt="Online Planauflage für Gemeindeverwaltungen">
-                                    </a>
-                                </div>
-                                
-                                <div class="card-section">
-                                    <h4>Online Planauflage für Gemeindeverwaltungen</h4>
-                                    <p>Mit admin.digital publizieren seit Anfang 2024 bereits über 20 Luzerner Gemeinden ihre Baugesuche datenschutzkonform im Internet.</p>
-                                    <a href="/success-stories/online-planauflage/">&rarr; mehr erfahren</a>
-                                </div>
-                            </div>
-                        </div>
-                    
-                        <div class="large-4 medium-6 cell">
-                            <div class="card" data-equalizer-watch>
-                                
-                                
-                                <div class="card-head padded">
-                                    <a href="/success-stories/aircraft-configurator-pilatus/">
-                                        <img src="/success-stories/aircraft-configurator-pilatus/1-Pilatus-Configurator@600.png" alt="Digitaler Konfigurator für die Pilatus Flugzeugwerke">
-                                    </a>
-                                </div>
-                                
-                                <div class="card-section">
-                                    <h4>Digitaler Konfigurator für die Pilatus Flugzeugwerke</h4>
-                                    <p>Im Auftrag der Pilatus Aircraft hat seantis einen digitalen Konfigurator für den PC-24 Businessjet entwickelt.</p>
-                                    <a href="/success-stories/aircraft-configurator-pilatus/">&rarr; mehr erfahren</a>
-                                </div>
-                            </div>
-                        </div>
-                    
-                        <div class="large-4 medium-6 cell">
-                            <div class="card" data-equalizer-watch>
-                                
-                                
-                                <div class="card-head ">
-                                    <a href="/success-stories/deep-learning-xray/">
-                                        <img src="/success-stories/deep-learning-xray/Xray@600.jpg" alt="Deep Learning zum Scoring von Röntgenbildern">
-                                    </a>
-                                </div>
-                                
-                                <div class="card-section">
-                                    <h4>Deep Learning zum Scoring von Röntgenbildern</h4>
-                                    <p>Zusammen mit der Zürcher Hochschule für Angewandte Wissenschaften (ZHAW) hat seantis ein Maschine Learning Modell für das Scoring von Röntgenbildern entwickelt.</p>
-                                    <a href="/success-stories/deep-learning-xray/">&rarr; mehr erfahren</a>
-                                </div>
-                            </div>
-                        </div>
-                    
-                        <div class="large-4 medium-6 cell">
-                            <div class="card" data-equalizer-watch>
-                                
-                                
-                                <div class="card-head padded">
-                                    <a href="/success-stories/wahl-abstimmungsresultate/">
-                                        <img src="/success-stories/wahl-abstimmungsresultate/Portale@600.png" alt="Besser Informiert am Wahlsonntag">
-                                    </a>
-                                </div>
-                                
-                                <div class="card-section">
-                                    <h4>Besser Informiert am Wahlsonntag</h4>
-                                    <p>Auf den neuen Datenportalen der Kantone Graubünden, Schwyz und Zug werden die Ergebnisse der Wahlen und Abstimmungen publiziert.</p>
-                                    <a href="/success-stories/wahl-abstimmungsresultate/">&rarr; mehr erfahren</a>
-                                </div>
-                            </div>
-                        </div>
-                    
-                </div>
-            </div>
-        </div>
+            
+        </section>
 
         <div id="award">
             <div class="grid-container">
-                <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                        <h4><small>Preisgekrönte Plattformen</small></h4>
-                        <h3>Auszeichnungen</h3>
+                <div class="section-intro">
+                    <div>
+                        
+    <p class="section-label" data-aos="accent" data-aos-offset="20" data-aos-once="true">
+        <svg width="31" height="10" viewBox="0 0 31 10" aria-hidden="true" focusable="false">
+            <circle cx="3" cy="5" r="2.75" fill="#004b87"/>
+            <circle cx="13.5" cy="5" r="3.5" fill="#0077c8"/>
+            <circle cx="26" cy="5" r="4.25" fill="#41b6e6"/>
+        </svg>
+        Preisgekrönte Plattformen
+    </p>
+
+                        <h2>Auszeichnungen</h2>
                     </div>
-                </div>
-                <div class="grid-x grid-padding-x">
-                    <div class="large-7 large-offset-1 medium-10 medium-offset-1 cell">
-                        <p>Für die von uns entwickelten Lösungen durften wir zahlreiche Preise und Auszeichnungen entgegennehmen. Aber wir sammeln keine Awards, sondern das positive Feedback der User unserer Plattformen sowie unserer Kunden. </p>
-                        <p><a href="/portrait/awards/">&rarr; mehr erfahren</a></p>
+                    <div>
+                        <p>Für die von uns entwickelten Lösungen durften wir zahlreiche Preise und Auszeichnungen entgegennehmen. Aber wir sammeln keine Awards, sondern das positive Feedback der User unserer Plattformen sowie unserer Kunden.</p>
+                        <a href="/portrait/awards/">Mehr erfahren <svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#arrow-right"></use>
+    </svg></a>
                     </div>
                 </div>
                 <div class="grid-x grid-padding-x" data-aos="fade-up">
                     <div class="cell">
                         <div class="dotted">
-                            <img class="full" src="/static/img/bosw.jpg" alt="Best of Swiss Web 2019">
+                            <img src="/static/img/bosw@800.jpg" alt="Das Projektteam feiert bei Best of Swiss Web 2019" class="full" width="800" height="600"
+        srcset="/static/img/bosw@400.jpg 400w, /static/img/bosw@800.jpg 800w, /static/img/bosw@1200.jpg 1200w, /static/img/bosw.jpg 1600w"
+        sizes="(min-width: 75em) 1120px, calc(100vw - 40px)"
+        loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -671,75 +857,98 @@
         </div>
 
     </div>
+</main>
 
+        </div>
 
-        <footer>
-            <div class="grid-container">
-                <div class="grid-x grid-padding-x">
-                    <div class="large-8 medium-8 cell">
-                        <h4>Building data-driven web applications with an open-source toolset and an agile mindset</h4>
-                        <p>Wir entwickeln qualitativ hochstehende Software. Dazu setzen wir auf die besten Open Source
-                            Entwickler-Tools und arbeiten gemäss Agiler Methodik.</p>
-                        <a href="http://www.swissmadesoftware.org">
-                            <img id="swissmadesoftware" src="/static/img/swissmadesoftware.png"
-                                alt="Swiss made software" />
-                        </a>
-                        <div class="bosw">
-                            <a href="https://www.bestofswissweb.ch">
-                                <img src="/static/img/bosw-2019.png" alt="Best of Swiss Web 2019" />
-                                <img src="/static/img/bosw-2016.svg" alt="Best of Swiss Web 2016" />
-                            </a>
-                            <a href="https://www.berufsbildungplus.ch">
-                                <img src="/static/img/vignette-sbfi.png" alt="Lehrbetrieb" />
-                            </a>
-                            <a href="/portrait/informationssicherheit-iso-27001/">
-                                <img src="/static/img/attesta-iso-label-EN-27001-white.png"
-                                    alt="ISO/IEC 27001:2022" />
-                            </a>
-                        </div>
-                    </div>
-                    <div class="large-4 medium-4 cell">
-                        <h5>Cloud Platform</h5>
-                        <ul>
-                            <li><a href="http://www.healthdata.ai">HealthData.ai</a></li>
-                            <li><a href="https://admin.digital">OneGov Cloud</a></li>
-                            <li><a href="http://www.mycontrol.aero">myControl.aero</a></li>
-                        </ul>
-                        <a class="button" href="/contact/">Kontakt</a>
-                    </div>
+        
+    <footer lang="de">
+        <div class="grid-container">
+            <div class="footer-content">
+                <div>
+                    <h2>Seantis AG</h2>
+                    <p>Pilatusstrasse 3, 6003 Luzern</p>
+                    
+    <address>
+        <a href="mailto:info@seantis.ch">
+            <svg class="lucide lucide-mail" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#mail"></use>
+    </svg>info@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            <svg class="lucide lucide-phone" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#phone"></use>
+    </svg>+41 41 511 22 50
+        </a>
+    </address>
+
                 </div>
-
-                <div class="grid-x grid-padding-x">
-                    <div class="large-12 cell">
-                        <div id="copyright">© 2005 - 2026 by Seantis AG | Lektor powered &
-                            built with Python | <a href="/datenschutzerklaerung/">Datenschutzerklärung</a></div>
-                    </div>
+                <nav aria-label="Cloud-Plattformen">
+                    <h2>Cloud-Plattformen</h2>
+                    <a href="http://www.healthdata.ai">HealthData.ai</a>
+                    <a href="https://admin.digital">OneGov Cloud</a>
+                    <a href="http://www.mycontrol.aero">myControl.aero</a>
+                </nav>
+                <div class="footer-badges">
+                    <a href="http://www.swissmadesoftware.org">
+                        <img src="/static/img/swissmadesoftware@380.png" alt="Swiss made software" id="swissmadesoftware" width="380" height="89"
+        srcset="/static/img/swissmadesoftware@190.png 190w, /static/img/swissmadesoftware@380.png 380w, /static/img/swissmadesoftware@570.png 570w"
+        sizes="190px"
+        loading="lazy">
+                    </a>
+                    <a href="https://www.berufsbildungplus.ch">
+                        <img src="/static/img/vignette-sbfi@160.png" alt="Lehrbetrieb" width="160" height="160"
+        srcset="/static/img/vignette-sbfi@80.png 80w, /static/img/vignette-sbfi@160.png 160w, /static/img/vignette-sbfi@240.png 240w"
+        sizes="76px"
+        loading="lazy">
+                    </a>
+                    <a href="/portrait/informationssicherheit-iso-27001/">
+                        <img src="/static/img/attesta-iso-label-EN-27001-white@160.png" alt="ISO/IEC 27001:2022" width="160" height="160"
+        srcset="/static/img/attesta-iso-label-EN-27001-white@80.png 80w, /static/img/attesta-iso-label-EN-27001-white@160.png 160w, /static/img/attesta-iso-label-EN-27001-white@240.png 240w"
+        sizes="76px"
+        loading="lazy">
+                    </a>
                 </div>
-
             </div>
-        </footer>
+            <div id="copyright">
+                <span>© 2005–2026 Seantis AG</span>
+                <a href="/contact/">So erreichen Sie uns</a>
+                <a href="/datenschutzerklaerung/">Datenschutzerklärung</a>
+                <label class="theme-choice">
+                    Farbschema
+                    <select id="theme-choice">
+                        <option value="system">Automatisch</option>
+                        <option value="light">Hell</option>
+                        <option value="dark">Dunkel</option>
+                    </select>
+                    <svg class="lucide lucide-chevron-down" width="16" height="16" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=19c72a52#chevron-down"></use>
+    </svg>
+                </label>
+            </div>
+        </div>
+    </footer>
+
     </div>
 
     <script src="/static/js/jquery.min.js?h=ee48592d"></script>
 
     <script src="/static/js/aos.js?h=e38950c1"></script>
     <script>
-        AOS.init();
+        AOS.init({ disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
     </script>
 
     <script src="/static/js/what-input.min.js?h=d37c555d"></script>
     <script src="/static/js/foundation.min.js?h=507bf6ca"></script>
-    <script src="/static/js/tipuesearch_set.js?h=51d521ed"></script>
-    <script src="/static/js/tipuesearch.min.js?h=bd976a7c"></script>
-    <script src="/static/js/app.js?h=a7d8dbf4"></script>
+    <script src="/static/js/app.js?h=e4906acf"></script>
 
     <script>
-        $(document).foundation();
-
-        $(function () {
-            $(".storybox-" + (new Date().getTime() % 4 + 1)).css("display", "block");
-        });
-
          
     </script>
 

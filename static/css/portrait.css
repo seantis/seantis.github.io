@@ -1,0 +1,109 @@
+.portrait {
+    row-gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.portrait-columns {
+    display: grid;
+    gap: 1rem 1.875rem;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media screen and (min-width: 48em) {
+    .portrait-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.team-grid p:last-child,
+.team-grid ul,
+.team-grid .card {
+    margin-bottom: 0;
+}
+
+.team-grid p {
+    text-wrap: pretty;
+}
+
+.team-grid {
+    max-width: 29rem;
+    row-gap: clamp(2.6rem, 4vw, 3.5rem);
+}
+
+.team-grid h3 {
+    margin: 0 0 .25rem;
+    font-size: clamp(1.35rem, 2vw, 1.6rem);
+}
+
+.team-grid .card .card-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
+}
+
+.team-grid .card-section > p {
+    margin: 0;
+}
+
+@media screen and (min-width: 48em) {
+    .team-grid {
+        max-width: 60rem;
+    }
+
+    /* Each pair shares rows for the photo, name, role, biography and links. */
+    .team-grid .card {
+        display: grid;
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+    }
+
+    .team-grid .card-section {
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+    }
+}
+
+.team-grid .bio li::before {
+    color: var(--sky);
+}
+
+.team-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: .25rem 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, .3);
+}
+
+.team-contacts a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .5rem;
+}
+
+.team-contacts a[href^="mailto:"] {
+    flex-basis: 100%;
+    font-size: clamp(.875rem, 4.4vw, 1em);
+}
+
+.team-contacts i {
+    width: 1.15em;
+    margin: 0;
+}
+
+.publications {
+    margin-left: 0;
+}
+
+.publications li {
+    padding-left: 1em;
+}
+
+.publications li + li {
+    margin-top: .75rem;
+}
+
+.image-band {
+    padding-block: clamp(2rem, 4vw, 3rem);
+}
