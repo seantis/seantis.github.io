@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     
+    
 <script>
 (() => {
     const key = 'seantis-theme';
@@ -22,7 +23,7 @@
         root.dataset.theme = dark ? 'dark' : 'light';
         if (toggle) {
             toggle.setAttribute('aria-pressed', String(dark));
-            toggle.title = dark ? 'Hellen Modus aktivieren' : 'Dunklen Modus aktivieren';
+            toggle.title = dark ? "Hellen Modus aktivieren" : "Dunklen Modus aktivieren";
             choice.value = preference;
         }
     }
@@ -77,21 +78,23 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Das Seantis-Team bei der Arbeit im Büro in Luzern.">
+    
     <link rel="stylesheet" href="/static/css/foundation.min.css?h=883e6026">
     <link rel="stylesheet" href="/static/css/fira.css?h=bcd50a1c">
     <link rel="stylesheet" href="/static/css/fontawesome.min.css?h=20d2d431">
-    <link rel="stylesheet" href="/static/css/custom.css?h=6fb8526f">
+    <link rel="stylesheet" href="/static/css/custom.css?h=6572c389">
     <link rel="stylesheet" href="/static/css/aos.css?h=9a26a349" />
 
     <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
     <link rel="stylesheet" href="/static/css/post-list.css?h=06b038f7">
     <link rel="stylesheet" href="/static/css/search.css?h=9aef6a0f">
-    <script src="/static/js/search.js?h=23fe11ac" defer></script>
+    <script src="/static/js/search.js?h=93ed9436" defer></script>
 
 </head>
 
 <body class="model-search">
 
+    
     
     
 
@@ -170,6 +173,26 @@
         
     
                 <div class="nav-extra">
+                    
+                        <div class="language-switch hide-for-print" role="group" aria-label="Sprache">
+                            
+                                
+                                
+                                
+                                    <span aria-current="true" title="Deutsch">
+                                        <span aria-hidden="true">DE</span><span class="show-for-sr">Deutsch</span>
+                                    </span>
+                                
+                            
+                                
+                                
+                                
+                                    <a href="/en/search/" lang="en" hreflang="en"
+                                       aria-label="English" title="English">EN</a>
+                                
+                            
+                        </div>
+                    
                     <button class="theme-toggle" type="button" aria-label="Dunkler Modus" aria-pressed="false">
                         <svg class="lucide lucide-moon" width="20" height="20" viewBox="0 0 24 24"
         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -318,7 +341,8 @@
             
 
             
-    <main class="grid-container main-content paginated post-list" data-index="/static/js/tipuesearch_content__primary.json">
+    <main class="grid-container main-content paginated post-list" data-index="/static/js/tipuesearch_content_de.json"
+        data-messages='{"title": "Suche nach \u00ab{query}\u00bb | Seantis AG", "heading": "Suchresultate f\u00fcr \u00ab{query}\u00bb", "loading": "Suche l\u00e4uft \u2026", "page": "Seite {page} von {pages}", "one": "{count} Treffer", "other": "{count} Treffer", "empty": "Keine Treffer. Versuchen Sie einen anderen oder k\u00fcrzeren Suchbegriff.", "unavailable": "Die Suche ist momentan nicht verf\u00fcgbar. Bitte versuchen Sie es sp\u00e4ter erneut."}'>
         <div class="page-text" id="search-help">
             <noscript><p>Bitte aktivieren Sie JavaScript für die Suche.</p></noscript>
             <h2>Direkt zu</h2>
@@ -412,12 +436,14 @@
                     <a href="http://www.mycontrol.aero">myControl.aero</a>
                 </nav>
                 <div class="footer-badges">
-                    <a href="https://www.berufsbildungplus.ch">
-                        <img src="/static/img/vignette-sbfi@160.png" alt="Lehrbetrieb" width="160" height="160"
+                    
+                        <a href="https://www.berufsbildungplus.ch">
+                            <img src="/static/img/vignette-sbfi@160.png" alt="Lehrbetrieb" width="160" height="160"
         srcset="/static/img/vignette-sbfi@80.png 80w, /static/img/vignette-sbfi@160.png 160w, /static/img/vignette-sbfi@240.png 240w"
         sizes="76px"
         loading="lazy">
-                    </a>
+                        </a>
+                    
                     <a href="/portrait/informationssicherheit-iso-27001/">
                         <img src="/static/img/attesta-iso-label-EN-27001-white@160.png" alt="ISO/IEC 27001:2022" width="160" height="160"
         srcset="/static/img/attesta-iso-label-EN-27001-white@80.png 80w, /static/img/attesta-iso-label-EN-27001-white@160.png 160w, /static/img/attesta-iso-label-EN-27001-white@240.png 240w"
@@ -464,7 +490,7 @@
 
     <script src="/static/js/what-input.min.js?h=d37c555d"></script>
     <script src="/static/js/foundation.min.js?h=507bf6ca"></script>
-    <script src="/static/js/app.js?h=9c2c835e"></script>
+    <script src="/static/js/app.js?h=c587102a"></script>
 
     <script>
          

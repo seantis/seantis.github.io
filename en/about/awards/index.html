@@ -1,0 +1,468 @@
+<!doctype html>
+<html class="no-js" lang="en-US" dir="ltr" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+
+<head>
+    
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    
+    
+<script>
+(() => {
+    const key = 'seantis-theme';
+    const root = document.documentElement;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference = 'system';
+    let toggle, choice;
+
+    function apply(value) {
+        preference = value === 'dark' || value === 'light' ? value : 'system';
+        const dark = preference === 'system' ? system.matches : preference === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (toggle) {
+            toggle.setAttribute('aria-pressed', String(dark));
+            toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+            choice.value = preference;
+        }
+    }
+
+    function restore() {
+        try {
+            apply(localStorage.getItem(key));
+        } catch {
+            apply(preference);
+        }
+    }
+
+    function choose(value) {
+        apply(value);
+        try {
+            if (value === 'system') localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+        } catch {
+            // The controls also work when the browser blocks storage.
+        }
+    }
+
+    restore();
+    document.addEventListener('DOMContentLoaded', () => {
+        toggle = document.querySelector('.theme-toggle');
+        choice = document.getElementById('theme-choice');
+        apply(preference);
+        toggle.addEventListener('click', () => choose(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+        choice.addEventListener('change', () => choose(choice.value));
+    });
+    system.addEventListener('change', () => apply(preference));
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) restore();
+    });
+})();
+</script>
+    <title>Awards | Seantis AG</title>
+    <meta name="description" content="Our web applications have earned a number of awards and honors.">
+    <link rel="canonical" href="https://www.seantis.ch/en/about/awards/">
+    <meta property="og:site_name" content="Seantis AG">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.seantis.ch/en/about/awards/">
+    <meta property="og:title" content="Awards">
+    <meta property="og:description" content="Our web applications have earned a number of awards and honors.">
+    
+    <meta property="og:image" content="https://www.seantis.ch/portrait/awards/mood@1200.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="The team celebrates on the red carpet at the awards ceremony.">
+    
+        <link rel="alternate" hreflang="de-CH" href="https://www.seantis.ch/portrait/awards/">
+        <link rel="alternate" hreflang="en-US" href="https://www.seantis.ch/en/about/awards/">
+    
+    <link rel="stylesheet" href="/static/css/foundation.min.css?h=883e6026">
+    <link rel="stylesheet" href="/static/css/fira.css?h=bcd50a1c">
+    <link rel="stylesheet" href="/static/css/fontawesome.min.css?h=20d2d431">
+    <link rel="stylesheet" href="/static/css/custom.css?h=6572c389">
+    <link rel="stylesheet" href="/static/css/aos.css?h=9a26a349" />
+
+    <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
+    <link rel="stylesheet" href="/static/css/sidebar.css?h=cf08cf83">
+
+</head>
+
+<body class="model-page">
+
+    
+    
+    
+        
+        
+        
+    
+
+    
+
+    <a href="#content" class="skip-link" lang="en">Skip to content</a>
+    <div lang="en" class="off-canvas position-left" id="offCanvas" data-off-canvas>
+
+        <!-- Close button -->
+        <button class="close-button" aria-label="Close menu" type="button" data-close>
+            <svg class="lucide lucide-x" width="24" height="24" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#x"></use>
+    </svg>
+        </button>
+
+        <!-- Menu -->
+        <ul class="vertical menu">
+            
+            <li class=" active"><a href="/en/about/">About us</a></li>
+            
+            <li class=" "><a href="/en/software-development/">Software development</a></li>
+            
+            <li class=" "><a href="/en/services/">Services</a></li>
+            
+            <li class=" "><a href="/en/case-studies/">Case studies</a></li>
+            
+            <li class=" "><a href="/en/careers/">Careers</a></li>
+            
+            <li class="contact "><a href="/en/contact/">Contact</a></li>
+            
+        </ul>
+
+    </div>
+
+    <div class="off-canvas-content" data-off-canvas-content>
+        <header class="site-header" lang="en">
+            <nav class="grid-container site-nav" aria-label="Main navigation">
+                <a class="nav-home" href="/en/" aria-label="Home" >
+                    <svg class="lucide lucide-house" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#house"></use>
+    </svg>
+                </a>
+                
+        
+            <a class="nav-link " href="/en/about/"
+                aria-current="true">
+                
+                About us
+            </a>
+        
+            <a class="nav-link " href="/en/software-development/"
+                >
+                
+                Software development
+            </a>
+        
+            <a class="nav-link " href="/en/services/"
+                >
+                
+                Services
+            </a>
+        
+            <a class="nav-link " href="/en/case-studies/"
+                >
+                
+                Case studies
+            </a>
+        
+    
+                <div class="nav-extra">
+                    
+                        <div class="language-switch hide-for-print" role="group" aria-label="Language">
+                            
+                                
+                                
+                                
+                                    <a href="/portrait/awards/" lang="de" hreflang="de"
+                                       aria-label="Deutsch" title="Deutsch">DE</a>
+                                
+                            
+                                
+                                
+                                
+                                    <span aria-current="true" title="English">
+                                        <span aria-hidden="true">EN</span><span class="show-for-sr">English</span>
+                                    </span>
+                                
+                            
+                        </div>
+                    
+                    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+                        <svg class="lucide lucide-moon" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#moon"></use>
+    </svg>
+                        <svg class="lucide lucide-sun" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#sun"></use>
+    </svg>
+                    </button>
+                    
+        
+            <a class="nav-link " href="/en/careers/"
+                >
+                
+                Careers
+            </a>
+        
+            <a class="nav-link contact" href="/en/contact/"
+                >
+                <svg class="lucide lucide-user-round" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#user-round"></use>
+    </svg>
+                Contact
+            </a>
+        
+    
+                </div>
+                <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
+                    aria-label="Open menu">
+                    <svg class="lucide lucide-menu" width="26" height="26" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#menu"></use>
+    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="brand" lang="en">
+            <div class="grid-container">
+                
+                <a class="brand-logo" href="/en/" style="--logo: url('/static/img/logo.svg?h=13e2ad85')">
+                    <img src="/static/img/logo.svg?h=13e2ad85" alt="Seantis home" width="226" height="65">
+                </a>
+                <div class="site-search">
+                    <button type="button" class="search-toggle" aria-label="Search" aria-controls="search-form"
+                        aria-expanded="false">
+                        <svg class="lucide lucide-search" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#search"></use>
+    </svg>
+                        <svg class="lucide lucide-x" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#x"></use>
+    </svg>
+                    </button>
+                    <form id="search-form" action="/en/search/" role="search">
+                        <input type="search" name="q" id="tipue_search_input" aria-label="Search term"
+                            placeholder="Search this site">
+                        <button type="submit" class="button"><svg class="lucide lucide-search" width="17" height="17" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#search"></use>
+    </svg> Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-content">
+            
+                <div class="head page-intro" id="content" tabindex="-1">
+        <div class="grid-container sidebar-layout">
+            <div class="cell">
+                
+                    <p class="page-label">
+                        About us
+                        
+                    </p>
+                
+                <h1>Awards</h1>
+                
+                    <p class="lead">Our web applications have earned a number of awards and honors.</p>
+                
+                
+                    
+                
+            </div>
+            <div class="share-actions hide-for-print" role="group" aria-labelledby="share-title">
+        <p class="page-label" id="share-title">
+            Share
+        </p>
+        <button type="button" class="share-toggle" hidden aria-controls="share-options">
+            <svg class="lucide lucide-share-2" width="19" height="19" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#share-2"></use>
+    </svg> Share
+        </button>
+        <div id="share-options">
+            <button type="button" hidden data-url="https://www.seantis.ch/en/about/awards/"
+                data-copied="Link copied"
+                data-prompt="Copy this link">
+                <svg class="lucide lucide-link" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#link"></use>
+    </svg>
+                <span aria-live="polite">Copy link</span>
+            </button>
+            <a href="mailto:?subject=Awards&amp;body=https%3A//www.seantis.ch/en/about/awards/">
+                <svg class="lucide lucide-mail" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg> Send by email
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.seantis.ch/en/about/awards/"
+                target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin" aria-hidden="true"></i>
+                Share on LinkedIn
+            </a>
+        </div>
+    </div>
+        </div>
+    </div>
+
+            
+
+            
+    
+    <main class="main-content">
+        <div class="grid-container">
+            
+            
+                
+    <figure class="page-figure page-text" data-aos="fade-up">
+        <div class="dotted">
+            
+                <img src="/portrait/awards/mood@800.jpg" alt="The team celebrates on the red carpet at the awards ceremony." width="800" height="600"
+        srcset="/portrait/awards/mood@400.jpg 400w, /portrait/awards/mood@800.jpg 800w, /portrait/awards/mood@1440.jpg 1440w"
+        sizes="(max-width: 48em) calc(100vw - 40px), 696px"
+        loading="eager">
+            
+        </div>
+        
+    </figure>
+
+            
+            
+            <div class="page-text">
+                <h2>OneGov Award (2023)</h2>
+<p>The OneGov.ch association recognized <strong><a href="/en/case-studies/meggen-municipal-portal/">Meggen’s municipal web portal</a></strong> with the 2023 OneGov Award. Meggen joined other municipalities in adopting our open-source digital government platform, developed in Lucerne. We worked with Meggen to expand the platform. Because we offer it as a service, every municipality that uses <a href="https://www.admin.digital/"><strong>admin.digital</strong></a> benefits from the improvements.</p>
+<h2>OneGov Award (2020)</h2>
+<p>The OneGov.ch association presented the 2020 OneGov Award to <strong><a href="/en/case-studies/swissvotes/">Swissvotes</a></strong>, the most comprehensive database of Swiss popular votes. Since August 2019, anyone has been able to explore the data through a new web application built on OneGov Cloud. Swissvotes is a project of <a href="https://anneepolitique.swiss">Année Politique Suisse</a> at the <a href="https://www.unibe.ch">University of Bern</a>.</p>
+<h2>Best of Swiss Web (2019)</h2>
+<p>We worked with our partner Netcetera to develop <strong><a href="/en/case-studies/feriennet-pro-juventute/">Feriennet</a></strong> for the <a href="https://www.projuventute.ch">Pro Juventute Foundation</a>. The platform makes it easy to plan, coordinate, and run activities for children during school breaks. That means more fun for kids and less stress for parents. In April 2019, the Best of Swiss Web jury awarded Feriennet silver in the Public Affairs category.</p>
+<h2>OneGov Award (2018)</h2>
+<p>At its seventh annual meeting in St. Gallen, the OneGov.ch association presented its first award for innovative ideas, exceptional achievements, and outstanding projects. The <strong>Pro Juventute Foundation</strong> won for <strong>Feriennet</strong>, its booking platform for supervised activities during school breaks.</p>
+<p>The jury highlighted the cloud hosting, the ease with which organizers could list activities, and the inviting way the platform presented them to children and parents. It also praised the option to book remaining spots directly and the use of the Gale-Shapley algorithm to match children with activities.</p>
+<h2>Swiss Quality Award for Innovations in Healthcare (2017)</h2>
+<p>Our <strong>patient app</strong> took second place in this national competition. Patients use the app to record symptoms such as joint pain and skin problems, as well as their medication use between appointments. The data helps patients and doctors discuss changes, track the disease more precisely, and adjust treatment.</p>
+<h2>Best of Swiss Web (2016)</h2>
+<p>Seantis received a Best of Swiss Web award for the <strong>OneGov Cloud digital government platform</strong> at the awards ceremony at the Zurich Convention Center. Best of Swiss Web is an initiative of the Swiss Internet Industry Association (simsa) and Netzmedien AG, Switzerland’s leading trade publisher for IT, the web, telecommunications, and consumer electronics. The organizers describe it as Europe’s oldest internet award.</p>
+<h2>E-Government Switzerland innovation funding (2016)</h2>
+<p>The E-Government Switzerland program office awarded CHF 40,000 to our <strong><a href="/en/case-studies/election-and-referendum-results/">online portal for election and referendum results</a></strong>. It was one of four projects to receive support under the 2016–2017 innovation program. We developed the portal for the cantons of Graubünden, Schwyz, and Zug.</p>
+
+            </div>
+        </div>
+        
+    
+    
+
+    </main>
+
+        </div>
+
+        
+    <footer lang="en">
+        <div class="grid-container">
+            <div class="footer-content">
+                <div>
+                    <h2>Seantis AG</h2>
+                    <p>Pilatusstrasse 3, 6003 Luzern, Switzerland</p>
+                    
+    <address>
+        <a href="mailto:info@seantis.ch">
+            <svg class="lucide lucide-mail" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg>info@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            <svg class="lucide lucide-phone" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#phone"></use>
+    </svg>+41 41 511 22 50
+        </a>
+    </address>
+
+                </div>
+                <nav aria-label="Cloud platforms">
+                    <h2>Cloud platforms</h2>
+                    <a href="http://www.healthdata.ai">HealthData.ai</a>
+                    <a href="https://admin.digital">OneGov Cloud</a>
+                    <a href="http://www.mycontrol.aero">myControl.aero</a>
+                </nav>
+                <div class="footer-badges">
+                    
+                    <a href="/en/about/information-security-iso-27001/">
+                        <img src="/static/img/attesta-iso-label-EN-27001-white@160.png" alt="ISO/IEC 27001:2022" width="160" height="160"
+        srcset="/static/img/attesta-iso-label-EN-27001-white@80.png 80w, /static/img/attesta-iso-label-EN-27001-white@160.png 160w, /static/img/attesta-iso-label-EN-27001-white@240.png 240w"
+        sizes="76px"
+        loading="lazy">
+                    </a>
+                    <a class="footer-wordmark" href="https://www.swissmadesoftware.org">
+                        <img src="/static/img/swissmadesoftware@380.png" alt="Swiss made software" width="380" height="89"
+        srcset="/static/img/swissmadesoftware@190.png 190w, /static/img/swissmadesoftware@380.png 380w, /static/img/swissmadesoftware@570.png 570w"
+        sizes="190px"
+        loading="lazy">
+                    </a>
+                </div>
+            </div>
+            <div id="copyright">
+                <span>© 2005–2026 Seantis AG</span>
+                <a href="/en/contact/">Contact us</a>
+                <a href="/en/privacy/">Privacy policy</a>
+                <label class="theme-choice">
+                    Color scheme
+                    <select id="theme-choice">
+                        <option value="system">Automatic</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                    <svg class="lucide lucide-chevron-down" width="16" height="16" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#chevron-down"></use>
+    </svg>
+                </label>
+            </div>
+        </div>
+    </footer>
+
+    </div>
+
+    <script src="/static/js/jquery.min.js?h=ee48592d"></script>
+
+    <script src="/static/js/aos.js?h=e38950c1"></script>
+    <script>
+        AOS.init({ disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
+    </script>
+
+    <script src="/static/js/what-input.min.js?h=d37c555d"></script>
+    <script src="/static/js/foundation.min.js?h=507bf6ca"></script>
+    <script src="/static/js/app.js?h=c587102a"></script>
+
+    <script>
+         
+    </script>
+
+</body>
+
+</html>

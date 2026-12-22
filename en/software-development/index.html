@@ -1,0 +1,554 @@
+<!doctype html>
+<html class="no-js" lang="en-US" dir="ltr" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+
+<head>
+    
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    
+    
+<script>
+(() => {
+    const key = 'seantis-theme';
+    const root = document.documentElement;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference = 'system';
+    let toggle, choice;
+
+    function apply(value) {
+        preference = value === 'dark' || value === 'light' ? value : 'system';
+        const dark = preference === 'system' ? system.matches : preference === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (toggle) {
+            toggle.setAttribute('aria-pressed', String(dark));
+            toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+            choice.value = preference;
+        }
+    }
+
+    function restore() {
+        try {
+            apply(localStorage.getItem(key));
+        } catch {
+            apply(preference);
+        }
+    }
+
+    function choose(value) {
+        apply(value);
+        try {
+            if (value === 'system') localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+        } catch {
+            // The controls also work when the browser blocks storage.
+        }
+    }
+
+    restore();
+    document.addEventListener('DOMContentLoaded', () => {
+        toggle = document.querySelector('.theme-toggle');
+        choice = document.getElementById('theme-choice');
+        apply(preference);
+        toggle.addEventListener('click', () => choose(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+        choice.addEventListener('change', () => choose(choice.value));
+    });
+    system.addEventListener('change', () => apply(preference));
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) restore();
+    });
+})();
+</script>
+    <title>Agile software development | Seantis AG</title>
+    <meta name="description" content="At the start of a project, you rarely know every feature you’ll need. We work in short development cycles and decide together what to build next.">
+    <link rel="canonical" href="https://www.seantis.ch/en/software-development/">
+    <meta property="og:site_name" content="Seantis AG">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.seantis.ch/en/software-development/">
+    <meta property="og:title" content="Agile software development">
+    <meta property="og:description" content="At the start of a project, you rarely know every feature you’ll need. We work in short development cycles and decide together what to build next.">
+    
+    <meta property="og:image" content="https://www.seantis.ch/softwareentwicklung/mood@1200.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="681">
+    <meta property="og:image:alt" content="A Git diagram shows how developers work on separate branches and merge their changes.">
+    
+        <link rel="alternate" hreflang="de-CH" href="https://www.seantis.ch/softwareentwicklung/">
+        <link rel="alternate" hreflang="en-US" href="https://www.seantis.ch/en/software-development/">
+    
+    <link rel="stylesheet" href="/static/css/foundation.min.css?h=883e6026">
+    <link rel="stylesheet" href="/static/css/fira.css?h=bcd50a1c">
+    <link rel="stylesheet" href="/static/css/fontawesome.min.css?h=20d2d431">
+    <link rel="stylesheet" href="/static/css/custom.css?h=6572c389">
+    <link rel="stylesheet" href="/static/css/aos.css?h=9a26a349" />
+
+    <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
+    <link rel="stylesheet" href="/static/css/sidebar.css?h=cf08cf83">
+
+</head>
+
+<body class="model-page">
+
+    
+    
+    
+        
+        
+        
+    
+
+    
+
+    <a href="#content" class="skip-link" lang="en">Skip to content</a>
+    <div lang="en" class="off-canvas position-left" id="offCanvas" data-off-canvas>
+
+        <!-- Close button -->
+        <button class="close-button" aria-label="Close menu" type="button" data-close>
+            <svg class="lucide lucide-x" width="24" height="24" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#x"></use>
+    </svg>
+        </button>
+
+        <!-- Menu -->
+        <ul class="vertical menu">
+            
+            <li class=" "><a href="/en/about/">About us</a></li>
+            
+            <li class=" active"><a href="/en/software-development/">Software development</a></li>
+            
+            <li class=" "><a href="/en/services/">Services</a></li>
+            
+            <li class=" "><a href="/en/case-studies/">Case studies</a></li>
+            
+            <li class=" "><a href="/en/careers/">Careers</a></li>
+            
+            <li class="contact "><a href="/en/contact/">Contact</a></li>
+            
+        </ul>
+
+    </div>
+
+    <div class="off-canvas-content" data-off-canvas-content>
+        <header class="site-header" lang="en">
+            <nav class="grid-container site-nav" aria-label="Main navigation">
+                <a class="nav-home" href="/en/" aria-label="Home" >
+                    <svg class="lucide lucide-house" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#house"></use>
+    </svg>
+                </a>
+                
+        
+            <a class="nav-link " href="/en/about/"
+                >
+                
+                About us
+            </a>
+        
+            <a class="nav-link " href="/en/software-development/"
+                aria-current="true">
+                
+                Software development
+            </a>
+        
+            <a class="nav-link " href="/en/services/"
+                >
+                
+                Services
+            </a>
+        
+            <a class="nav-link " href="/en/case-studies/"
+                >
+                
+                Case studies
+            </a>
+        
+    
+                <div class="nav-extra">
+                    
+                        <div class="language-switch hide-for-print" role="group" aria-label="Language">
+                            
+                                
+                                
+                                
+                                    <a href="/softwareentwicklung/" lang="de" hreflang="de"
+                                       aria-label="Deutsch" title="Deutsch">DE</a>
+                                
+                            
+                                
+                                
+                                
+                                    <span aria-current="true" title="English">
+                                        <span aria-hidden="true">EN</span><span class="show-for-sr">English</span>
+                                    </span>
+                                
+                            
+                        </div>
+                    
+                    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+                        <svg class="lucide lucide-moon" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#moon"></use>
+    </svg>
+                        <svg class="lucide lucide-sun" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#sun"></use>
+    </svg>
+                    </button>
+                    
+        
+            <a class="nav-link " href="/en/careers/"
+                >
+                
+                Careers
+            </a>
+        
+            <a class="nav-link contact" href="/en/contact/"
+                >
+                <svg class="lucide lucide-user-round" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#user-round"></use>
+    </svg>
+                Contact
+            </a>
+        
+    
+                </div>
+                <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
+                    aria-label="Open menu">
+                    <svg class="lucide lucide-menu" width="26" height="26" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#menu"></use>
+    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="brand" lang="en">
+            <div class="grid-container">
+                
+                <a class="brand-logo" href="/en/" style="--logo: url('/static/img/logo.svg?h=13e2ad85')">
+                    <img src="/static/img/logo.svg?h=13e2ad85" alt="Seantis home" width="226" height="65">
+                </a>
+                <div class="site-search">
+                    <button type="button" class="search-toggle" aria-label="Search" aria-controls="search-form"
+                        aria-expanded="false">
+                        <svg class="lucide lucide-search" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#search"></use>
+    </svg>
+                        <svg class="lucide lucide-x" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#x"></use>
+    </svg>
+                    </button>
+                    <form id="search-form" action="/en/search/" role="search">
+                        <input type="search" name="q" id="tipue_search_input" aria-label="Search term"
+                            placeholder="Search this site">
+                        <button type="submit" class="button"><svg class="lucide lucide-search" width="17" height="17" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#search"></use>
+    </svg> Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-content">
+            
+                <div class="head page-intro" id="content" tabindex="-1">
+        <div class="grid-container sidebar-layout">
+            <div class="cell">
+                
+                    <p class="page-label">
+                        Agile software development
+                        
+                    </p>
+                
+                <h1>A predictable budget, even when requirements change</h1>
+                
+                    <p class="lead">At the start of a project, you rarely know every feature you’ll need. We work in short development cycles and decide together what to build next.</p>
+                
+                
+                    
+                
+            </div>
+            <div class="share-actions hide-for-print" role="group" aria-labelledby="share-title">
+        <p class="page-label" id="share-title">
+            Share
+        </p>
+        <button type="button" class="share-toggle" hidden aria-controls="share-options">
+            <svg class="lucide lucide-share-2" width="19" height="19" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#share-2"></use>
+    </svg> Share
+        </button>
+        <div id="share-options">
+            <button type="button" hidden data-url="https://www.seantis.ch/en/software-development/"
+                data-copied="Link copied"
+                data-prompt="Copy this link">
+                <svg class="lucide lucide-link" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#link"></use>
+    </svg>
+                <span aria-live="polite">Copy link</span>
+            </button>
+            <a href="mailto:?subject=A%20predictable%20budget%2C%20even%20when%20requirements%20change&amp;body=https%3A//www.seantis.ch/en/software-development/">
+                <svg class="lucide lucide-mail" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg> Send by email
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.seantis.ch/en/software-development/"
+                target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin" aria-hidden="true"></i>
+                Share on LinkedIn
+            </a>
+        </div>
+    </div>
+        </div>
+    </div>
+
+            
+
+            
+    
+    <main class="main-content">
+        <div class="grid-container sidebar-layout">
+            
+            
+                
+    <figure class="page-figure page-text" data-aos="fade-up">
+        <div class="dotted">
+            
+                <img src="/softwareentwicklung/mood@800.jpg" alt="A Git diagram shows how developers work on separate branches and merge their changes." width="800" height="454"
+        srcset="/softwareentwicklung/mood@400.jpg 400w, /softwareentwicklung/mood@800.jpg 800w, /softwareentwicklung/mood@1440.jpg 1440w"
+        sizes="(max-width: 48em) calc(100vw - 40px), 696px"
+        loading="eager">
+            
+        </div>
+        
+    </figure>
+
+            
+            
+                
+    <aside class="side-panel topic-panel" aria-label="Topics and contact">
+        <nav aria-labelledby="topics-title">
+            <h2 id="topics-title">On this page</h2>
+            
+                <a href="#iron-triangle"><span>The iron triangle</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#complexity"><span>Why software projects are complex</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#mvp"><span>Minimum viable product (MVP)</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#iterations"><span>A spending cap for each iteration</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#working-software"><span>Working software</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#transparency-and-quality"><span>Transparency and quality</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#reading-list"><span>Reading list</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+            
+        </nav>
+        <div class="topic-contact">
+            <h3>Contact</h3>
+            
+    <address>
+        <a href="mailto:info@seantis.ch?subject=Inquiry%20%E2%80%93%20Agile%20software%20development">
+            <svg class="lucide lucide-mail" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg>info@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            <svg class="lucide lucide-phone" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#phone"></use>
+    </svg>+41 41 511 22 50
+        </a>
+    </address>
+
+        </div>
+    </aside>
+
+            
+            <div class="page-text">
+                <h2 id="iron-triangle" tabindex="-1">The iron triangle</h2><p>In traditional project management, the iron triangle describes the relationship between time, cost, and scope, including the quality of the work. A project can meet its goals only if those three factors stay in balance. If the scope is fixed, you may need to invest more time or money. If the budget and deadline are fixed, you need flexibility in what you deliver.</p>
+<p>In software development, requirements evolve as a project progresses. The scope changes along with them, and the work can quickly exceed the original budget and schedule.</p>
+<h2 id="complexity" tabindex="-1">Why software projects are complex</h2><p>Software development is hard to predict. Adding people to a team can even slow it down. New team members need time to get up to speed, and a larger team spends more time coordinating its work. As Frederick P. Brooks put it in <em>The Mythical Man-Month</em>, “Adding manpower to a late software project makes it later.”</p>
+<p>Brooks showed why you can’t freely trade time for effort. Doubling the team size won’t necessarily cut the schedule in half.</p>
+<p><strong>We agree on the project’s duration and budget up front. We deliberately keep the scope flexible so we can adjust the features we build as requirements change.</strong></p>
+<h2 id="mvp" tabindex="-1">Minimum viable product (MVP)</h2><p>At Seantis, we start with a <a href="/en/startup/">minimum viable product (MVP)</a>. This is the first version you can test under real working conditions. It includes only the features essential to the product’s purpose. Delivering this small first version lets us get feedback quickly and use resources efficiently.</p>
+<p>An MVP offers a low-cost, low-risk way to test a technical approach or a new idea as long as it still reflects the underlying business model or core process. Keeping the focus narrow limits the work involved and reduces the risk of building the wrong product.</p>
+<h2 id="iterations" tabindex="-1">A spending cap for each iteration</h2><p>Once we’ve delivered and tested the MVP, we work in short development cycles, typically ten days each. One of the principles of agile development is to deliver working software frequently. You can see measurable results early on, and we can respond quickly to changing requirements.</p>
+<p>Each cycle has a spending cap that protects your budget. We agree on the budget and duration of each cycle and decide together at the start which features to build.</p>
+<p>Any unfinished work moves to the next cycle. This gives us room to adjust the scope while keeping time and costs within the agreed limits.</p>
+<h2 id="working-software" tabindex="-1">Working software</h2><p>Working software is the primary measure of progress in agile development. At the end of each iteration, our team delivers a working version that adds or improves the features we agreed on. Continuous integration and automated tests keep the software ready for production after every cycle. Short feedback loops help us catch and fix quality issues while they’re still small.</p>
+<h2 id="transparency-and-quality" tabindex="-1">Transparency and quality</h2><p>The iron triangle reminds us to keep time, cost, and scope in balance. Starting with an MVP limits risk and gives you something useful early on. Short iterations make spending predictable. At the end of each one, you can try the software, give us feedback, and adjust priorities.</p>
+<p>You can see where your time and money go, and our team can focus on delivering high-quality software that helps you do your work.</p>
+<h3 id="reading-list" tabindex="-1">Reading list</h3><ul>
+<li>Robert C. Martin (2019). Clean Agile: Back to Basics</li>
+<li>Robert C. Martin (2017). Clean Architecture: A Craftsman's Guide to Software Structure and Design</li>
+<li>Robert C. Martin (2011). The Clean Coder: A Code of Conduct for Professional Programmers</li>
+<li>Sandro Mancuso (2014). The Software Craftsman: Professionalism, Pragmatism, Pride</li>
+<li>Fred Brooks (1995). The Mythical Man-Month: Essays on Software Engineering</li>
+<li>Fred Brooks (1986). No Silver Bullet — Essence and Accidents of Software Engineering</li>
+<li>Andrew Hunt, David Thomas (1999). The Pragmatic Programmer: From Journeyman to Master</li>
+<li>Kent Beck (2002). Test Driven Development: By Example</li>
+<li>Erich Gamma, Richard Helm (1994). Design Patterns: Elements of Reusable Object-Oriented Software</li>
+<li>Kent Beck and Cynthia Andres (2004). Extreme Programming Explained: Embrace Change</li>
+<li>Eric J. Evans (2003). Domain-Driven Design: Tackling Complexity in the Heart of Software</li>
+<li>Martin Fowler (1996). Analysis Patterns: Reusable Object Models</li>
+<li>Martin Fowler (2002). Patterns of Enterprise Application Architecture</li>
+<li>Martin Fowler (2018). Refactoring: Improving the Design of Existing Code</li>
+</ul>
+
+            </div>
+        </div>
+        
+    
+    
+
+    </main>
+
+        </div>
+
+        
+    <footer lang="en">
+        <div class="grid-container">
+            <div class="footer-content">
+                <div>
+                    <h2>Seantis AG</h2>
+                    <p>Pilatusstrasse 3, 6003 Luzern, Switzerland</p>
+                    
+    <address>
+        <a href="mailto:info@seantis.ch">
+            <svg class="lucide lucide-mail" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg>info@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            <svg class="lucide lucide-phone" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#phone"></use>
+    </svg>+41 41 511 22 50
+        </a>
+    </address>
+
+                </div>
+                <nav aria-label="Cloud platforms">
+                    <h2>Cloud platforms</h2>
+                    <a href="http://www.healthdata.ai">HealthData.ai</a>
+                    <a href="https://admin.digital">OneGov Cloud</a>
+                    <a href="http://www.mycontrol.aero">myControl.aero</a>
+                </nav>
+                <div class="footer-badges">
+                    
+                    <a href="/en/about/information-security-iso-27001/">
+                        <img src="/static/img/attesta-iso-label-EN-27001-white@160.png" alt="ISO/IEC 27001:2022" width="160" height="160"
+        srcset="/static/img/attesta-iso-label-EN-27001-white@80.png 80w, /static/img/attesta-iso-label-EN-27001-white@160.png 160w, /static/img/attesta-iso-label-EN-27001-white@240.png 240w"
+        sizes="76px"
+        loading="lazy">
+                    </a>
+                    <a class="footer-wordmark" href="https://www.swissmadesoftware.org">
+                        <img src="/static/img/swissmadesoftware@380.png" alt="Swiss made software" width="380" height="89"
+        srcset="/static/img/swissmadesoftware@190.png 190w, /static/img/swissmadesoftware@380.png 380w, /static/img/swissmadesoftware@570.png 570w"
+        sizes="190px"
+        loading="lazy">
+                    </a>
+                </div>
+            </div>
+            <div id="copyright">
+                <span>© 2005–2026 Seantis AG</span>
+                <a href="/en/contact/">Contact us</a>
+                <a href="/en/privacy/">Privacy policy</a>
+                <label class="theme-choice">
+                    Color scheme
+                    <select id="theme-choice">
+                        <option value="system">Automatic</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                    <svg class="lucide lucide-chevron-down" width="16" height="16" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#chevron-down"></use>
+    </svg>
+                </label>
+            </div>
+        </div>
+    </footer>
+
+    </div>
+
+    <script src="/static/js/jquery.min.js?h=ee48592d"></script>
+
+    <script src="/static/js/aos.js?h=e38950c1"></script>
+    <script>
+        AOS.init({ disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
+    </script>
+
+    <script src="/static/js/what-input.min.js?h=d37c555d"></script>
+    <script src="/static/js/foundation.min.js?h=507bf6ca"></script>
+    <script src="/static/js/app.js?h=c587102a"></script>
+
+    <script>
+         
+    </script>
+
+</body>
+
+</html>

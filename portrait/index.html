@@ -9,6 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     
+    
 <script>
 (() => {
     const key = 'seantis-theme';
@@ -23,7 +24,7 @@
         root.dataset.theme = dark ? 'dark' : 'light';
         if (toggle) {
             toggle.setAttribute('aria-pressed', String(dark));
-            toggle.title = dark ? 'Hellen Modus aktivieren' : 'Dunklen Modus aktivieren';
+            toggle.title = dark ? "Hellen Modus aktivieren" : "Dunklen Modus aktivieren";
             choice.value = preference;
         }
     }
@@ -78,10 +79,14 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Das Seantis-Team bei der Arbeit im Büro in Luzern.">
+    
+        <link rel="alternate" hreflang="de-CH" href="https://www.seantis.ch/portrait/">
+        <link rel="alternate" hreflang="en-US" href="https://www.seantis.ch/en/about/">
+    
     <link rel="stylesheet" href="/static/css/foundation.min.css?h=883e6026">
     <link rel="stylesheet" href="/static/css/fira.css?h=bcd50a1c">
     <link rel="stylesheet" href="/static/css/fontawesome.min.css?h=20d2d431">
-    <link rel="stylesheet" href="/static/css/custom.css?h=6fb8526f">
+    <link rel="stylesheet" href="/static/css/custom.css?h=6572c389">
     <link rel="stylesheet" href="/static/css/aos.css?h=9a26a349" />
 
     <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
@@ -93,6 +98,7 @@
 
 <body class="model-portrait">
 
+    
     
     
 
@@ -171,6 +177,26 @@
         
     
                 <div class="nav-extra">
+                    
+                        <div class="language-switch hide-for-print" role="group" aria-label="Sprache">
+                            
+                                
+                                
+                                
+                                    <span aria-current="true" title="Deutsch">
+                                        <span aria-hidden="true">DE</span><span class="show-for-sr">Deutsch</span>
+                                    </span>
+                                
+                            
+                                
+                                
+                                
+                                    <a href="/en/about/" lang="en" hreflang="en"
+                                       aria-label="English" title="English">EN</a>
+                                
+                            
+                        </div>
+                    
                     <button class="theme-toggle" type="button" aria-label="Dunkler Modus" aria-pressed="false">
                         <svg class="lucide lucide-moon" width="20" height="20" viewBox="0 0 24 24"
         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -373,41 +399,20 @@
 
                 
                 <div class="page-text">
-                    <p>
-                        Offen für neue Herausforderungen suchen wir in enger
-                        Zusammenarbeit mit unseren Kunden neue Wege. Möglich
-                        macht dies ein vielseitiges Team mit breitem Know-how
-                        und mehr als zehn Jahren Erfahrung in der Entwicklung
-                        von Webapplikationen und Internetservices. Für unsere
-                        Webapplikationen durften wir
-                        <a href="/portrait/awards/">Preise und Auszeichnungen</a>
-                        entgegennehmen.
-                    </p>
-                    <p>
-                        Agile ist für uns ein Mindset.
-                        <a href="/portrait/agile-softwareentwicklung/">Agile als Grundeinstellung</a>
-                        prägt unser Denken und Handeln. Hypothesen für neue
-                        Geschäftsideen und neuste Technologien testen wir mit
-                        unseren <a href="/portrait/ventures/">Ventures</a>.
-                    </p>
-                    <p>
-                        Ein direkter Draht zur Universität Zürich eröffnet uns
-                        den Zugang zu einem grossen Pool an Know-how. Unser
-                        Antrieb sind interessante Projekte, welche unsere
-                        Kunden und uns selbst weiterbringen. Mit unseren
-                        langjährigen Kunden pflegen wir offene und
-                        vertrauensvolle Beziehungen.
-                    </p>
-                    <p>
-                        Wir entwickeln Webapplikationen mit den besten
-                        <a href="/portrait/open-mind-open-source/">Open Source (Web-)Technologien</a>.
-                        Unseren Mitarbeitenden («Hackers») bieten wir ein
-                        optimales Arbeitsumfeld: «<a href="/blog/we-support-the-hacker-pledge/">We support the Hacker Pledge</a>»
-                    </p>
+                    <p>Offen für neue Herausforderungen suchen wir in enger Zusammenarbeit mit unseren Kunden neue Wege. Möglich macht dies ein vielseitiges Team mit breitem Know-how und mehr als zehn Jahren Erfahrung in der Entwicklung von Webapplikationen und Internetservices. Für unsere Webapplikationen durften wir <a href="/portrait/awards/">Preise und Auszeichnungen</a> entgegennehmen.</p>
+                    <p>Agile ist für uns ein Mindset. <a href="/portrait/agile-softwareentwicklung/">Agile als Grundeinstellung</a> prägt unser Denken und Handeln. Hypothesen für neue Geschäftsideen und neuste Technologien testen wir mit unseren <a href="/portrait/ventures/">Ventures</a>.</p>
+                    <p>Ein direkter Draht zur Universität Zürich eröffnet uns den Zugang zu einem grossen Pool an Know-how. Unser Antrieb sind interessante Projekte, welche unsere Kunden und uns selbst weiterbringen. Mit unseren langjährigen Kunden pflegen wir offene und vertrauensvolle Beziehungen.</p>
+                    
+                    
+                        
+                    
+                    <p>Wir entwickeln Webapplikationen mit den besten <a href="/portrait/open-mind-open-source/">Open Source (Web-)Technologien</a>. Unseren Mitarbeitenden («Hackers») bieten wir ein optimales Arbeitsumfeld: «<a href="/blog/we-support-the-hacker-pledge/">We support the Hacker Pledge</a>»</p>
                 </div>
             </div>
 
             
+
+
 <section class="team">
     <p class="section-label">Wir machen es möglich</p>
     <h2 id="team" tabindex="-1">Unser Team</h2>
@@ -428,11 +433,7 @@
                         Solution Architect</strong>
                 </p>
                 <div class="bio">
-                    <p>Fabian studierte Politikwissenschaften, VWL und Allgemeines Staatsrecht. Er
-                        forscht aktuell als freier Doktorand am fakultätsübergreifenden Kompetenzzentrum "<a
-                            href="https://www.dsi.uzh.ch">Digital Society Initiative</a>“ (DSI) der <a
-                            href="http://www.uzh.ch">Universität Zürich</a> zum Thema Cybersecurity. Fabian bringt
-                        digitale Kompetenz in mehrere KMU-Verwaltungsräte.</p>
+                    <p>Fabian studierte Politikwissenschaften, VWL und Allgemeines Staatsrecht. Er forscht aktuell als freier Doktorand am fakultätsübergreifenden Kompetenzzentrum "<a href="https://www.dsi.uzh.ch">Digital Society Initiative</a>“ (DSI) der <a href="http://www.uzh.ch">Universität Zürich</a> zum Thema Cybersecurity. Fabian bringt digitale Kompetenz in mehrere KMU-Verwaltungsräte.</p>
                     <ul>
                         <li>Hermes 5 Foundation</li>
                         <li>ITIL V3 Foundation</li>
@@ -466,12 +467,7 @@
                         Software Engineer, Leitung IT</strong>
                 </p>
                 <div class="bio">
-                    <p>Tobias studierte Informatik an der <a href="http://www.uzh.ch">Universität
-                            Zürich</a> und promovierte ebenda im Bereich Requirements Engineering. Er ist
-                        verantwortlich für die Bereiche technische Spezifikation sowie Entwicklung. Tobias ist der
-                        Kopf hinter unserer Plattform <a href="http://www.healthdata.ai">HealthData.ai</a>. Tobias
-                        programmiert selbst, weil es für ihn keine Theorie ohne Praxis und vice versa geben kann.
-                    </p>
+                    <p>Tobias studierte Informatik an der <a href="http://www.uzh.ch">Universität Zürich</a> und promovierte ebenda im Bereich Requirements Engineering. Er ist verantwortlich für die Bereiche technische Spezifikation sowie Entwicklung. Tobias ist der Kopf hinter unserer Plattform <a href="http://www.healthdata.ai">HealthData.ai</a>. Tobias programmiert selbst, weil es für ihn keine Theorie ohne Praxis und vice versa geben kann.</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:tobias.reinhard@seantis.ch"><i
@@ -497,9 +493,7 @@
                 </div>
                 <p><strong>Software Engineer</strong></p>
                 <div class="bio">
-                    <p>Chantal hat an der Hochschule Luzern Informatik studiert. Zuvor hat sie eine
-                        Lehre als Mediamatikerin absolviert. In ihrer Freizeit findet man sie in der Boulderhalle
-                        oder in der Natur mit ihrem Hund Haku.</p>
+                    <p>Chantal hat an der Hochschule Luzern Informatik studiert. Zuvor hat sie eine Lehre als Mediamatikerin absolviert. In ihrer Freizeit findet man sie in der Boulderhalle oder in der Natur mit ihrem Hund Haku.</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:chantal.trutmann@seantis.ch"><i
@@ -524,11 +518,7 @@
                 </div>
                 <p><strong>Software Engineer</strong></p>
                 <div class="bio">
-                    <p>Christof Weickhardt studiert Data Science an der FHNW in Brugg-Windisch und hat
-                        einen Hintergrund in Software und DevOps Engineering. Schon früh interessierte er sich für
-                        das Programmieren und experimentierte mit Technologien. Wenn er sich nicht gerade in
-                        Technologie vertieft, findet man ihn beim Wandern oder bei Abenteuern mit der Jungwacht
-                        Blauring.</p>
+                    <p>Christof Weickhardt studiert Data Science an der FHNW in Brugg-Windisch und hat einen Hintergrund in Software und DevOps Engineering. Schon früh interessierte er sich für das Programmieren und experimentierte mit Technologien. Wenn er sich nicht gerade in Technologie vertieft, findet man ihn beim Wandern oder bei Abenteuern mit der Jungwacht Blauring.</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:christof.weickhardt@seantis.ch"><i
@@ -555,11 +545,7 @@
                 <p><strong>Software Engineer<br>
                         Informationssicherheitsbeauftragter (ISB)</strong></p>
                 <div class="bio">
-                    <p>Nach der Berufslehre zum Informatiker absolvierte Claudio
-                        ein Informatikstudium an der <a href="https://www.hslu.ch/de-ch/informatik/">Hochschule
-                            Luzern</a>. DevOps ist für ihn die ideale Mischung: Software entwickeln und dafür zu
-                        sorgen, dass diese auch zuverlässig läuft. In der Freizeit tauscht Claudio die Tastatur
-                        gerne gegen Wanderschuhe, Kochlöffel oder eine Gartenschere ein.</p>
+                    <p>Nach der Berufslehre zum Informatiker absolvierte Claudio ein Informatikstudium an der <a href="https://www.hslu.ch/de-ch/informatik/">Hochschule Luzern</a>. DevOps ist für ihn die ideale Mischung: Software entwickeln und dafür zu sorgen, dass diese auch zuverlässig läuft. In der Freizeit tauscht Claudio die Tastatur gerne gegen Wanderschuhe, Kochlöffel oder eine Gartenschere ein.</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:claudio.pilotti@seantis.ch"><i
@@ -585,9 +571,7 @@
                 </div>
                 <p><strong>Software Engineer</strong></p>
                 <div class="bio">
-                    <p>Cyrill hat einen Bachelor of Science in Informatik an der Hochschule
-                        Luzern. Softwareentwicklung war für ihn schon immer Quelle für Inspiration und Faszination.
-                        In seiner Freizeit spielt er gerne Unihockey, Schach und diverse andere Sportarten.</p>
+                    <p>Cyrill hat einen Bachelor of Science in Informatik an der Hochschule Luzern. Softwareentwicklung war für ihn schon immer Quelle für Inspiration und Faszination. In seiner Freizeit spielt er gerne Unihockey, Schach und diverse andere Sportarten.</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:cyrill.kuettel@seantis.ch"><i
@@ -613,10 +597,7 @@
                 </div>
                 <p><strong>Software Engineer</strong></p>
                 <div class="bio">
-                    <p>David hat einen Bachelor of Science in Elektrotechnik und Informationstechnologie
-                        von der <a href="http://www.ethz.ch">ETH Zürich</a>. Er arbeitete an einem Spital in der
-                        Medizininformatik und ist bestens vertraut mit *nix Systemen. Python war für ihn Liebe auf
-                        den ersten Blick.</p>
+                    <p>David hat einen Bachelor of Science in Elektrotechnik und Informationstechnologie von der <a href="http://www.ethz.ch">ETH Zürich</a>. Er arbeitete an einem Spital in der Medizininformatik und ist bestens vertraut mit *nix Systemen. Python war für ihn Liebe auf den ersten Blick.</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:david.salvisberg@seantis.ch"><i
@@ -642,11 +623,7 @@
                 </div>
                 <p><strong>Fachberater admin.digital</strong></p>
                 <div class="bio">
-                    <p>Hermann verfügt über langjährige Erfahrung in der Führung von
-                        Informatik-Projekten in der öffentlichen Verwaltung. Als ehemaliger Gemeindepräsident kennt
-                        er die Herausforderungen an die Gemeinden bei der Umsetzung von digitalen Auftritten und
-                        Dienstleistungen und kann diese kompetent beraten und unterstützen. Seine Freizeit widmet er
-                        seiner Familie, der Blasmusik und langen Radtouren in Europa.</p>
+                    <p>Hermann verfügt über langjährige Erfahrung in der Führung von Informatik-Projekten in der öffentlichen Verwaltung. Als ehemaliger Gemeindepräsident kennt er die Herausforderungen an die Gemeinden bei der Umsetzung von digitalen Auftritten und Dienstleistungen und kann diese kompetent beraten und unterstützen. Seine Freizeit widmet er seiner Familie, der Blasmusik und langen Radtouren in Europa.</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:hermann.bitzi@seantis.ch"><i
@@ -669,11 +646,7 @@
                 </div>
                 <p><strong>Software Engineer</strong></p>
                 <div class="bio">
-                    <p>Reto hat nach der Berufslehre zum Elektromonteur an der
-                        Fachhochschule Luzern Elektrotechnik studiert. In seiner Freizeit bereist Reto gerne die
-                        Welt, insbesondere die USA. Ausserdem ist er aktiv im <a target="_blank"
-                            href="https://pontoniereluzern.ch">Pontonier Sportverein Luzern</a>, wo er mit Ruder
-                        und Stachel die Reuss überquert.</p>
+                    <p>Reto hat nach der Berufslehre zum Elektromonteur an der Fachhochschule Luzern Elektrotechnik studiert. In seiner Freizeit bereist Reto gerne die Welt, insbesondere die USA. Ausserdem ist er aktiv im <a target="_blank" href="https://pontoniereluzern.ch">Pontonier Sportverein Luzern</a>, wo er mit Ruder und Stachel die Reuss überquert.</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:reto.tschuppert@seantis.ch"><i
@@ -698,12 +671,8 @@
                 </div>
                 <p><strong>Good Boy 🐶</strong></p>
                 <div class="bio">
-                    <p>Haku nimmt gerne und freiwillig an langen Sitzungen teil, im Gegensatz zu seinen
-                        Kolleginnen und Kollegen. Zu Hakus wichtigsten Aufgaben zählt das freudige Begrüssen seiner
-                        Mitarbeiter und das Schlafen während der Arbeitszeit. Er fängt Frisbee und hat mehr Follower
-                        auf Social Media als alle anderen des Teams zusammengezählt.</p>
-                    <p>Haku ist ein reinrassiger Welsh Corgi Cardigan mit der Fellfarbe "blue merle" und dem etwas
-                        aussergewöhnlichem Langhaar-Gen.</p>
+                    <p>Haku nimmt gerne und freiwillig an langen Sitzungen teil, im Gegensatz zu seinen Kolleginnen und Kollegen. Zu Hakus wichtigsten Aufgaben zählt das freudige Begrüssen seiner Mitarbeiter und das Schlafen während der Arbeitszeit. Er fängt Frisbee und hat mehr Follower auf Social Media als alle anderen des Teams zusammengezählt.</p>
+                    <p>Haku ist ein reinrassiger Welsh Corgi Cardigan mit der Fellfarbe &#34;blue merle&#34; und dem etwas aussergewöhnlichem Langhaar-Gen.</p>
                 </div>
                 <p class="team-contacts">
                     <a href="mailto:haku@seantis.ch"><i class="far fa-envelope"></i>haku@seantis.ch</a>
@@ -719,13 +688,19 @@
             <section class="page-text">
                 <h2 id="publications" tabindex="-1">Publikationen und Artikel</h2>
                 <ul class="publications">
-                    <li>Reinhard Fabian: <a href="https://www.weka.ch/management/unternehmensfuehrung/newsletter-verwaltungsrat.html">Strategien im Umgang mit Cyber-Risiken</a>, Newsletter Verwaltungsrat 2024/5</li>
-                    <li>Reinhard Fabian: <a href="https://oss-studie.ch/assets/pdfs/OSS-Studie2021.pdf">Offenes Publikationsportal für Wahl- und Abstimmungsdaten</a>, Praxisbeispiel Source Studie Schweiz 2021</li>
-                    <li>Reinhard Fabian: <a href="https://www.inside-it.ch/de/post/die-andere-sicht-vertrauen-in-e-voting-ist-mehr-als-ein-verschluesselungsprotokoll-20201221">Die andere Sicht: Vertrauen in E-Voting ist mehr als ein Verschlüs­selungs­protokoll</a>, Inside IT, 21. Dezember 2020</li>
-                    <li>Reinhard Fabian: <a href="https://www.nzz.ch/schweiz/der-digitale-gegenangriff-ist-keine-gute-verteidigungsstrategie-ld.1568757">Der digitale Gegenangriff ist keine brauchbare Strategie für die Cyber-Verteidigung</a>, Neue Zürcher Zeitung, 1. August 2020</li>
+                    
+                        <li>Reinhard Fabian: <a href="https://www.weka.ch/management/unternehmensfuehrung/newsletter-verwaltungsrat.html">Strategien im Umgang mit Cyber-Risiken</a>, Newsletter Verwaltungsrat 2024/5</li>
+                        <li>Reinhard Fabian: <a href="https://oss-studie.ch/assets/pdfs/OSS-Studie2021.pdf">Offenes Publikationsportal für Wahl- und Abstimmungsdaten</a>, Praxisbeispiel Source Studie Schweiz 2021</li>
+                        <li>Reinhard Fabian: <a href="https://www.inside-it.ch/de/post/die-andere-sicht-vertrauen-in-e-voting-ist-mehr-als-ein-verschluesselungsprotokoll-20201221">Die andere Sicht: Vertrauen in E-Voting ist mehr als ein Verschlüs­selungs­protokoll</a>, Inside IT, 21. Dezember 2020</li>
+                        <li>Reinhard Fabian: <a href="https://www.nzz.ch/schweiz/der-digitale-gegenangriff-ist-keine-gute-verteidigungsstrategie-ld.1568757">Der digitale Gegenangriff ist keine brauchbare Strategie für die Cyber-Verteidigung</a>, Neue Zürcher Zeitung, 1. August 2020</li>
+                    
+                    
                     <li>Rohrbach Janick, Reinhard Tobias, Sick Beate, Dürr Oliver (2019): <a href="https://doi.org/10.1016/j.compeleceng.2019.08.003">Bone erosion scoring for rheumatoid arthritis with deep convolutional neural networks</a>, Computers & Electrical Engineering 2019; 78:472–81</li>
-                    <li>Reinhard Fabian: <a href="https://hrtoday.ch/de/article/einfach-tun-knowing-learning-doing-gap">Einfach tun!</a>, Interview HR Today, 5. November 2019</li>
-                    <li>Reinhard Fabian: <a href="https://www.oss-studie.ch/open-source-studie-2018.pdf">OneGov Cloud – Government as a Platform</a>, Fachbeitrag Source Studie Schweiz 2018</li>
+                    
+                        <li>Reinhard Fabian: <a href="https://hrtoday.ch/de/article/einfach-tun-knowing-learning-doing-gap">Einfach tun!</a>, Interview HR Today, 5. November 2019</li>
+                        <li>Reinhard Fabian: <a href="https://www.oss-studie.ch/open-source-studie-2018.pdf">OneGov Cloud – Government as a Platform</a>, Fachbeitrag Source Studie Schweiz 2018</li>
+                    
+                    
                     <li>Reinhard Tobias (2010): <a href="https://doi.org/10.5167/uzh-43247">Complexity Management in Graphical Models</a>, Doktorarbeit, Universität Zürich</li>
                 </ul>
             </section>
@@ -733,6 +708,7 @@
 
         <div class="image-band">
             
+    
     <section class="grid-container location" aria-labelledby="standort">
         <div class="page-text">
             <h2 id="standort" tabindex="-1">Unser Standort</h2>
@@ -773,6 +749,7 @@
         </div>
 
         
+    
     
         <nav class="grid-container subnavigation" aria-label="Weitere Informationen zu Seantis">
             <ul class="page-text">
@@ -872,12 +849,14 @@
                     <a href="http://www.mycontrol.aero">myControl.aero</a>
                 </nav>
                 <div class="footer-badges">
-                    <a href="https://www.berufsbildungplus.ch">
-                        <img src="/static/img/vignette-sbfi@160.png" alt="Lehrbetrieb" width="160" height="160"
+                    
+                        <a href="https://www.berufsbildungplus.ch">
+                            <img src="/static/img/vignette-sbfi@160.png" alt="Lehrbetrieb" width="160" height="160"
         srcset="/static/img/vignette-sbfi@80.png 80w, /static/img/vignette-sbfi@160.png 160w, /static/img/vignette-sbfi@240.png 240w"
         sizes="76px"
         loading="lazy">
-                    </a>
+                        </a>
+                    
                     <a href="/portrait/informationssicherheit-iso-27001/">
                         <img src="/static/img/attesta-iso-label-EN-27001-white@160.png" alt="ISO/IEC 27001:2022" width="160" height="160"
         srcset="/static/img/attesta-iso-label-EN-27001-white@80.png 80w, /static/img/attesta-iso-label-EN-27001-white@160.png 160w, /static/img/attesta-iso-label-EN-27001-white@240.png 240w"
@@ -924,7 +903,7 @@
 
     <script src="/static/js/what-input.min.js?h=d37c555d"></script>
     <script src="/static/js/foundation.min.js?h=507bf6ca"></script>
-    <script src="/static/js/app.js?h=9c2c835e"></script>
+    <script src="/static/js/app.js?h=c587102a"></script>
 
     <script>
          

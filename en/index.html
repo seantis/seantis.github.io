@@ -1,0 +1,1029 @@
+<!doctype html>
+<html class="no-js" lang="en-US" dir="ltr" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+
+<head>
+    
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    
+    
+<script>
+(() => {
+    const key = 'seantis-theme';
+    const root = document.documentElement;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference = 'system';
+    let toggle, choice;
+
+    function apply(value) {
+        preference = value === 'dark' || value === 'light' ? value : 'system';
+        const dark = preference === 'system' ? system.matches : preference === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (toggle) {
+            toggle.setAttribute('aria-pressed', String(dark));
+            toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+            choice.value = preference;
+        }
+    }
+
+    function restore() {
+        try {
+            apply(localStorage.getItem(key));
+        } catch {
+            apply(preference);
+        }
+    }
+
+    function choose(value) {
+        apply(value);
+        try {
+            if (value === 'system') localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+        } catch {
+            // The controls also work when the browser blocks storage.
+        }
+    }
+
+    restore();
+    document.addEventListener('DOMContentLoaded', () => {
+        toggle = document.querySelector('.theme-toggle');
+        choice = document.getElementById('theme-choice');
+        apply(preference);
+        toggle.addEventListener('click', () => choose(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+        choice.addEventListener('change', () => choose(choice.value));
+    });
+    system.addEventListener('change', () => apply(preference));
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) restore();
+    });
+})();
+</script>
+    <title>Data Driven Web Applications | Seantis AG</title>
+    <meta name="description" content="In Lucerne, Seantis develops web applications for medical research, public administration, and aviation.">
+    <link rel="canonical" href="https://www.seantis.ch/en/">
+    <meta property="og:site_name" content="Seantis AG">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.seantis.ch/en/">
+    <meta property="og:title" content="Seantis AG – Web applications from Lucerne">
+    <meta property="og:description" content="In Lucerne, Seantis develops web applications for medical research, public administration, and aviation.">
+    
+    <meta property="og:image" content="https://www.seantis.ch/og_image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Seantis team at work in the Lucerne office.">
+    
+        <link rel="alternate" hreflang="de-CH" href="https://www.seantis.ch/">
+        <link rel="alternate" hreflang="en-US" href="https://www.seantis.ch/en/">
+    
+    <link rel="stylesheet" href="/static/css/foundation.min.css?h=883e6026">
+    <link rel="stylesheet" href="/static/css/fira.css?h=bcd50a1c">
+    <link rel="stylesheet" href="/static/css/fontawesome.min.css?h=20d2d431">
+    <link rel="stylesheet" href="/static/css/custom.css?h=6572c389">
+    <link rel="stylesheet" href="/static/css/aos.css?h=9a26a349" />
+
+    <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
+    <link rel="stylesheet" href="/static/css/frontpage.css?h=89d5cbf1">
+    <script defer src="/static/js/customer-logos.js?h=aebbeff1"></script>
+
+</head>
+
+<body class="model-frontpage">
+
+    
+    
+    
+        
+        
+        
+    
+
+    
+
+    <a href="#content" class="skip-link" lang="en">Skip to content</a>
+    <div lang="en" class="off-canvas position-left" id="offCanvas" data-off-canvas>
+
+        <!-- Close button -->
+        <button class="close-button" aria-label="Close menu" type="button" data-close>
+            <svg class="lucide lucide-x" width="24" height="24" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#x"></use>
+    </svg>
+        </button>
+
+        <!-- Menu -->
+        <ul class="vertical menu">
+            
+            <li class=" "><a href="/en/about/">About us</a></li>
+            
+            <li class=" "><a href="/en/software-development/">Software development</a></li>
+            
+            <li class=" "><a href="/en/services/">Services</a></li>
+            
+            <li class=" "><a href="/en/case-studies/">Case studies</a></li>
+            
+            <li class=" "><a href="/en/careers/">Careers</a></li>
+            
+            <li class="contact "><a href="/en/contact/">Contact</a></li>
+            
+        </ul>
+
+    </div>
+
+    <div class="off-canvas-content" data-off-canvas-content>
+        <header class="site-header" lang="en">
+            <nav class="grid-container site-nav" aria-label="Main navigation">
+                <a class="nav-home" href="/en/" aria-label="Home" aria-current="page">
+                    <svg class="lucide lucide-house" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#house"></use>
+    </svg>
+                </a>
+                
+        
+            <a class="nav-link " href="/en/about/"
+                >
+                
+                About us
+            </a>
+        
+            <a class="nav-link " href="/en/software-development/"
+                >
+                
+                Software development
+            </a>
+        
+            <a class="nav-link " href="/en/services/"
+                >
+                
+                Services
+            </a>
+        
+            <a class="nav-link " href="/en/case-studies/"
+                >
+                
+                Case studies
+            </a>
+        
+    
+                <div class="nav-extra">
+                    
+                        <div class="language-switch hide-for-print" role="group" aria-label="Language">
+                            
+                                
+                                
+                                
+                                    <a href="/" lang="de" hreflang="de"
+                                       aria-label="Deutsch" title="Deutsch">DE</a>
+                                
+                            
+                                
+                                
+                                
+                                    <span aria-current="true" title="English">
+                                        <span aria-hidden="true">EN</span><span class="show-for-sr">English</span>
+                                    </span>
+                                
+                            
+                        </div>
+                    
+                    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+                        <svg class="lucide lucide-moon" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#moon"></use>
+    </svg>
+                        <svg class="lucide lucide-sun" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#sun"></use>
+    </svg>
+                    </button>
+                    
+        
+            <a class="nav-link " href="/en/careers/"
+                >
+                
+                Careers
+            </a>
+        
+            <a class="nav-link contact" href="/en/contact/"
+                >
+                <svg class="lucide lucide-user-round" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#user-round"></use>
+    </svg>
+                Contact
+            </a>
+        
+    
+                </div>
+                <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
+                    aria-label="Open menu">
+                    <svg class="lucide lucide-menu" width="26" height="26" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#menu"></use>
+    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="brand" lang="en">
+            <div class="grid-container">
+                
+                <a class="brand-logo" href="/en/" style="--logo: url('/static/img/logo.svg?h=13e2ad85')">
+                    <img src="/static/img/logo.svg?h=13e2ad85" alt="Seantis home" width="226" height="65">
+                </a>
+                <div class="site-search">
+                    <button type="button" class="search-toggle" aria-label="Search" aria-controls="search-form"
+                        aria-expanded="false">
+                        <svg class="lucide lucide-search" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#search"></use>
+    </svg>
+                        <svg class="lucide lucide-x" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#x"></use>
+    </svg>
+                    </button>
+                    <form id="search-form" action="/en/search/" role="search">
+                        <input type="search" name="q" id="tipue_search_input" aria-label="Search term"
+                            placeholder="Search this site">
+                        <button type="submit" class="button"><svg class="lucide lucide-search" width="17" height="17" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#search"></use>
+    </svg> Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-content">
+            
+
+            
+    
+<main id="content" tabindex="-1">
+    <section class="features" aria-label="Featured projects" aria-roledescription="Carousel">
+        <div class="feature-slides" aria-live="polite" aria-atomic="true">
+            
+                <article class="feature feature-pilatus" aria-hidden="false">
+                    
+    
+    
+    <picture>
+        
+        
+            <source media="(min-width: 100em)" srcset="/static/img/frontpage/PC-24-Super-Versatile-Jet-6@2560_q90.jpg 2560w" sizes="100vw">
+        
+        
+            <source media="(min-width: 75em)" srcset="/static/img/frontpage/PC-24-Super-Versatile-Jet-6@1920_q90.jpg 1920w, /static/img/frontpage/PC-24-Super-Versatile-Jet-6@2560_q90.jpg 2560w" sizes="100vw">
+        
+        
+        <img src="/static/img/frontpage/PC-24-Super-Versatile-Jet-6@800_q85.jpg" alt="A Pilatus PC-24 flying over a lake and a bridge" width="800" height="289"
+        srcset="/static/img/frontpage/PC-24-Super-Versatile-Jet-6@480_q85.jpg 480w, /static/img/frontpage/PC-24-Super-Versatile-Jet-6@800_q85.jpg 800w, /static/img/frontpage/PC-24-Super-Versatile-Jet-6@1120_q85.jpg 1120w, /static/img/frontpage/PC-24-Super-Versatile-Jet-6@1440_q85.jpg 1440w, /static/img/frontpage/PC-24-Super-Versatile-Jet-6@1920_q85.jpg 1920w, /static/img/frontpage/PC-24-Super-Versatile-Jet-6@2560_q85.jpg 2560w"
+        sizes="(max-width: 39.9375em) 156vw, 100vw" fetchpriority="high"
+        loading="eager">
+    </picture>
+
+                    
+    <div class="grid-container feature-row">
+        <div class="grid-x grid-padding-x align-right">
+            <div class="cell small-12 medium-6 large-5">
+                
+                        <div class="feature-caption">
+                            <h2>A digital configurator <span>for Pilatus Aircraft.</span></h2>
+                            <div>
+                                <p>Pilatus Aircraft commissioned Seantis to develop a digital configurator for the PC-24 business jet.</p>
+                                <a href="/en/case-studies/aircraft-configurator-pilatus/">Pilatus Aircraft case study <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+                            </div>
+                        </div>
+                    
+            </div>
+        </div>
+    </div>
+
+                </article>
+            
+                <article class="feature feature-doctor" aria-hidden="true">
+                    
+    
+    
+    <picture>
+        
+        
+            <source media="(min-width: 100em)" srcset="/static/img/frontpage/getty-images-hDRjBA0nap0-unsplash@2560_q90.jpg 2560w" sizes="100vw">
+        
+        
+            <source media="(min-width: 75em)" srcset="/static/img/frontpage/getty-images-hDRjBA0nap0-unsplash@1920_q90.jpg 1920w, /static/img/frontpage/getty-images-hDRjBA0nap0-unsplash@2560_q90.jpg 2560w" sizes="100vw">
+        
+        
+        <img src="/static/img/frontpage/getty-images-hDRjBA0nap0-unsplash@800_q85.jpg" alt="A doctor wearing a stethoscope works on a laptop" width="800" height="289"
+        srcset="/static/img/frontpage/getty-images-hDRjBA0nap0-unsplash@480_q85.jpg 480w, /static/img/frontpage/getty-images-hDRjBA0nap0-unsplash@800_q85.jpg 800w, /static/img/frontpage/getty-images-hDRjBA0nap0-unsplash@1120_q85.jpg 1120w, /static/img/frontpage/getty-images-hDRjBA0nap0-unsplash@1440_q85.jpg 1440w, /static/img/frontpage/getty-images-hDRjBA0nap0-unsplash@1920_q85.jpg 1920w, /static/img/frontpage/getty-images-hDRjBA0nap0-unsplash@2560_q85.jpg 2560w"
+        sizes="(max-width: 39.9375em) 156vw, 100vw" fetchpriority="low"
+        loading="lazy">
+    </picture>
+
+                    
+    <div class="grid-container feature-row">
+        <div class="grid-x grid-padding-x align-right">
+            <div class="cell small-12 medium-6 large-5">
+                
+                        <div class="feature-caption">
+                            <h2>Deep learning for <span>X-ray scoring</span></h2>
+                            <div>
+                                <p>Together with ZHAW, we developed an AI model that uses X-rays to assess bone damage in finger joints.</p>
+                                <a href="/en/case-studies/deep-learning-xray/">The DeepXray project <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+                            </div>
+                        </div>
+                    
+            </div>
+        </div>
+    </div>
+
+                </article>
+            
+                <article class="feature" aria-hidden="true">
+                    
+    
+    
+    <picture>
+        
+        
+            <source media="(min-width: 100em)" srcset="/static/img/frontpage/cedric-letsch-LkuV5bbBK8M-unsplash@2560_q90.jpg 2560w" sizes="100vw">
+        
+        
+            <source media="(min-width: 75em)" srcset="/static/img/frontpage/cedric-letsch-LkuV5bbBK8M-unsplash@1920_q90.jpg 1920w, /static/img/frontpage/cedric-letsch-LkuV5bbBK8M-unsplash@2560_q90.jpg 2560w" sizes="100vw">
+        
+        
+        <img src="/static/img/frontpage/cedric-letsch-LkuV5bbBK8M-unsplash@800_q85.jpg" alt="Lucerne’s old town and Lake Lucerne with the mountains beyond" width="800" height="289"
+        srcset="/static/img/frontpage/cedric-letsch-LkuV5bbBK8M-unsplash@480_q85.jpg 480w, /static/img/frontpage/cedric-letsch-LkuV5bbBK8M-unsplash@800_q85.jpg 800w, /static/img/frontpage/cedric-letsch-LkuV5bbBK8M-unsplash@1120_q85.jpg 1120w, /static/img/frontpage/cedric-letsch-LkuV5bbBK8M-unsplash@1440_q85.jpg 1440w, /static/img/frontpage/cedric-letsch-LkuV5bbBK8M-unsplash@1920_q85.jpg 1920w, /static/img/frontpage/cedric-letsch-LkuV5bbBK8M-unsplash@2560_q85.jpg 2560w"
+        sizes="(max-width: 39.9375em) 156vw, 100vw" fetchpriority="low"
+        loading="lazy">
+    </picture>
+
+                    
+    <div class="grid-container feature-row">
+        <div class="grid-x grid-padding-x align-right">
+            <div class="cell small-12 medium-6 large-5">
+                
+                        <div class="feature-caption">
+                            <h2>We develop software <span>in the heart of Switzerland.</span></h2>
+                            <div>
+                                <p>Planning a digital startup? Together, we’ll develop a prototype to test your business idea under real-world conditions.</p>
+                                <a href="/en/startup/">Agile software development <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+                            </div>
+                        </div>
+                    
+            </div>
+        </div>
+    </div>
+
+                </article>
+            
+                <article class="feature feature-parliament" aria-hidden="true">
+                    
+    
+    
+    <picture>
+        
+        
+            <source media="(min-width: 100em)" srcset="/static/img/frontpage/hansjorg-keller-GAfoU0t8tsg-unsplash@2560_q90.jpg 2560w" sizes="100vw">
+        
+        
+            <source media="(min-width: 75em)" srcset="/static/img/frontpage/hansjorg-keller-GAfoU0t8tsg-unsplash@1920_q90.jpg 1920w, /static/img/frontpage/hansjorg-keller-GAfoU0t8tsg-unsplash@2560_q90.jpg 2560w" sizes="100vw">
+        
+        
+        <img src="/static/img/frontpage/hansjorg-keller-GAfoU0t8tsg-unsplash@800_q85.jpg" alt="The National Council chamber in the Swiss parliament building in Bern" width="800" height="289"
+        srcset="/static/img/frontpage/hansjorg-keller-GAfoU0t8tsg-unsplash@480_q85.jpg 480w, /static/img/frontpage/hansjorg-keller-GAfoU0t8tsg-unsplash@800_q85.jpg 800w, /static/img/frontpage/hansjorg-keller-GAfoU0t8tsg-unsplash@1120_q85.jpg 1120w, /static/img/frontpage/hansjorg-keller-GAfoU0t8tsg-unsplash@1440_q85.jpg 1440w, /static/img/frontpage/hansjorg-keller-GAfoU0t8tsg-unsplash@1920_q85.jpg 1920w, /static/img/frontpage/hansjorg-keller-GAfoU0t8tsg-unsplash@2560_q85.jpg 2560w"
+        sizes="(max-width: 39.9375em) 156vw, 100vw" fetchpriority="low"
+        loading="lazy">
+    </picture>
+
+                    
+    <div class="grid-container feature-row">
+        <div class="grid-x grid-padding-x align-right">
+            <div class="cell small-12 medium-6 large-5">
+                
+                        <div class="feature-caption">
+                            <h2>A cloud platform for <span>public administration.</span></h2>
+                            <div>
+                                <p>admin.digital is a secure, trusted open-source cloud platform for Swiss cantons and municipalities.</p>
+                                <a href="https://www.admin.digital">admin.digital <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+                            </div>
+                        </div>
+                    
+            </div>
+        </div>
+    </div>
+
+                </article>
+            
+        </div>
+        
+    <div class="grid-container feature-row">
+        <div class="grid-x grid-padding-x align-right">
+            <div class="cell small-12 medium-6 large-5">
+                
+            <div class="feature-controls slider-controls" hidden>
+                <span class="feature-index"></span>
+                <span class="feature-track slider-progress" aria-hidden="true"></span>
+                <span class="feature-count"></span>
+                <button type="button" aria-label="Previous project" data-step="-1">
+                    <svg class="lucide lucide-arrow-left" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-left"></use>
+    </svg>
+                </button>
+                <button type="button" aria-label="Next project" data-step="1">
+                    <svg class="lucide lucide-arrow-right" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg>
+                </button>
+            </div>
+        
+            </div>
+        </div>
+    </div>
+
+    </section>
+
+    <div class="main-content">
+        <div class="grid-container">
+            <div class="section-intro about">
+                <div>
+                    
+    <p class="section-label" data-aos="accent" data-aos-offset="20" data-aos-once="true">
+        <svg width="31" height="10" viewBox="0 0 31 10" aria-hidden="true" focusable="false">
+            <circle cx="3" cy="5" r="2.75" fill="#004b87"/>
+            <circle cx="13.5" cy="5" r="3.5" fill="#0077c8"/>
+            <circle cx="26" cy="5" r="4.25" fill="#41b6e6"/>
+        </svg>
+        About us
+    </p>
+
+                    <h1 lang="en">Data Driven <span>Web Applications</span></h1>
+                </div>
+                <div>
+                    <p>We develop web applications for <a href="http://www.healthdata.ai">medical research</a>, <a href="https://www.admin.digital">public administration</a>, and <a href="http://www.mycontrol.aero">aviation</a>.</p>
+                    <p>Our projects focus on processing and preparing complex data. We make it easy to collect data accurately, perform statistical analyses, and visualize the results.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="customers">
+            <div class="grid-container">
+                <div class="section-intro">
+                    <div>
+                        
+    <p class="section-label" data-aos="accent" data-aos-offset="20" data-aos-once="true">
+        <svg width="31" height="10" viewBox="0 0 31 10" aria-hidden="true" focusable="false">
+            <circle cx="3" cy="5" r="2.75" fill="#004b87"/>
+            <circle cx="13.5" cy="5" r="3.5" fill="#0077c8"/>
+            <circle cx="26" cy="5" r="4.25" fill="#41b6e6"/>
+        </svg>
+        Succeeding together
+    </p>
+
+                        <h2>Effective solutions – successful clients</h2>
+                    </div>
+                    <div>
+                        <p>Our clients are always at the center of our work. Our relationships with long-standing clients are built on openness and trust.</p>
+                        <a href="/en/case-studies/">Learn more <svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+                    </div>
+                </div>
+                <section class="customer-gallery" aria-label="Client logos"
+                    data-carousel="Carousel"
+                    data-range="Client logos {start} to {end} of {total}"
+                    data-all="All {total} client logos">
+                    <div class="customer-logos" id="customer-logos">
+                        <a href="http://www.pilatus-aircraft.com">
+    <img src="/static/img/customers/pilatus.svg" alt="Pilatus Aircraft"
+        loading="lazy">
+</a>
+                        <a href="http://www.usz.ch">
+    <img src="/static/img/customers/usz@352.png" alt="University Hospital Zurich" width="352" height="100"
+        srcset="/static/img/customers/usz@176.png 176w, /static/img/customers/usz@352.png 352w, /static/img/customers/usz@528.png 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.zg.ch">
+    <img src="/static/img/customers/zg.svg" alt="Canton of Zug"
+        loading="lazy">
+</a>
+                        <a href="http://www.unibe.ch">
+    <img src="/static/img/customers/universitaet-bern.svg" alt="University of Bern"
+        loading="lazy">
+</a>
+                        <a href="http://www.gl.ch">
+    <img src="/static/img/customers/gl.svg" alt="Canton of Glarus"
+        loading="lazy">
+</a>
+                        <a href="http://www.msd.ch">
+    <img src="/static/img/customers/msd.svg" alt="MSD"
+        loading="lazy">
+</a>
+                        <a href="http://www.concordia.ch">
+    <img src="/static/img/customers/concordia.svg" alt="Concordia"
+        loading="lazy">
+</a>
+                        <a href="https://www.hug.ch">
+    <img src="/static/img/customers/hug@352.png" alt="Geneva University Hospitals" width="352" height="81"
+        srcset="/static/img/customers/hug@176.png 176w, /static/img/customers/hug@352.png 352w, /static/img/customers/hug.png 430w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.lu.ch">
+    <img src="/static/img/customers/lu.svg" alt="Canton of Lucerne"
+        loading="lazy">
+</a>
+                        <a href="http://www.chuv.ch">
+    <img src="/static/img/customers/chuv@352.png" alt="Lausanne University Hospital" width="352" height="74"
+        srcset="/static/img/customers/chuv@176.png 176w, /static/img/customers/chuv@352.png 352w, /static/img/customers/chuv.png 490w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="https://www.geistlich-pharma.com">
+    <img src="/static/img/customers/geistlich-pharma@352.jpg" alt="Geistlich Pharma" width="352" height="201"
+        srcset="/static/img/customers/geistlich-pharma@176.jpg 176w, /static/img/customers/geistlich-pharma@352.jpg 352w, /static/img/customers/geistlich-pharma@528.jpg 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.sg.ch">
+    <img src="/static/img/customers/sg.svg" alt="Canton of St. Gallen"
+        loading="lazy">
+</a>
+                        <a href="http://www.ilo.org">
+    <img src="/static/img/customers/ilo@352.png" alt="International Labour Organization" width="352" height="127"
+        srcset="/static/img/customers/ilo@176.png 176w, /static/img/customers/ilo@352.png 352w, /static/img/customers/ilo.png 477w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.bs.ch">
+    <img src="/static/img/customers/bs@352.png" alt="Canton of Basel-Stadt" width="352" height="211"
+        srcset="/static/img/customers/bs@176.png 176w, /static/img/customers/bs@352.png 352w, /static/img/customers/bs@528.png 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.mt.com">
+    <img src="/static/img/customers/mt.svg" alt="Mettler Toledo"
+        loading="lazy">
+</a>
+                        <a href="http://www.ebikon.ch">
+    <img src="/static/img/customers/ebikon@352.png" alt="Municipality of Ebikon" width="352" height="63"
+        srcset="/static/img/customers/ebikon@176.png 176w, /static/img/customers/ebikon@352.png 352w, /static/img/customers/ebikon.png 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.gr.ch">
+    <img src="/static/img/customers/gr.svg" alt="Canton of Graubünden"
+        loading="lazy">
+</a>
+                        <a href="http://www.projuventute.ch">
+    <img src="/static/img/customers/pro-juventute.svg" alt="Pro Juventute"
+        loading="lazy">
+</a>
+                        <a href="http://www.sh.ch">
+    <img src="/static/img/customers/sh.svg" alt="Canton of Schaffhausen"
+        loading="lazy">
+</a>
+                        <a href="http://www.scqm.ch">
+    <img src="/static/img/customers/scqm.svg" alt="Swiss Clinical Quality Management in Rheumatic Diseases"
+        loading="lazy">
+</a>
+                        <a href="http://www.ar.ch">
+    <img src="/static/img/customers/ar.svg" alt="Canton of Appenzell Ausserrhoden"
+        loading="lazy">
+</a>
+                        <a href="http://stadt.winterthur.ch">
+    <img src="/static/img/customers/winterthur.svg" alt="City of Winterthur"
+        loading="lazy">
+</a>
+                        <a href="http://www.ibdnet.ch">
+    <img src="/static/img/customers/ibdnet.svg" alt="IBDnet"
+        loading="lazy">
+</a>
+                        <a href="http://www.nokera.com">
+    <img src="/static/img/customers/nokera.svg" alt="NOKERA"
+        loading="lazy">
+</a>
+                        <a href="http://www.baar.ch">
+    <img src="/static/img/customers/baar@352.png" alt="Municipality of Baar" width="352" height="103"
+        srcset="/static/img/customers/baar@176.png 176w, /static/img/customers/baar@352.png 352w, /static/img/customers/baar@528.png 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.ai.ch">
+    <img src="/static/img/customers/ai.svg" alt="Canton of Appenzell Innerrhoden"
+        loading="lazy">
+</a>
+                        <a href="http://www.ssipm.ch">
+    <img src="/static/img/customers/ssipm@352.png" alt="SSIPM" width="352" height="78"
+        srcset="/static/img/customers/ssipm@176.png 176w, /static/img/customers/ssipm@352.png 352w, /static/img/customers/ssipm@528.png 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.sz.ch">
+    <img src="/static/img/customers/sz.svg" alt="Canton of Schwyz"
+        loading="lazy">
+</a>
+                        <a href="https://www.baselland.ch">
+    <img src="/static/img/customers/bl.svg" alt="Canton of Basel-Landschaft"
+        loading="lazy">
+</a>
+                        <a href="http://www.duerrenaesch.ch">
+    <img src="/static/img/customers/duerrenaesch.svg" alt="Municipality of Dürrenäsch"
+        loading="lazy">
+</a>
+                        <a href="http://www.ottenbach.ch">
+    <img src="/static/img/customers/ottenbach@352.png" alt="Municipality of Ottenbach" width="352" height="124"
+        srcset="/static/img/customers/ottenbach@176.png 176w, /static/img/customers/ottenbach@352.png 352w, /static/img/customers/ottenbach@528.png 528w"
+        sizes="176px"
+        loading="lazy">
+</a>
+                        <a href="http://www.neuenkirch.ch">
+    <img src="/static/img/customers/neuenkirch.svg" alt="Municipality of Neuenkirch"
+        loading="lazy">
+</a>
+                    </div>
+                    <div class="customer-tools slider-controls" hidden>
+                        <span class="customer-position slider-position" aria-hidden="true">
+                            <span class="current"></span>
+                            <span class="customer-progress slider-progress"></span>
+                            <span class="total"></span>
+                        </span>
+                        <button type="button" aria-label="Previous client logos" aria-controls="customer-logos" data-step="-1">
+                            <svg class="lucide lucide-arrow-left" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-left"></use>
+    </svg>
+                        </button>
+                        <button type="button" aria-label="Next client logos" aria-controls="customer-logos" data-step="1">
+                            <svg class="lucide lucide-arrow-right" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg>
+                        </button>
+                        <span class="show-for-sr" role="status" aria-atomic="true"></span>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="platform">
+            <div class="grid-container">
+
+                <div class="section-intro">
+                    <div>
+                        
+    <p class="section-label" data-aos="accent" data-aos-offset="20" data-aos-once="true">
+        <svg width="31" height="10" viewBox="0 0 31 10" aria-hidden="true" focusable="false">
+            <circle cx="3" cy="5" r="2.75" fill="#004b87"/>
+            <circle cx="13.5" cy="5" r="3.5" fill="#0077c8"/>
+            <circle cx="26" cy="5" r="4.25" fill="#41b6e6"/>
+        </svg>
+        Agile Mindset – Open Source Toolset
+    </p>
+
+                        <h2>Agile software development with high standards for quality</h2>
+                    </div>
+                    <div>
+                        <p>We develop high-quality software. To do so, we use the best open-source development tools and follow agile methods.</p>
+                        <p>Do you have an idea for a new digital product or plans for a digital startup? Together, we’ll design and build a prototype to test your business idea under real-world conditions.</p>
+                        <a href="/en/startup/">Learn more <svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+                    </div>
+                </div>
+                <div class="grid-x grid-padding-x" data-aos="fade-up">
+                    <div class="cell">
+                        <div class="dotted">
+                            <img src="/static/img/team/office@800.jpg" alt="Entrance to the Seantis office in Lucerne" class="full" width="800" height="450"
+        srcset="/static/img/team/office@400.jpg 400w, /static/img/team/office@800.jpg 800w, /static/img/team/office@1200.jpg 1200w, /static/img/team/office@1600.jpg 1600w"
+        sizes="(min-width: 75em) 1120px, calc(100vw - 40px)"
+        loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="solutions">
+            <div class="listing team products" data-aos="fade-up">
+                <div class="grid-container">
+                    <div class="grid-x grid-padding-x">
+                        <div class="large-4 medium-4 cell" id="healthdata">
+                            <a href="http://www.healthdata.ai">
+                                <div class="card">
+                                    <img loading="lazy" src="/static/img/healthdata.svg" alt="HealthData.ai">
+                                    <div class="card-section">
+                                        <h2 class="h5" lang="en">Medical Research in Practice</h2>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="large-4 medium-4 cell" id="admindigital">
+                            <a href="https://www.admin.digital">
+                                <div class="card">
+                                    <img loading="lazy" src="/static/img/admin-digital.svg" alt="admin.digital">
+                                    <div class="card-section">
+                                        <h2 class="h5" lang="en">Smart Government Platform</h2>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="large-4 medium-4 cell" id="mycontrol">
+                            <a href="http://www.mycontrol.aero">
+                                <div class="card">
+                                    <img loading="lazy" src="/static/img/mycontrol.svg" alt="myControl.aero">
+                                    <div class="card-section">
+                                        <h2 class="h5" lang="en">Pilot Logbook in the Cloud</h2>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section id="erfolgsgeschichten" class="grid-container" aria-labelledby="stories-heading">
+            <div class="section-intro">
+                <div>
+                    
+    <p class="section-label" data-aos="accent" data-aos-offset="20" data-aos-once="true">
+        <svg width="31" height="10" viewBox="0 0 31 10" aria-hidden="true" focusable="false">
+            <circle cx="3" cy="5" r="2.75" fill="#004b87"/>
+            <circle cx="13.5" cy="5" r="3.5" fill="#0077c8"/>
+            <circle cx="26" cy="5" r="4.25" fill="#41b6e6"/>
+        </svg>
+        In practice
+    </p>
+
+                    <h2 id="stories-heading">Case studies</h2>
+                </div>
+                <a class="story-link" href="/en/case-studies/">All case studies <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+            </div>
+            
+                <div class="grid-x grid-padding-x">
+                    <div class="cell large-7">
+                        
+    <a class="story" href="/en/case-studies/helicopter-flight-booking/" aria-labelledby="story-planung-helikopterfluege">
+        
+            
+            
+                <img src="/success-stories/planung-helikopterfluege/og_image@800.jpg" alt="A helicopter approaching a snow-covered landing site." width="800" height="420"
+        srcset="/success-stories/planung-helikopterfluege/og_image@400.jpg 400w, /success-stories/planung-helikopterfluege/og_image@800.jpg 800w, /success-stories/planung-helikopterfluege/og_image.jpg 1194w"
+        sizes="(min-width: 75em) 664px, (min-width: 64em) 58vw, calc(100vw - 40px)"
+        loading="lazy">
+            
+        
+        
+            <p class="story-label">
+                <span>Aviation</span>
+                &nbsp;·&nbsp;
+                Linth Air Service
+            </p>
+        
+        <h3 id="story-planung-helikopterfluege">
+            
+            Plan helicopter flights on the map
+        </h3>
+        <p class="story-summary">As soon as you select a departure point and destination, you see the flight time and price per seat. The map also shows where the helicopter is allowed to land.</p>
+        <span class="story-link">How flight planning works <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></span>
+    </a>
+
+                    </div>
+                    <div class="cell large-5 more-stories">
+                        
+                            
+    <a class="story" href="/en/case-studies/glarus-landsgemeinde/" aria-labelledby="story-landsgemeinde">
+        
+        
+            <p class="story-label">
+                <span>Direct democracy</span>
+                &nbsp;·&nbsp;
+                Canton of Glarus
+            </p>
+        
+        <h3 id="story-landsgemeinde">
+            <span>Follow the Landsgemeinde</span>
+            with live updates
+        </h3>
+        <p class="story-summary">Videos show the assembly at the Zaunplatz in Glarus. You can search the full text of documents from the cantonal archives.</p>
+        <span class="story-link">The Landsgemeinde portal <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></span>
+    </a>
+
+                        
+                            
+    <a class="story" href="/en/case-studies/zug-room-booking/" aria-labelledby="story-reservationssystem-zug">
+        
+        
+            <p class="story-label">
+                <span>Public administration</span>
+                &nbsp;·&nbsp;
+                Canton of Zug
+            </p>
+        
+        <h3 id="story-reservationssystem-zug">
+            <span>One reservation system</span>
+            for the canton and its municipalities
+        </h3>
+        <p class="story-summary">Through the open-source platform admin.digital, municipalities, schools, and cantonal offices in Zug can make their rooms available for online reservations.</p>
+        <span class="story-link">Zug’s reservation system <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></span>
+    </a>
+
+                        
+                    </div>
+                </div>
+            
+        </section>
+
+        <div id="award">
+            <div class="grid-container">
+                <div class="section-intro">
+                    <div>
+                        
+    <p class="section-label" data-aos="accent" data-aos-offset="20" data-aos-once="true">
+        <svg width="31" height="10" viewBox="0 0 31 10" aria-hidden="true" focusable="false">
+            <circle cx="3" cy="5" r="2.75" fill="#004b87"/>
+            <circle cx="13.5" cy="5" r="3.5" fill="#0077c8"/>
+            <circle cx="26" cy="5" r="4.25" fill="#41b6e6"/>
+        </svg>
+        Award-winning platforms
+    </p>
+
+                        <h2>Awards</h2>
+                    </div>
+                    <div>
+                        <p>The solutions we’ve developed have earned numerous awards and honors. What we enjoy collecting most, though, is positive feedback from the people who use our platforms and from our clients.</p>
+                        <a href="/en/about/awards/">Learn more <svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+                    </div>
+                </div>
+                <div class="grid-x grid-padding-x" data-aos="fade-up">
+                    <div class="cell">
+                        <div class="dotted">
+                            <img src="/static/img/bosw@800.jpg" alt="The project team celebrates at Best of Swiss Web 2019" class="full" width="800" height="600"
+        srcset="/static/img/bosw@400.jpg 400w, /static/img/bosw@800.jpg 800w, /static/img/bosw@1200.jpg 1200w, /static/img/bosw.jpg 1600w"
+        sizes="(min-width: 75em) 1120px, calc(100vw - 40px)"
+        loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+        </div>
+
+        
+    <footer lang="en">
+        <div class="grid-container">
+            <div class="footer-content">
+                <div>
+                    <h2>Seantis AG</h2>
+                    <p>Pilatusstrasse 3, 6003 Luzern, Switzerland</p>
+                    
+    <address>
+        <a href="mailto:info@seantis.ch">
+            <svg class="lucide lucide-mail" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg>info@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            <svg class="lucide lucide-phone" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#phone"></use>
+    </svg>+41 41 511 22 50
+        </a>
+    </address>
+
+                </div>
+                <nav aria-label="Cloud platforms">
+                    <h2>Cloud platforms</h2>
+                    <a href="http://www.healthdata.ai">HealthData.ai</a>
+                    <a href="https://admin.digital">OneGov Cloud</a>
+                    <a href="http://www.mycontrol.aero">myControl.aero</a>
+                </nav>
+                <div class="footer-badges">
+                    
+                    <a href="/en/about/information-security-iso-27001/">
+                        <img src="/static/img/attesta-iso-label-EN-27001-white@160.png" alt="ISO/IEC 27001:2022" width="160" height="160"
+        srcset="/static/img/attesta-iso-label-EN-27001-white@80.png 80w, /static/img/attesta-iso-label-EN-27001-white@160.png 160w, /static/img/attesta-iso-label-EN-27001-white@240.png 240w"
+        sizes="76px"
+        loading="lazy">
+                    </a>
+                    <a class="footer-wordmark" href="https://www.swissmadesoftware.org">
+                        <img src="/static/img/swissmadesoftware@380.png" alt="Swiss made software" width="380" height="89"
+        srcset="/static/img/swissmadesoftware@190.png 190w, /static/img/swissmadesoftware@380.png 380w, /static/img/swissmadesoftware@570.png 570w"
+        sizes="190px"
+        loading="lazy">
+                    </a>
+                </div>
+            </div>
+            <div id="copyright">
+                <span>© 2005–2026 Seantis AG</span>
+                <a href="/en/contact/">Contact us</a>
+                <a href="/en/privacy/">Privacy policy</a>
+                <label class="theme-choice">
+                    Color scheme
+                    <select id="theme-choice">
+                        <option value="system">Automatic</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                    <svg class="lucide lucide-chevron-down" width="16" height="16" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#chevron-down"></use>
+    </svg>
+                </label>
+            </div>
+        </div>
+    </footer>
+
+    </div>
+
+    <script src="/static/js/jquery.min.js?h=ee48592d"></script>
+
+    <script src="/static/js/aos.js?h=e38950c1"></script>
+    <script>
+        AOS.init({ disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
+    </script>
+
+    <script src="/static/js/what-input.min.js?h=d37c555d"></script>
+    <script src="/static/js/foundation.min.js?h=507bf6ca"></script>
+    <script src="/static/js/app.js?h=c587102a"></script>
+
+    <script>
+         
+    </script>
+
+</body>
+
+</html>

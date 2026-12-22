@@ -1,0 +1,516 @@
+<!doctype html>
+<html class="no-js" lang="en-US" dir="ltr" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+
+<head>
+    
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    
+    
+<script>
+(() => {
+    const key = 'seantis-theme';
+    const root = document.documentElement;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference = 'system';
+    let toggle, choice;
+
+    function apply(value) {
+        preference = value === 'dark' || value === 'light' ? value : 'system';
+        const dark = preference === 'system' ? system.matches : preference === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (toggle) {
+            toggle.setAttribute('aria-pressed', String(dark));
+            toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+            choice.value = preference;
+        }
+    }
+
+    function restore() {
+        try {
+            apply(localStorage.getItem(key));
+        } catch {
+            apply(preference);
+        }
+    }
+
+    function choose(value) {
+        apply(value);
+        try {
+            if (value === 'system') localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+        } catch {
+            // The controls also work when the browser blocks storage.
+        }
+    }
+
+    restore();
+    document.addEventListener('DOMContentLoaded', () => {
+        toggle = document.querySelector('.theme-toggle');
+        choice = document.getElementById('theme-choice');
+        apply(preference);
+        toggle.addEventListener('click', () => choose(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+        choice.addEventListener('change', () => choose(choice.value));
+    });
+    system.addEventListener('change', () => apply(preference));
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) restore();
+    });
+})();
+</script>
+    <title>Lean Startup | Seantis AG</title>
+    <meta name="description" content="We’ll build a prototype with you so you can see how your idea works in the real world.">
+    <link rel="canonical" href="https://www.seantis.ch/en/startup/">
+    <meta property="og:site_name" content="Seantis AG">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.seantis.ch/en/startup/">
+    <meta property="og:title" content="From business idea to prototype with Seantis">
+    <meta property="og:description" content="We’ll build a prototype with you so you can see how your idea works in the real world.">
+    
+    <meta property="og:image" content="https://www.seantis.ch/static/img/meeting@1200.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="433">
+    <meta property="og:image:alt" content="Two team members in a meeting.">
+    
+        <link rel="alternate" hreflang="de-CH" href="https://www.seantis.ch/startup/">
+        <link rel="alternate" hreflang="en-US" href="https://www.seantis.ch/en/startup/">
+    
+    <link rel="stylesheet" href="/static/css/foundation.min.css?h=883e6026">
+    <link rel="stylesheet" href="/static/css/fira.css?h=bcd50a1c">
+    <link rel="stylesheet" href="/static/css/fontawesome.min.css?h=20d2d431">
+    <link rel="stylesheet" href="/static/css/custom.css?h=6572c389">
+    <link rel="stylesheet" href="/static/css/aos.css?h=9a26a349" />
+
+    <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
+    <link rel="stylesheet" href="/static/css/sidebar.css?h=cf08cf83">
+
+</head>
+
+<body class="model-startup">
+
+    
+    
+    
+        
+        
+        
+    
+
+    
+
+    <a href="#content" class="skip-link" lang="en">Skip to content</a>
+    <div lang="en" class="off-canvas position-left" id="offCanvas" data-off-canvas>
+
+        <!-- Close button -->
+        <button class="close-button" aria-label="Close menu" type="button" data-close>
+            <svg class="lucide lucide-x" width="24" height="24" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#x"></use>
+    </svg>
+        </button>
+
+        <!-- Menu -->
+        <ul class="vertical menu">
+            
+            <li class=" "><a href="/en/about/">About us</a></li>
+            
+            <li class=" "><a href="/en/software-development/">Software development</a></li>
+            
+            <li class=" "><a href="/en/services/">Services</a></li>
+            
+            <li class=" "><a href="/en/case-studies/">Case studies</a></li>
+            
+            <li class=" "><a href="/en/careers/">Careers</a></li>
+            
+            <li class="contact "><a href="/en/contact/">Contact</a></li>
+            
+        </ul>
+
+    </div>
+
+    <div class="off-canvas-content" data-off-canvas-content>
+        <header class="site-header" lang="en">
+            <nav class="grid-container site-nav" aria-label="Main navigation">
+                <a class="nav-home" href="/en/" aria-label="Home" >
+                    <svg class="lucide lucide-house" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#house"></use>
+    </svg>
+                </a>
+                
+        
+            <a class="nav-link " href="/en/about/"
+                >
+                
+                About us
+            </a>
+        
+            <a class="nav-link " href="/en/software-development/"
+                >
+                
+                Software development
+            </a>
+        
+            <a class="nav-link " href="/en/services/"
+                >
+                
+                Services
+            </a>
+        
+            <a class="nav-link " href="/en/case-studies/"
+                >
+                
+                Case studies
+            </a>
+        
+    
+                <div class="nav-extra">
+                    
+                        <div class="language-switch hide-for-print" role="group" aria-label="Language">
+                            
+                                
+                                
+                                
+                                    <a href="/startup/" lang="de" hreflang="de"
+                                       aria-label="Deutsch" title="Deutsch">DE</a>
+                                
+                            
+                                
+                                
+                                
+                                    <span aria-current="true" title="English">
+                                        <span aria-hidden="true">EN</span><span class="show-for-sr">English</span>
+                                    </span>
+                                
+                            
+                        </div>
+                    
+                    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+                        <svg class="lucide lucide-moon" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#moon"></use>
+    </svg>
+                        <svg class="lucide lucide-sun" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#sun"></use>
+    </svg>
+                    </button>
+                    
+        
+            <a class="nav-link " href="/en/careers/"
+                >
+                
+                Careers
+            </a>
+        
+            <a class="nav-link contact" href="/en/contact/"
+                >
+                <svg class="lucide lucide-user-round" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#user-round"></use>
+    </svg>
+                Contact
+            </a>
+        
+    
+                </div>
+                <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
+                    aria-label="Open menu">
+                    <svg class="lucide lucide-menu" width="26" height="26" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#menu"></use>
+    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="brand" lang="en">
+            <div class="grid-container">
+                
+                <a class="brand-logo" href="/en/" style="--logo: url('/static/img/logo.svg?h=13e2ad85')">
+                    <img src="/static/img/logo.svg?h=13e2ad85" alt="Seantis home" width="226" height="65">
+                </a>
+                <div class="site-search">
+                    <button type="button" class="search-toggle" aria-label="Search" aria-controls="search-form"
+                        aria-expanded="false">
+                        <svg class="lucide lucide-search" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#search"></use>
+    </svg>
+                        <svg class="lucide lucide-x" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#x"></use>
+    </svg>
+                    </button>
+                    <form id="search-form" action="/en/search/" role="search">
+                        <input type="search" name="q" id="tipue_search_input" aria-label="Search term"
+                            placeholder="Search this site">
+                        <button type="submit" class="button"><svg class="lucide lucide-search" width="17" height="17" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#search"></use>
+    </svg> Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-content">
+            
+                <div class="head page-intro" id="content" tabindex="-1">
+        <div class="grid-container sidebar-layout">
+            <div class="cell">
+                
+                    <p class="page-label">
+                        Lean Startup
+                        
+                    </p>
+                
+                <h1>Put your business idea to the test</h1>
+                
+                    <p class="lead">We’ll build a prototype with you so you can see how your idea works in the real world.</p>
+                
+                
+                    
+    <a href="#process"><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg> Process and pricing</a>
+
+                
+            </div>
+            <div class="share-actions hide-for-print" role="group" aria-labelledby="share-title">
+        <p class="page-label" id="share-title">
+            Share
+        </p>
+        <button type="button" class="share-toggle" hidden aria-controls="share-options">
+            <svg class="lucide lucide-share-2" width="19" height="19" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#share-2"></use>
+    </svg> Share
+        </button>
+        <div id="share-options">
+            <button type="button" hidden data-url="https://www.seantis.ch/en/startup/"
+                data-copied="Link copied"
+                data-prompt="Copy this link">
+                <svg class="lucide lucide-link" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#link"></use>
+    </svg>
+                <span aria-live="polite">Copy link</span>
+            </button>
+            <a href="mailto:?subject=Put%20your%20business%20idea%20to%20the%20test&amp;body=https%3A//www.seantis.ch/en/startup/">
+                <svg class="lucide lucide-mail" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg> Send by email
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.seantis.ch/en/startup/"
+                target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin" aria-hidden="true"></i>
+                Share on LinkedIn
+            </a>
+        </div>
+    </div>
+        </div>
+    </div>
+
+            
+
+            
+    <main class="grid-container main-content page-sections">
+        <div class="sidebar-layout">
+            
+    <figure class="page-figure page-text" data-aos="fade-up">
+        <div class="dotted">
+            
+                <img src="/static/img/meeting@800.jpg" alt="Two team members in a meeting" width="800" height="289"
+        srcset="/static/img/meeting@400.jpg 400w, /static/img/meeting@800.jpg 800w, /static/img/meeting.jpg 1440w"
+        sizes="(max-width: 48em) calc(100vw - 40px), 696px"
+        loading="eager">
+            
+        </div>
+        
+    </figure>
+
+            <section class="page-text">
+                <h2>What problem does your product solve?</h2>
+<p>Every business idea starts with an assumption. Together, we’ll identify who would use your product, what task it would make easier, and how to test that assumption.</p>
+<p>With the Lean Startup approach, potential customers try a prototype early on. You can see what comes naturally and where they get stuck. We use their feedback to improve the prototype and decide together which features to include in the first release.</p>
+
+            </section>
+            
+    <aside class="side-panel person-panel" aria-labelledby="contact-title">
+        <img src="/static/img/team/Fabian-Reinhard.jpg" alt="" width="720" height="405"
+        srcset="/static/img/team/Fabian-Reinhard@380.jpg 380w, /static/img/team/Fabian-Reinhard.jpg 720w"
+        sizes="(max-width: 30em) 75vw, 372px"
+        loading="lazy">
+        <div>
+            <h2 id="contact-title">Your contact</h2>
+            <h3>Fabian Reinhard</h3>
+            <p>Solution Architect</p>
+            
+    <address>
+        <a href="mailto:fabian.reinhard@seantis.ch?subject=Inquiry%20%E2%80%93%20Lean%20Startup">
+            fabian.reinhard@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            +41 41 511 22 50
+        </a>
+    </address>
+
+        </div>
+    </aside>
+
+        </div>
+
+        
+    <figure class="page-figure page-text" data-aos="fade-up">
+        <div class="dotted">
+            
+                <img src="/static/img/sketches@800.png" alt="Sketches of patients at the front desk, in the waiting room, and talking with a doctor" width="800" height="554"
+        srcset="/static/img/sketches@400.png 400w, /static/img/sketches@800.png 800w, /static/img/sketches@1440.png 1440w"
+        sizes="(max-width: 48em) calc(100vw - 40px), 696px"
+        loading="lazy">
+            
+        </div>
+        
+            <figcaption class="figcaption">The sketches show who uses the app at the doctor’s office and when.</figcaption>
+        
+    </figure>
+
+
+        <section aria-labelledby="process">
+            <div class="page-text">
+                <h2 id="process" tabindex="-1">Process and pricing</h2>
+                <p>Allow <strong>6–8 weeks</strong> to go from your initial idea to a minimum viable product (MVP). The total cost for all three steps is <strong>CHF&nbsp;37,500</strong>.</p>
+            </div>
+            <div class="team steps" data-aos="fade-up">
+                <div class="card">
+                    <h3>Ideation Workshop</h3>
+                    <p>Together we plan what your prototype will do. We write user stories for the most important tasks and sketch the interface.</p>
+                    <p class="costs"><span>5 person-days</span> <span>CHF 7,500</span></p>
+                </div>
+                <div class="card">
+                    <h3>Rapid Prototyping</h3>
+                    <p>In the first sprint, we build an interactive prototype. Potential users can try each task and tell you what works and where they get stuck.</p>
+                    <p class="costs"><span>10 person-days</span> <span>CHF 15,000</span></p>
+                </div>
+                <div class="card">
+                    <h3>Minimum Viable Product</h3>
+                    <p>In the second sprint, we turn the prototype into a working product with the essential features. Your customers can now test it in their daily work.</p>
+                    <p class="costs"><span>10 person-days</span> <span>CHF 15,000</span></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+        </div>
+
+        
+    <footer lang="en">
+        <div class="grid-container">
+            <div class="footer-content">
+                <div>
+                    <h2>Seantis AG</h2>
+                    <p>Pilatusstrasse 3, 6003 Luzern, Switzerland</p>
+                    
+    <address>
+        <a href="mailto:info@seantis.ch">
+            <svg class="lucide lucide-mail" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg>info@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            <svg class="lucide lucide-phone" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#phone"></use>
+    </svg>+41 41 511 22 50
+        </a>
+    </address>
+
+                </div>
+                <nav aria-label="Cloud platforms">
+                    <h2>Cloud platforms</h2>
+                    <a href="http://www.healthdata.ai">HealthData.ai</a>
+                    <a href="https://admin.digital">OneGov Cloud</a>
+                    <a href="http://www.mycontrol.aero">myControl.aero</a>
+                </nav>
+                <div class="footer-badges">
+                    
+                    <a href="/en/about/information-security-iso-27001/">
+                        <img src="/static/img/attesta-iso-label-EN-27001-white@160.png" alt="ISO/IEC 27001:2022" width="160" height="160"
+        srcset="/static/img/attesta-iso-label-EN-27001-white@80.png 80w, /static/img/attesta-iso-label-EN-27001-white@160.png 160w, /static/img/attesta-iso-label-EN-27001-white@240.png 240w"
+        sizes="76px"
+        loading="lazy">
+                    </a>
+                    <a class="footer-wordmark" href="https://www.swissmadesoftware.org">
+                        <img src="/static/img/swissmadesoftware@380.png" alt="Swiss made software" width="380" height="89"
+        srcset="/static/img/swissmadesoftware@190.png 190w, /static/img/swissmadesoftware@380.png 380w, /static/img/swissmadesoftware@570.png 570w"
+        sizes="190px"
+        loading="lazy">
+                    </a>
+                </div>
+            </div>
+            <div id="copyright">
+                <span>© 2005–2026 Seantis AG</span>
+                <a href="/en/contact/">Contact us</a>
+                <a href="/en/privacy/">Privacy policy</a>
+                <label class="theme-choice">
+                    Color scheme
+                    <select id="theme-choice">
+                        <option value="system">Automatic</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                    <svg class="lucide lucide-chevron-down" width="16" height="16" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#chevron-down"></use>
+    </svg>
+                </label>
+            </div>
+        </div>
+    </footer>
+
+    </div>
+
+    <script src="/static/js/jquery.min.js?h=ee48592d"></script>
+
+    <script src="/static/js/aos.js?h=e38950c1"></script>
+    <script>
+        AOS.init({ disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
+    </script>
+
+    <script src="/static/js/what-input.min.js?h=d37c555d"></script>
+    <script src="/static/js/foundation.min.js?h=507bf6ca"></script>
+    <script src="/static/js/app.js?h=c587102a"></script>
+
+    <script>
+         
+    </script>
+
+</body>
+
+</html>

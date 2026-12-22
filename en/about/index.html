@@ -1,0 +1,885 @@
+<!doctype html>
+<html class="no-js" lang="en-US" dir="ltr" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+
+<head>
+    
+    
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    
+    
+<script>
+(() => {
+    const key = 'seantis-theme';
+    const root = document.documentElement;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference = 'system';
+    let toggle, choice;
+
+    function apply(value) {
+        preference = value === 'dark' || value === 'light' ? value : 'system';
+        const dark = preference === 'system' ? system.matches : preference === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (toggle) {
+            toggle.setAttribute('aria-pressed', String(dark));
+            toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+            choice.value = preference;
+        }
+    }
+
+    function restore() {
+        try {
+            apply(localStorage.getItem(key));
+        } catch {
+            apply(preference);
+        }
+    }
+
+    function choose(value) {
+        apply(value);
+        try {
+            if (value === 'system') localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+        } catch {
+            // The controls also work when the browser blocks storage.
+        }
+    }
+
+    restore();
+    document.addEventListener('DOMContentLoaded', () => {
+        toggle = document.querySelector('.theme-toggle');
+        choice = document.getElementById('theme-choice');
+        apply(preference);
+        toggle.addEventListener('click', () => choose(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+        choice.addEventListener('change', () => choose(choice.value));
+    });
+    system.addEventListener('change', () => apply(preference));
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) restore();
+    });
+})();
+</script>
+    <title>About us | Seantis AG</title>
+    <meta name="description" content="We use agile methods to build web applications.">
+    <link rel="canonical" href="https://www.seantis.ch/en/about/">
+    <meta property="og:site_name" content="Seantis AG">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.seantis.ch/en/about/">
+    <meta property="og:title" content="About Seantis – Our team and how we work">
+    <meta property="og:description" content="We use agile methods to build web applications.">
+    
+    <meta property="og:image" content="https://www.seantis.ch/og_image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Seantis team at work in the Lucerne office.">
+    
+        <link rel="alternate" hreflang="de-CH" href="https://www.seantis.ch/portrait/">
+        <link rel="alternate" hreflang="en-US" href="https://www.seantis.ch/en/about/">
+    
+    <link rel="stylesheet" href="/static/css/foundation.min.css?h=883e6026">
+    <link rel="stylesheet" href="/static/css/fira.css?h=bcd50a1c">
+    <link rel="stylesheet" href="/static/css/fontawesome.min.css?h=20d2d431">
+    <link rel="stylesheet" href="/static/css/custom.css?h=6572c389">
+    <link rel="stylesheet" href="/static/css/aos.css?h=9a26a349" />
+
+    <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
+    <link rel="stylesheet" href="/static/css/sidebar.css?h=cf08cf83">
+
+    <link rel="stylesheet" href="/static/css/portrait.css?h=14a0fcc2">
+
+</head>
+
+<body class="model-portrait">
+
+    
+    
+    
+        
+        
+        
+    
+
+    
+
+    <a href="#content" class="skip-link" lang="en">Skip to content</a>
+    <div lang="en" class="off-canvas position-left" id="offCanvas" data-off-canvas>
+
+        <!-- Close button -->
+        <button class="close-button" aria-label="Close menu" type="button" data-close>
+            <svg class="lucide lucide-x" width="24" height="24" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#x"></use>
+    </svg>
+        </button>
+
+        <!-- Menu -->
+        <ul class="vertical menu">
+            
+            <li class=" active"><a href="/en/about/">About us</a></li>
+            
+            <li class=" "><a href="/en/software-development/">Software development</a></li>
+            
+            <li class=" "><a href="/en/services/">Services</a></li>
+            
+            <li class=" "><a href="/en/case-studies/">Case studies</a></li>
+            
+            <li class=" "><a href="/en/careers/">Careers</a></li>
+            
+            <li class="contact "><a href="/en/contact/">Contact</a></li>
+            
+        </ul>
+
+    </div>
+
+    <div class="off-canvas-content" data-off-canvas-content>
+        <header class="site-header" lang="en">
+            <nav class="grid-container site-nav" aria-label="Main navigation">
+                <a class="nav-home" href="/en/" aria-label="Home" >
+                    <svg class="lucide lucide-house" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#house"></use>
+    </svg>
+                </a>
+                
+        
+            <a class="nav-link " href="/en/about/"
+                aria-current="true">
+                
+                About us
+            </a>
+        
+            <a class="nav-link " href="/en/software-development/"
+                >
+                
+                Software development
+            </a>
+        
+            <a class="nav-link " href="/en/services/"
+                >
+                
+                Services
+            </a>
+        
+            <a class="nav-link " href="/en/case-studies/"
+                >
+                
+                Case studies
+            </a>
+        
+    
+                <div class="nav-extra">
+                    
+                        <div class="language-switch hide-for-print" role="group" aria-label="Language">
+                            
+                                
+                                
+                                
+                                    <a href="/portrait/" lang="de" hreflang="de"
+                                       aria-label="Deutsch" title="Deutsch">DE</a>
+                                
+                            
+                                
+                                
+                                
+                                    <span aria-current="true" title="English">
+                                        <span aria-hidden="true">EN</span><span class="show-for-sr">English</span>
+                                    </span>
+                                
+                            
+                        </div>
+                    
+                    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+                        <svg class="lucide lucide-moon" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#moon"></use>
+    </svg>
+                        <svg class="lucide lucide-sun" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#sun"></use>
+    </svg>
+                    </button>
+                    
+        
+            <a class="nav-link " href="/en/careers/"
+                >
+                
+                Careers
+            </a>
+        
+            <a class="nav-link contact" href="/en/contact/"
+                >
+                <svg class="lucide lucide-user-round" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#user-round"></use>
+    </svg>
+                Contact
+            </a>
+        
+    
+                </div>
+                <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
+                    aria-label="Open menu">
+                    <svg class="lucide lucide-menu" width="26" height="26" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#menu"></use>
+    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="brand" lang="en">
+            <div class="grid-container">
+                
+                <a class="brand-logo" href="/en/" style="--logo: url('/static/img/logo.svg?h=13e2ad85')">
+                    <img src="/static/img/logo.svg?h=13e2ad85" alt="Seantis home" width="226" height="65">
+                </a>
+                <div class="site-search">
+                    <button type="button" class="search-toggle" aria-label="Search" aria-controls="search-form"
+                        aria-expanded="false">
+                        <svg class="lucide lucide-search" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#search"></use>
+    </svg>
+                        <svg class="lucide lucide-x" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#x"></use>
+    </svg>
+                    </button>
+                    <form id="search-form" action="/en/search/" role="search">
+                        <input type="search" name="q" id="tipue_search_input" aria-label="Search term"
+                            placeholder="Search this site">
+                        <button type="submit" class="button"><svg class="lucide lucide-search" width="17" height="17" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#search"></use>
+    </svg> Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-content">
+            
+                <div class="head page-intro" id="content" tabindex="-1">
+        <div class="grid-container sidebar-layout">
+            <div class="cell">
+                
+                    <p class="page-label">
+                        About us
+                        
+                    </p>
+                
+                <h1>Software development is our craft</h1>
+                
+                    <p class="lead">We use agile methods to build web applications.</p>
+                
+                
+                    
+                
+            </div>
+            <div class="share-actions hide-for-print" role="group" aria-labelledby="share-title">
+        <p class="page-label" id="share-title">
+            Share
+        </p>
+        <button type="button" class="share-toggle" hidden aria-controls="share-options">
+            <svg class="lucide lucide-share-2" width="19" height="19" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#share-2"></use>
+    </svg> Share
+        </button>
+        <div id="share-options">
+            <button type="button" hidden data-url="https://www.seantis.ch/en/about/"
+                data-copied="Link copied"
+                data-prompt="Copy this link">
+                <svg class="lucide lucide-link" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#link"></use>
+    </svg>
+                <span aria-live="polite">Copy link</span>
+            </button>
+            <a href="mailto:?subject=Software%20development%20is%20our%20craft&amp;body=https%3A//www.seantis.ch/en/about/">
+                <svg class="lucide lucide-mail" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg> Send by email
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.seantis.ch/en/about/"
+                target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin" aria-hidden="true"></i>
+                Share on LinkedIn
+            </a>
+        </div>
+    </div>
+        </div>
+    </div>
+
+            
+
+            
+    
+    <main class="main-content">
+        <div class="grid-container page-sections portrait">
+            <div class="sidebar-layout">
+                
+                    
+    <aside class="side-panel topic-panel" aria-label="Topics and contact">
+        <nav aria-labelledby="topics-title">
+            <h2 id="topics-title">On this page</h2>
+            
+                <a href="#team"><span>Our team</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#publications"><span>Publications</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+            
+                <a href="#location"><span>Our office</span><svg class="lucide lucide-arrow-right" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+            
+        </nav>
+        <div class="topic-contact">
+            <h3>Contact</h3>
+            
+    <address>
+        <a href="mailto:info@seantis.ch?subject=Inquiry%20%E2%80%93%20About%20us">
+            <svg class="lucide lucide-mail" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg>info@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            <svg class="lucide lucide-phone" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#phone"></use>
+    </svg>+41 41 511 22 50
+        </a>
+    </address>
+
+        </div>
+    </aside>
+
+                
+                <div class="page-text">
+                    <p>We work closely with our clients to find new ways to solve problems. Our team brings a wide range of skills and more than a decade of experience building web applications and online services. Several of our applications have won <a href="/en/about/awards/">awards</a>.</p>
+                    <p><a href="/en/about/agile-methods/">Agile thinking</a> shapes how we work. Our own <a href="/en/about/ventures/">ventures</a> give us a place to test business ideas and try out new technologies.</p>
+                    <p>Our close ties to the University of Zurich give us access to expertise across many disciplines. We look for projects that challenge us and our clients to learn together. Open communication and trust are at the heart of our long-standing client relationships.</p>
+                    
+                    
+                    <p>We choose the <a href="/en/about/open-mind-open-source/">open-source technologies</a> that best fit each web application. We support the Hacker Pledge and give our developers the working conditions they need to do their best work.</p>
+                </div>
+            </div>
+
+            
+
+
+<section class="team">
+    <p class="section-label">The people behind Seantis</p>
+    <h2 id="team" tabindex="-1">Our team</h2>
+    <div class="portrait-columns team-grid">
+        <div class="card">
+            
+    <img src="/static/img/team/Fabian-Reinhard.jpg" alt="Fabian Reinhard" width="720" height="405"
+        srcset="/static/img/team/Fabian-Reinhard@380.jpg 380w, /static/img/team/Fabian-Reinhard.jpg 720w"
+        sizes="(max-width: 30em) 75vw, 372px"
+        loading="lazy">
+
+            <div class="card-section">
+                <div>
+                    <h3 class="h4">Fabian Reinhard</h3>
+                    <p>MA, UZH</p>
+                </div>
+                <p><strong>Managing Partner<br />
+                        Solution Architect</strong>
+                </p>
+                <div class="bio">
+                    <p>Fabian studied political science, economics, and constitutional law. As an independent doctoral researcher, he studies cybersecurity at the <a href="https://www.uzh.ch/en.html">University of Zurich’s</a> interdisciplinary <a href="https://www.dsi.uzh.ch/en.html">Digital Society Initiative</a> (DSI). He also brings his technology expertise to the boards of several small and midsize businesses.</p>
+                    <ul>
+                        <li>Hermes 5 Foundation</li>
+                        <li>ITIL V3 Foundation</li>
+                    </ul>
+                </div>
+                <p class="team-contacts">
+                    <a href="mailto:fabian.reinhard@seantis.ch"><i
+                            class="far fa-envelope"></i>fabian.reinhard@seantis.ch</a>
+                    <a href="/portrait/pgp-keys/fabian-reinhard.asc"><i
+                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a target="_blank" href="https://github.com/freinhard"><i
+                            class="fab fa-github"></i>GitHub</a>
+                    <a target="_blank" href="https://www.linkedin.com/in/fabian-reinhard/"><i
+                            class="fab fa-linkedin"></i>LinkedIn</a>
+                </p>
+            </div>
+        </div>
+        <div class="card">
+            
+    <img src="/static/img/team/Tobias-Reinhard.jpg" alt="Tobias Reinhard" width="720" height="405"
+        srcset="/static/img/team/Tobias-Reinhard@380.jpg 380w, /static/img/team/Tobias-Reinhard.jpg 720w"
+        sizes="(max-width: 30em) 75vw, 372px"
+        loading="lazy">
+
+            <div class="card-section">
+                <div>
+                    <h3 class="h4">Dr. Tobias Reinhard</h3>
+                    <p>Diploma in Computer Science, UZH</p>
+                </div>
+                <p><strong>Partner<br />
+                        Software Engineer and Head of IT</strong>
+                </p>
+                <div class="bio">
+                    <p>Tobias studied computer science at the <a href="https://www.uzh.ch/en.html">University of Zurich</a>, where he also earned his PhD in requirements engineering. He leads technical specification and development at Seantis and is the driving force behind <a href="http://www.healthdata.ai">HealthData.ai</a>. He still writes code himself because he believes theory and practice go hand in hand.</p>
+                </div>
+                <p class="team-contacts">
+                    <a href="mailto:tobias.reinhard@seantis.ch"><i
+                            class="far fa-envelope"></i>tobias.reinhard@seantis.ch</a>
+                    <a href="/portrait/pgp-keys/tobias-reinhard.asc"><i
+                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a target="_blank" href="https://github.com/treinhard"><i
+                            class="fab fa-github"></i>GitHub</a>
+                </p>
+            </div>
+        </div>
+        <div class="card">
+            
+    <img src="/static/img/team/Chantal-Trutmann.jpg" alt="Chantal Trutmann" width="720" height="405"
+        srcset="/static/img/team/Chantal-Trutmann@380.jpg 380w, /static/img/team/Chantal-Trutmann.jpg 720w"
+        sizes="(max-width: 30em) 75vw, 372px"
+        loading="lazy">
+
+            <div class="card-section">
+                <div>
+                    <h3 class="h4">Chantal Trutmann</h3>
+                    <p>BSc, HSLU</p>
+                </div>
+                <p><strong>Software Engineer</strong></p>
+                <div class="bio">
+                    <p>Chantal completed an apprenticeship in digital media before studying computer science at the Lucerne University of Applied Sciences and Arts. In her free time, you’ll find her at the bouldering gym or outdoors with her dog, Haku.</p>
+                </div>
+                <p class="team-contacts">
+                    <a href="mailto:chantal.trutmann@seantis.ch"><i
+                            class="far fa-envelope"></i>chantal.trutmann@seantis.ch</a>
+                    <a href="/portrait/pgp-keys/chantal-trutmann.asc"><i
+                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a target="_blank" href="https://github.com/BreathingFlesh"><i
+                            class="fab fa-github"></i>GitHub</a>
+                </p>
+            </div>
+        </div>
+        <div class="card">
+            
+    <img src="/static/img/team/Person.jpg" alt="Christof Weickhardt" width="720" height="405"
+        srcset="/static/img/team/Person@380.jpg 380w, /static/img/team/Person.jpg 720w"
+        sizes="(max-width: 30em) 75vw, 372px"
+        loading="lazy">
+
+            <div class="card-section">
+                <div>
+                    <h3 class="h4">Christof Weickhardt</h3>
+                </div>
+                <p><strong>Software Engineer</strong></p>
+                <div class="bio">
+                    <p>Christof studies data science at the University of Applied Sciences and Arts Northwestern Switzerland (FHNW) in Brugg-Windisch. He has a background in software and DevOps engineering and started experimenting with code and technology at an early age. Away from the keyboard, he enjoys hiking and outdoor adventures with the youth organization Jungwacht Blauring.</p>
+                </div>
+                <p class="team-contacts">
+                    <a href="mailto:christof.weickhardt@seantis.ch"><i
+                            class="far fa-envelope"></i>christof.weickhardt@seantis.ch</a>
+                    <a href="/portrait/pgp-keys/christof-weickhardt.asc"><i
+                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a target="_blank" href="https://github.com/somehowchris"><i
+                            class="fab fa-github"></i>GitHub</a>
+                </p>
+            </div>
+        </div>
+        <div class="card">
+            
+    <img src="/static/img/team/Claudio-Pilotti.jpg" alt="Claudio Pilotti" width="720" height="405"
+        srcset="/static/img/team/Claudio-Pilotti@380.jpg 380w, /static/img/team/Claudio-Pilotti.jpg 720w"
+        sizes="(max-width: 30em) 75vw, 372px"
+        loading="lazy">
+
+            <div class="card-section">
+                <div>
+                    <h3 class="h4">Claudio Pilotti</h3>
+                    <p>BSc, HSLU/FHZ</p>
+                </div>
+                <p><strong>Software Engineer<br>
+                        Information Security Officer</strong></p>
+                <div class="bio">
+                    <p>Claudio completed an IT apprenticeship and studied computer science at the <a href="https://www.hslu.ch/en/lucerne-school-of-information-technology/">Lucerne University of Applied Sciences and Arts</a>. He enjoys DevOps because he gets to write software and keep it running reliably. In his free time, he trades his keyboard for hiking boots, a wooden spoon, or a pair of pruning shears.</p>
+                </div>
+                <p class="team-contacts">
+                    <a href="mailto:claudio.pilotti@seantis.ch"><i
+                            class="far fa-envelope"></i>claudio.pilotti@seantis.ch</a>
+                    <a href="/portrait/pgp-keys/claudio-pilotti.asc"><i
+                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a target="_blank" href="https://github.com/strfx"><i
+                            class="fab fa-github"></i>GitHub</a>
+                </p>
+            </div>
+        </div>
+        <div class="card">
+            
+    <img src="/static/img/team/Cyrill-Kuettel.jpg" alt="Cyrill Küttel" width="720" height="405"
+        srcset="/static/img/team/Cyrill-Kuettel@380.jpg 380w, /static/img/team/Cyrill-Kuettel.jpg 720w"
+        sizes="(max-width: 30em) 75vw, 372px"
+        loading="lazy">
+
+            <div class="card-section">
+                <div>
+                    <h3 class="h4">Cyrill Küttel</h3>
+                    <p>BSc, HSLU</p>
+                </div>
+                <p><strong>Software Engineer</strong></p>
+                <div class="bio">
+                    <p>Cyrill earned a bachelor’s degree in computer science from the Lucerne University of Applied Sciences and Arts. Software development has always fascinated and inspired him. He spends his free time playing floorball, chess, and a variety of other sports.</p>
+                </div>
+                <p class="team-contacts">
+                    <a href="mailto:cyrill.kuettel@seantis.ch"><i
+                            class="far fa-envelope"></i>cyrill.kuettel@seantis.ch</a>
+                    <a href="/portrait/pgp-keys/cyrill-kuettel.asc"><i
+                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a target="_blank" href="https://github.com/cyrillkuettel"><i
+                            class="fab fa-github"></i>GitHub</a>
+                </p>
+            </div>
+        </div>
+        <div class="card">
+            
+    <img src="/static/img/team/David-Salvisberg.jpg" alt="David Salvisberg" width="720" height="405"
+        srcset="/static/img/team/David-Salvisberg@380.jpg 380w, /static/img/team/David-Salvisberg.jpg 720w"
+        sizes="(max-width: 30em) 75vw, 372px"
+        loading="lazy">
+
+            <div class="card-section">
+                <div>
+                    <h3 class="h4">David Salvisberg</h3>
+                    <p>BSc ETH</p>
+                </div>
+                <p><strong>Software Engineer</strong></p>
+                <div class="bio">
+                    <p>David earned a bachelor’s degree in electrical engineering and information technology from <a href="https://ethz.ch/en.html">ETH Zurich</a>. He worked in medical informatics at a hospital and knows his way around Unix-like systems. For David, Python was love at first sight.</p>
+                </div>
+                <p class="team-contacts">
+                    <a href="mailto:david.salvisberg@seantis.ch"><i
+                            class="far fa-envelope"></i>david.salvisberg@seantis.ch</a>
+                    <a href="/portrait/pgp-keys/david-salvisberg.asc"><i
+                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a target="_blank" href="https://github.com/Daverball"><i
+                            class="fab fa-github"></i>GitHub</a>
+                </p>
+            </div>
+        </div>
+        <div class="card">
+            
+    <img src="/static/img/team/Hermann-Bitzi.jpg" alt="Hermann Bitzi" width="720" height="405"
+        srcset="/static/img/team/Hermann-Bitzi@380.jpg 380w, /static/img/team/Hermann-Bitzi.jpg 720w"
+        sizes="(max-width: 30em) 75vw, 372px"
+        loading="lazy">
+
+            <div class="card-section">
+                <div>
+                    <h3 class="h4">Hermann Bitzi</h3>
+                    <p>Postgraduate Diploma in Project Management, NDS HF</p>
+                </div>
+                <p><strong>Consultant, admin.digital</strong></p>
+                <div class="bio">
+                    <p>Hermann has spent many years leading IT projects in public administration. As a former mayor, he knows the challenges municipalities face when building websites and bringing public services online. He draws on that experience when advising them. In his free time, he enjoys being with his family, brass band music, and long bike rides across Europe.</p>
+                </div>
+                <p class="team-contacts">
+                    <a href="mailto:hermann.bitzi@seantis.ch"><i
+                            class="far fa-envelope"></i>hermann.bitzi@seantis.ch</a>
+                    <a href="tel:+41794415611"><i class="fas fa-phone"></i>+41 79 441 56 11</a>
+                </p>
+            </div>
+        </div>
+        <div class="card">
+            
+    <img src="/static/img/team/Reto-Tschuppert.jpg" alt="Reto Tschuppert" width="720" height="405"
+        srcset="/static/img/team/Reto-Tschuppert@380.jpg 380w, /static/img/team/Reto-Tschuppert.jpg 720w"
+        sizes="(max-width: 30em) 75vw, 372px"
+        loading="lazy">
+
+            <div class="card-section">
+                <div>
+                    <h3 class="h4">Reto Tschuppert</h3>
+                    <p>Engineering Diploma, FH</p>
+                </div>
+                <p><strong>Software Engineer</strong></p>
+                <div class="bio">
+                    <p>Reto trained as an electrician before studying electrical engineering at the Lucerne University of Applied Sciences and Arts. He loves traveling the world, especially the United States. He’s also a member of the <a target="_blank" href="https://pontoniereluzern.ch">Pontonier Sportverein Luzern</a>, where he crosses the Reuss River in a boat with an oar and a pole.</p>
+                </div>
+                <p class="team-contacts">
+                    <a href="mailto:reto.tschuppert@seantis.ch"><i
+                            class="far fa-envelope"></i>reto.tschuppert@seantis.ch</a>
+                    <a href="/portrait/pgp-keys/reto-tschuppert.asc"><i
+                            class="fas fa-key"></i>PGP Public Key</a>
+                    <a target="_blank" href="https://github.com/tschuppi81"><i
+                            class="fab fa-github"></i>GitHub</a>
+                </p>
+            </div>
+        </div>
+        <div class="card">
+            
+    <img src="/static/img/team/Haku.png" alt="Haku" width="720" height="405"
+        srcset="/static/img/team/Haku@380.png 380w, /static/img/team/Haku.png 720w"
+        sizes="(max-width: 30em) 75vw, 372px"
+        loading="lazy">
+
+            <div class="card-section">
+                <div>
+                    <h3 class="h4">Haku</h3>
+                </div>
+                <p><strong>Good Boy 🐶</strong></p>
+                <div class="bio">
+                    <p>Haku is the only member of the team who volunteers for long meetings. His main duties include greeting his coworkers with enthusiasm and napping on the clock. He catches Frisbees and has more social media followers than the rest of the team combined.</p>
+                    <p>Haku is a purebred Cardigan Welsh Corgi with a blue merle coat and a rare gene for long hair.</p>
+                </div>
+                <p class="team-contacts">
+                    <a href="mailto:haku@seantis.ch"><i class="far fa-envelope"></i>haku@seantis.ch</a>
+                    <a target="_blank" href="https://www.instagram.com/haku_frisbee_dragon"><i
+                            class="fab fa-instagram"></i>Instagram</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+            <section class="page-text">
+                <h2 id="publications" tabindex="-1">Publications</h2>
+                <ul class="publications">
+                    
+                    
+                    <li>Janick Rohrbach, Tobias Reinhard, Beate Sick, and Oliver Dürr. <a href="https://doi.org/10.1016/j.compeleceng.2019.08.003">Bone erosion scoring for rheumatoid arthritis with deep convolutional neural networks</a>. Computers &amp; Electrical Engineering, vol. 78, 2019, pp. 472–481.</li>
+                    
+                    
+                    <li>Tobias Reinhard. <a href="https://doi.org/10.5167/uzh-43247">Complexity Management in Graphical Models</a>. Doctoral dissertation, University of Zurich, 2010.</li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="image-band">
+            
+    
+    <section class="grid-container location" aria-labelledby="location">
+        <div class="page-text">
+            <h2 id="location" tabindex="-1">Our office</h2>
+            <p>Pilatusstrasse 3, 6003 Luzern, Switzerland</p>
+            
+    <address>
+        <a href="mailto:info@seantis.ch">
+            <svg class="lucide lucide-mail" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg>info@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            <svg class="lucide lucide-phone" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#phone"></use>
+    </svg>+41 41 511 22 50
+        </a>
+    </address>
+
+            <h3>Entrance in the courtyard</h3>
+            <p>You can reach the courtyard from either Morgartenstrasse 4 or Frankenstrasse 4.</p>
+
+            <a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pilatusstrasse+3%2C+6003+Luzern%2C+Switzerland">
+                Get directions <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg>
+            </a>
+        </div>
+        <iframe title="Seantis office at Pilatusstrasse 3 in Lucerne" width="100%" height="440"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d958.039178639595!2d8.307781812648205!3d47.04969783586175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478ffb9f0566897f%3A0x74305e74a84884a8!2sseantis%20gmbh!5e1!3m2!1sen!2sch!4v1567602724515!5m2!1sen!2sch" loading="lazy" allowfullscreen></iframe>
+    </section>
+
+        </div>
+
+        
+    
+    
+        <nav class="grid-container subnavigation" aria-label="More about Seantis">
+            <ul class="page-text">
+                
+                    <li><a href="/en/about/memberships/">Memberships <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a></li>
+                
+                    <li><a href="/en/about/open-mind-open-source/">Open minds, open source <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a></li>
+                
+                    <li><a href="/en/about/ventures/">Ventures <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a></li>
+                
+                    <li><a href="/en/about/agile-methods/">Agile methods <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a></li>
+                
+                    <li><a href="/en/about/awards/">Awards <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a></li>
+                
+                    <li><a href="/en/about/digital-sustainability/">Digital sustainability <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a></li>
+                
+                    <li><a href="/en/about/seantis-ag/">Seantis AG <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a></li>
+                
+                    <li><a href="/en/about/information-security-iso-27001/">ISO/IEC 27001:2022 information security certification <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a></li>
+                
+                    <li><a href="/en/about/pgp-keys/">PGP keys <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a></li>
+                
+            </ul>
+        </nav>
+    
+
+    </main>
+
+        </div>
+
+        
+    <footer lang="en">
+        <div class="grid-container">
+            <div class="footer-content">
+                <div>
+                    <h2>Seantis AG</h2>
+                    <p>Pilatusstrasse 3, 6003 Luzern, Switzerland</p>
+                    
+    <address>
+        <a href="mailto:info@seantis.ch">
+            <svg class="lucide lucide-mail" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg>info@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            <svg class="lucide lucide-phone" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#phone"></use>
+    </svg>+41 41 511 22 50
+        </a>
+    </address>
+
+                </div>
+                <nav aria-label="Cloud platforms">
+                    <h2>Cloud platforms</h2>
+                    <a href="http://www.healthdata.ai">HealthData.ai</a>
+                    <a href="https://admin.digital">OneGov Cloud</a>
+                    <a href="http://www.mycontrol.aero">myControl.aero</a>
+                </nav>
+                <div class="footer-badges">
+                    
+                    <a href="/en/about/information-security-iso-27001/">
+                        <img src="/static/img/attesta-iso-label-EN-27001-white@160.png" alt="ISO/IEC 27001:2022" width="160" height="160"
+        srcset="/static/img/attesta-iso-label-EN-27001-white@80.png 80w, /static/img/attesta-iso-label-EN-27001-white@160.png 160w, /static/img/attesta-iso-label-EN-27001-white@240.png 240w"
+        sizes="76px"
+        loading="lazy">
+                    </a>
+                    <a class="footer-wordmark" href="https://www.swissmadesoftware.org">
+                        <img src="/static/img/swissmadesoftware@380.png" alt="Swiss made software" width="380" height="89"
+        srcset="/static/img/swissmadesoftware@190.png 190w, /static/img/swissmadesoftware@380.png 380w, /static/img/swissmadesoftware@570.png 570w"
+        sizes="190px"
+        loading="lazy">
+                    </a>
+                </div>
+            </div>
+            <div id="copyright">
+                <span>© 2005–2026 Seantis AG</span>
+                <a href="/en/contact/">Contact us</a>
+                <a href="/en/privacy/">Privacy policy</a>
+                <label class="theme-choice">
+                    Color scheme
+                    <select id="theme-choice">
+                        <option value="system">Automatic</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                    <svg class="lucide lucide-chevron-down" width="16" height="16" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#chevron-down"></use>
+    </svg>
+                </label>
+            </div>
+        </div>
+    </footer>
+
+    </div>
+
+    <script src="/static/js/jquery.min.js?h=ee48592d"></script>
+
+    <script src="/static/js/aos.js?h=e38950c1"></script>
+    <script>
+        AOS.init({ disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
+    </script>
+
+    <script src="/static/js/what-input.min.js?h=d37c555d"></script>
+    <script src="/static/js/foundation.min.js?h=507bf6ca"></script>
+    <script src="/static/js/app.js?h=c587102a"></script>
+
+    <script>
+         
+    </script>
+
+</body>
+
+</html>

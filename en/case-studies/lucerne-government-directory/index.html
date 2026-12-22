@@ -1,0 +1,545 @@
+<!doctype html>
+<html class="no-js" lang="en-US" dir="ltr" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+
+<head>
+    
+    
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    
+    
+<script>
+(() => {
+    const key = 'seantis-theme';
+    const root = document.documentElement;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference = 'system';
+    let toggle, choice;
+
+    function apply(value) {
+        preference = value === 'dark' || value === 'light' ? value : 'system';
+        const dark = preference === 'system' ? system.matches : preference === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (toggle) {
+            toggle.setAttribute('aria-pressed', String(dark));
+            toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+            choice.value = preference;
+        }
+    }
+
+    function restore() {
+        try {
+            apply(localStorage.getItem(key));
+        } catch {
+            apply(preference);
+        }
+    }
+
+    function choose(value) {
+        apply(value);
+        try {
+            if (value === 'system') localStorage.removeItem(key);
+            else localStorage.setItem(key, value);
+        } catch {
+            // The controls also work when the browser blocks storage.
+        }
+    }
+
+    restore();
+    document.addEventListener('DOMContentLoaded', () => {
+        toggle = document.querySelector('.theme-toggle');
+        choice = document.getElementById('theme-choice');
+        apply(preference);
+        toggle.addEventListener('click', () => choose(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+        choice.addEventListener('change', () => choose(choice.value));
+    });
+    system.addEventListener('change', () => apply(preference));
+    window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) restore();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) restore();
+    });
+})();
+</script>
+    <title>The Canton of Lucerne takes its government directory online | Case studies | Seantis AG</title>
+    <meta name="description" content="A digital government directory is the next step in Lucerne’s move to online services. The new web application makes it easy to find out who handles a particular…">
+    <link rel="canonical" href="https://www.seantis.ch/en/case-studies/lucerne-government-directory/">
+    <meta property="og:site_name" content="Seantis AG">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.seantis.ch/en/case-studies/lucerne-government-directory/">
+    <meta property="og:title" content="The Canton of Lucerne takes its government directory online">
+    <meta property="og:description" content="A digital government directory is the next step in Lucerne’s move to online services. The new web application makes it easy to find out who handles a particular issue and how to reach them.">
+    
+    <meta property="og:image" content="https://www.seantis.ch/success-stories/staatskalender-lu/og_image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="627">
+    <meta property="og:image:alt" content="The Lucerne government directory on a smartphone.">
+    <meta property="article:section" content="Case studies">
+    <meta property="article:published_time" content="2025-04-14">
+    
+        <link rel="alternate" hreflang="de-CH" href="https://www.seantis.ch/success-stories/staatskalender-lu/">
+        <link rel="alternate" hreflang="en-US" href="https://www.seantis.ch/en/case-studies/lucerne-government-directory/">
+    
+    <link rel="stylesheet" href="/static/css/foundation.min.css?h=883e6026">
+    <link rel="stylesheet" href="/static/css/fira.css?h=bcd50a1c">
+    <link rel="stylesheet" href="/static/css/fontawesome.min.css?h=20d2d431">
+    <link rel="stylesheet" href="/static/css/custom.css?h=6572c389">
+    <link rel="stylesheet" href="/static/css/aos.css?h=9a26a349" />
+
+    <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
+    <link rel="stylesheet" href="/static/css/sidebar.css?h=cf08cf83">
+
+    <link rel="stylesheet" href="/static/css/success-stories.css?h=0addaaf5">
+
+</head>
+
+<body class="model-success-story">
+
+    
+    
+    
+        
+        
+        
+    
+
+    
+
+    <a href="#content" class="skip-link" lang="en">Skip to content</a>
+    <div lang="en" class="off-canvas position-left" id="offCanvas" data-off-canvas>
+
+        <!-- Close button -->
+        <button class="close-button" aria-label="Close menu" type="button" data-close>
+            <svg class="lucide lucide-x" width="24" height="24" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#x"></use>
+    </svg>
+        </button>
+
+        <!-- Menu -->
+        <ul class="vertical menu">
+            
+            <li class=" "><a href="/en/about/">About us</a></li>
+            
+            <li class=" "><a href="/en/software-development/">Software development</a></li>
+            
+            <li class=" "><a href="/en/services/">Services</a></li>
+            
+            <li class=" active"><a href="/en/case-studies/">Case studies</a></li>
+            
+            <li class=" "><a href="/en/careers/">Careers</a></li>
+            
+            <li class="contact "><a href="/en/contact/">Contact</a></li>
+            
+        </ul>
+
+    </div>
+
+    <div class="off-canvas-content" data-off-canvas-content>
+        <header class="site-header" lang="en">
+            <nav class="grid-container site-nav" aria-label="Main navigation">
+                <a class="nav-home" href="/en/" aria-label="Home" >
+                    <svg class="lucide lucide-house" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#house"></use>
+    </svg>
+                </a>
+                
+        
+            <a class="nav-link " href="/en/about/"
+                >
+                
+                About us
+            </a>
+        
+            <a class="nav-link " href="/en/software-development/"
+                >
+                
+                Software development
+            </a>
+        
+            <a class="nav-link " href="/en/services/"
+                >
+                
+                Services
+            </a>
+        
+            <a class="nav-link " href="/en/case-studies/"
+                aria-current="true">
+                
+                Case studies
+            </a>
+        
+    
+                <div class="nav-extra">
+                    
+                        <div class="language-switch hide-for-print" role="group" aria-label="Language">
+                            
+                                
+                                
+                                
+                                    <a href="/success-stories/staatskalender-lu/" lang="de" hreflang="de"
+                                       aria-label="Deutsch" title="Deutsch">DE</a>
+                                
+                            
+                                
+                                
+                                
+                                    <span aria-current="true" title="English">
+                                        <span aria-hidden="true">EN</span><span class="show-for-sr">English</span>
+                                    </span>
+                                
+                            
+                        </div>
+                    
+                    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+                        <svg class="lucide lucide-moon" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#moon"></use>
+    </svg>
+                        <svg class="lucide lucide-sun" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#sun"></use>
+    </svg>
+                    </button>
+                    
+        
+            <a class="nav-link " href="/en/careers/"
+                >
+                
+                Careers
+            </a>
+        
+            <a class="nav-link contact" href="/en/contact/"
+                >
+                <svg class="lucide lucide-user-round" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#user-round"></use>
+    </svg>
+                Contact
+            </a>
+        
+    
+                </div>
+                <button type="button" class="menu-icon hide-for-large" data-toggle="offCanvas"
+                    aria-label="Open menu">
+                    <svg class="lucide lucide-menu" width="26" height="26" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#menu"></use>
+    </svg>
+                </button>
+            </nav>
+        </header>
+        <div class="brand" lang="en">
+            <div class="grid-container">
+                
+                <a class="brand-logo" href="/en/" style="--logo: url('/static/img/logo.svg?h=13e2ad85')">
+                    <img src="/static/img/logo.svg?h=13e2ad85" alt="Seantis home" width="226" height="65">
+                </a>
+                <div class="site-search">
+                    <button type="button" class="search-toggle" aria-label="Search" aria-controls="search-form"
+                        aria-expanded="false">
+                        <svg class="lucide lucide-search" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#search"></use>
+    </svg>
+                        <svg class="lucide lucide-x" width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#x"></use>
+    </svg>
+                    </button>
+                    <form id="search-form" action="/en/search/" role="search">
+                        <input type="search" name="q" id="tipue_search_input" aria-label="Search term"
+                            placeholder="Search this site">
+                        <button type="submit" class="button"><svg class="lucide lucide-search" width="17" height="17" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#search"></use>
+    </svg> Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-content">
+            
+                <div class="head page-intro" id="content" tabindex="-1">
+        <div class="grid-container sidebar-layout">
+            <div class="cell">
+                
+                    <p class="page-label">
+                        Case studies · 
+                        <time datetime="2025-04-14">Apr 14, 2025</time>
+                    </p>
+                
+                <h1>The Canton of Lucerne takes its government directory online</h1>
+                
+                    <p class="lead">A digital government directory is the next step in Lucerne’s move to online services. The new web application makes it easy to find out who handles a particular issue and how to reach them.</p>
+                
+                
+                    
+                
+            </div>
+            <div class="share-actions hide-for-print" role="group" aria-labelledby="share-title">
+        <p class="page-label" id="share-title">
+            Share this case study
+            
+        </p>
+        <button type="button" class="share-toggle" hidden aria-controls="share-options">
+            <svg class="lucide lucide-share-2" width="19" height="19" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#share-2"></use>
+    </svg> Share
+        </button>
+        <div id="share-options">
+            <button type="button" hidden data-url="https://www.seantis.ch/en/case-studies/lucerne-government-directory/"
+                data-copied="Link copied"
+                data-prompt="Copy this link">
+                <svg class="lucide lucide-link" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#link"></use>
+    </svg>
+                <span aria-live="polite">Copy link</span>
+            </button>
+            <a href="mailto:?subject=The%20Canton%20of%20Lucerne%20takes%20its%20government%20directory%20online&amp;body=https%3A//www.seantis.ch/en/case-studies/lucerne-government-directory/">
+                <svg class="lucide lucide-mail" width="21" height="21" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg> Send by email
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//www.seantis.ch/en/case-studies/lucerne-government-directory/"
+                target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin" aria-hidden="true"></i>
+                Share on LinkedIn
+            </a>
+        </div>
+    </div>
+        </div>
+    </div>
+
+            
+
+            
+    <main id="project" class="grid-container main-content sidebar-layout">
+        
+        
+            
+    <figure class="page-figure page-text" data-aos="fade-up">
+        <div class="dotted">
+            
+                <img src="/success-stories/staatskalender-lu/og_image@800.jpg" alt="The Lucerne government directory on a smartphone." width="800" height="418"
+        srcset="/success-stories/staatskalender-lu/og_image@400.jpg 400w, /success-stories/staatskalender-lu/og_image@800.jpg 800w, /success-stories/staatskalender-lu/og_image.jpg 1200w"
+        sizes="(max-width: 48em) calc(100vw - 40px), 696px"
+        loading="eager">
+            
+        </div>
+        
+    </figure>
+
+        
+
+        
+        
+            <aside class="side-panel project-panel" aria-label="Project details">
+                
+                    
+                        <section>
+                            <h2>Client</h2>
+                            <p><a href="https://www.lu.ch">Canton of Lucerne</a></p>
+
+                        </section>
+                    
+                
+                    
+                        <section>
+                            <h2>Technology</h2>
+                            <p><a href="https://admin.digital">OneGov Cloud</a></p>
+
+                        </section>
+                    
+                
+                
+                    <section>
+                        <h2>Links</h2>
+                        <ul class="project-links">
+                            
+                                <li>
+                                    <a href="https://staatskalender.lu.ch"><span>Lucerne government directory</span><svg class="lucide lucide-arrow-right" width="19" height="19" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+                                </li>
+                            
+                        </ul>
+                    </section>
+                
+            </aside>
+        
+
+        <div class="page-text">
+            <h2>The challenge</h2>
+            <p>The directory helps anyone find organizations, public officials, and government employees in the Canton of Lucerne. The web application replaces a static document.</p>
+
+            <h2>What we built</h2>
+            <p>A ticketing system makes it easier for people inside and outside the administration to request changes. Staff follow a consistent process to review and handle each request. An interface connects the directory directly to the tool that sets up telephone services. The directory is available on the web, as a PDF, and as open data in JSON format.</p>
+
+            <h2>The results</h2>
+            <p>Lucerne is the fourth canton, after Zug, Appenzell Ausserrhoden, and Basel-Stadt, to use the Swiss open-source platform OneGov Cloud for its digital government directory. Residents can quickly find the information they need and see which office is responsible.</p>
+
+        </div>
+    </main>
+
+    
+    
+    
+    <nav class="grid-container related-story" aria-label="More case studies">
+        <div class="story-navigation">
+            
+                <span>Related case study</span>
+            
+            <a href="/en/case-studies/" class="story-link">All case studies <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></a>
+        </div>
+        
+            
+    
+    
+    
+    <a class="story-item" href="/en/case-studies/basel-stadt-government-directory/" aria-labelledby="story-staatskalender-bs">
+        
+            
+            <div class="story-visual screenshot">
+                <img src="/success-stories/staatskalender-bs/staka-bs@800.png" width="800" height="723" alt="" loading="lazy">
+            </div>
+        
+        <div class="story-copy">
+            
+                <p class="story-client">
+                    <span>Canton of Basel-Stadt</span>
+                    <time datetime="2021">2021</time>
+                </p>
+            
+            <h2 id="story-staatskalender-bs">Azure AD for Basel-Stadt’s government directory</h2>
+            <p class="story-summary">The Canton of Basel-Stadt’s new digital government directory connects directly to Azure AD, its enterprise identity service.</p>
+            <span class="story-link">Read the case study <svg class="lucide lucide-arrow-right" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
+    </svg></span>
+        </div>
+    </a>
+
+        
+    </nav>
+
+        </div>
+
+        
+    <footer lang="en">
+        <div class="grid-container">
+            <div class="footer-content">
+                <div>
+                    <h2>Seantis AG</h2>
+                    <p>Pilatusstrasse 3, 6003 Luzern, Switzerland</p>
+                    
+    <address>
+        <a href="mailto:info@seantis.ch">
+            <svg class="lucide lucide-mail" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#mail"></use>
+    </svg>info@seantis.ch
+        </a>
+        <a href="tel:+41415112250">
+            <svg class="lucide lucide-phone" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#phone"></use>
+    </svg>+41 41 511 22 50
+        </a>
+    </address>
+
+                </div>
+                <nav aria-label="Cloud platforms">
+                    <h2>Cloud platforms</h2>
+                    <a href="http://www.healthdata.ai">HealthData.ai</a>
+                    <a href="https://admin.digital">OneGov Cloud</a>
+                    <a href="http://www.mycontrol.aero">myControl.aero</a>
+                </nav>
+                <div class="footer-badges">
+                    
+                    <a href="/en/about/information-security-iso-27001/">
+                        <img src="/static/img/attesta-iso-label-EN-27001-white@160.png" alt="ISO/IEC 27001:2022" width="160" height="160"
+        srcset="/static/img/attesta-iso-label-EN-27001-white@80.png 80w, /static/img/attesta-iso-label-EN-27001-white@160.png 160w, /static/img/attesta-iso-label-EN-27001-white@240.png 240w"
+        sizes="76px"
+        loading="lazy">
+                    </a>
+                    <a class="footer-wordmark" href="https://www.swissmadesoftware.org">
+                        <img src="/static/img/swissmadesoftware@380.png" alt="Swiss made software" width="380" height="89"
+        srcset="/static/img/swissmadesoftware@190.png 190w, /static/img/swissmadesoftware@380.png 380w, /static/img/swissmadesoftware@570.png 570w"
+        sizes="190px"
+        loading="lazy">
+                    </a>
+                </div>
+            </div>
+            <div id="copyright">
+                <span>© 2005–2026 Seantis AG</span>
+                <a href="/en/contact/">Contact us</a>
+                <a href="/en/privacy/">Privacy policy</a>
+                <label class="theme-choice">
+                    Color scheme
+                    <select id="theme-choice">
+                        <option value="system">Automatic</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                    <svg class="lucide lucide-chevron-down" width="16" height="16" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true" focusable="false">
+        <use href="/static/img/lucide/icons.svg?h=7e44cf13#chevron-down"></use>
+    </svg>
+                </label>
+            </div>
+        </div>
+    </footer>
+
+    </div>
+
+    <script src="/static/js/jquery.min.js?h=ee48592d"></script>
+
+    <script src="/static/js/aos.js?h=e38950c1"></script>
+    <script>
+        AOS.init({ disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
+    </script>
+
+    <script src="/static/js/what-input.min.js?h=d37c555d"></script>
+    <script src="/static/js/foundation.min.js?h=507bf6ca"></script>
+    <script src="/static/js/app.js?h=c587102a"></script>
+
+    <script>
+         
+    </script>
+
+</body>
+
+</html>

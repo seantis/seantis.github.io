@@ -8,6 +8,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     
+        
+        <script>
+        (() => {
+            // The switch uses this one-time marker when storage is blocked.
+            if (location.search === '?lang=de') {
+                history.replaceState(history.state, '', location.pathname + location.hash);
+                return;
+            }
+
+            // Keep internal navigation and the browser's Back button in the chosen language.
+            if (document.referrer.startsWith(location.origin + '/') ||
+                performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+
+            let preferred;
+            try {
+                preferred = localStorage.getItem('seantis-language');
+            } catch {
+                // Browser preferences still work when storage is blocked.
+            }
+            if (preferred !== 'de' && preferred !== 'en') {
+                const languages = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+                preferred = languages.map(tag => tag.toLowerCase().split('-')[0])
+                    .find(code => code === 'de' || code === 'en');
+            }
+            if (preferred === 'en') {
+                const hash = location.hash === '#inhalt' ? '#content' : location.hash;
+                location.replace("/en/" + location.search + hash);
+            }
+        })();
+        </script>
+    
+    
 <script>
 (() => {
     const key = 'seantis-theme';
@@ -22,7 +54,7 @@
         root.dataset.theme = dark ? 'dark' : 'light';
         if (toggle) {
             toggle.setAttribute('aria-pressed', String(dark));
-            toggle.title = dark ? 'Hellen Modus aktivieren' : 'Dunklen Modus aktivieren';
+            toggle.title = dark ? "Hellen Modus aktivieren" : "Dunklen Modus aktivieren";
             choice.value = preference;
         }
     }
@@ -77,20 +109,25 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Das Seantis-Team bei der Arbeit im Büro in Luzern.">
+    
+        <link rel="alternate" hreflang="de-CH" href="https://www.seantis.ch/">
+        <link rel="alternate" hreflang="en-US" href="https://www.seantis.ch/en/">
+    
     <link rel="stylesheet" href="/static/css/foundation.min.css?h=883e6026">
     <link rel="stylesheet" href="/static/css/fira.css?h=bcd50a1c">
     <link rel="stylesheet" href="/static/css/fontawesome.min.css?h=20d2d431">
-    <link rel="stylesheet" href="/static/css/custom.css?h=6fb8526f">
+    <link rel="stylesheet" href="/static/css/custom.css?h=6572c389">
     <link rel="stylesheet" href="/static/css/aos.css?h=9a26a349" />
 
     <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
     <link rel="stylesheet" href="/static/css/frontpage.css?h=89d5cbf1">
-    <script defer src="/static/js/customer-logos.js?h=a4cd9319"></script>
+    <script defer src="/static/js/customer-logos.js?h=aebbeff1"></script>
 
 </head>
 
 <body class="model-frontpage">
 
+    
     
     
 
@@ -169,6 +206,26 @@
         
     
                 <div class="nav-extra">
+                    
+                        <div class="language-switch hide-for-print" role="group" aria-label="Sprache">
+                            
+                                
+                                
+                                
+                                    <span aria-current="true" title="Deutsch">
+                                        <span aria-hidden="true">DE</span><span class="show-for-sr">Deutsch</span>
+                                    </span>
+                                
+                            
+                                
+                                
+                                
+                                    <a href="/en/" lang="en" hreflang="en"
+                                       aria-label="English" title="English">EN</a>
+                                
+                            
+                        </div>
+                    
                     <button class="theme-toggle" type="button" aria-label="Dunkler Modus" aria-pressed="false">
                         <svg class="lucide lucide-moon" width="20" height="20" viewBox="0 0 24 24"
         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -260,11 +317,13 @@
             
 
             
+    
 <main id="inhalt" tabindex="-1">
     <section class="features" aria-label="Projekte im Fokus" aria-roledescription="Karussell">
         <div class="feature-slides" aria-live="polite" aria-atomic="true">
-            <article class="feature feature-pilatus" aria-hidden="false">
-                
+            
+                <article class="feature feature-pilatus" aria-hidden="false">
+                    
     
     
     <picture>
@@ -282,30 +341,31 @@
         loading="eager">
     </picture>
 
-                
+                    
     <div class="grid-container feature-row">
         <div class="grid-x grid-padding-x align-right">
             <div class="cell small-12 medium-6 large-5">
                 
-                    <div class="feature-caption">
-                        <h2>Ein digitaler Konfigurator <span>für die Pilatus Flugzeugwerke.</span></h2>
-                        <div>
-                            <p>Im Auftrag von Pilatus Aircraft hat seantis einen digitalen Konfigurator für den PC-24 Businessjet entwickelt.</p>
-                            <a href="/success-stories/aircraft-configurator-pilatus/">Erfolgsgeschichte Pilatus Aircraft <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
+                        <div class="feature-caption">
+                            <h2>Ein digitaler Konfigurator <span>für die Pilatus Flugzeugwerke.</span></h2>
+                            <div>
+                                <p>Im Auftrag von Pilatus Aircraft hat seantis einen digitalen Konfigurator für den PC-24 Businessjet entwickelt.</p>
+                                <a href="/success-stories/aircraft-configurator-pilatus/">Erfolgsgeschichte Pilatus Aircraft <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
         aria-hidden="true" focusable="false">
         <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
     </svg></a>
+                            </div>
                         </div>
-                    </div>
-                
+                    
             </div>
         </div>
     </div>
 
-            </article>
-            <article class="feature feature-doctor" aria-hidden="true">
-                
+                </article>
+            
+                <article class="feature feature-doctor" aria-hidden="true">
+                    
     
     
     <picture>
@@ -323,30 +383,31 @@
         loading="lazy">
     </picture>
 
-                
+                    
     <div class="grid-container feature-row">
         <div class="grid-x grid-padding-x align-right">
             <div class="cell small-12 medium-6 large-5">
                 
-                    <div class="feature-caption">
-                        <h2>Deep Learning zum Scoring <span>von Röntgenbildern</span></h2>
-                        <div>
-                            <p>Gemeinsam mit der ZHAW haben wir ein KI-Modell entwickelt, das Knochenschäden an Fingergelenken auf Röntgenbildern bewertet.</p>
-                            <a href="/success-stories/deep-learning-xray/">Projekt DeepXray <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
+                        <div class="feature-caption">
+                            <h2>Deep Learning zum Scoring <span>von Röntgenbildern</span></h2>
+                            <div>
+                                <p>Gemeinsam mit der ZHAW haben wir ein KI-Modell entwickelt, das Knochenschäden an Fingergelenken auf Röntgenbildern bewertet.</p>
+                                <a href="/success-stories/deep-learning-xray/">Projekt DeepXray <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
         aria-hidden="true" focusable="false">
         <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
     </svg></a>
+                            </div>
                         </div>
-                    </div>
-                
+                    
             </div>
         </div>
     </div>
 
-            </article>
-            <article class="feature" aria-hidden="true">
-                
+                </article>
+            
+                <article class="feature" aria-hidden="true">
+                    
     
     
     <picture>
@@ -364,30 +425,31 @@
         loading="lazy">
     </picture>
 
-                
+                    
     <div class="grid-container feature-row">
         <div class="grid-x grid-padding-x align-right">
             <div class="cell small-12 medium-6 large-5">
                 
-                    <div class="feature-caption">
-                        <h2>Wir entwickeln Software <span>im Herzen der Schweiz.</span></h2>
-                        <div>
-                            <p>Du planst ein digitales Startup? Gemeinsam entwickeln wir einen Prototyp, um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
-                            <a href="/startup/">Agile Softwareentwicklung <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
+                        <div class="feature-caption">
+                            <h2>Wir entwickeln Software <span>im Herzen der Schweiz.</span></h2>
+                            <div>
+                                <p>Du planst ein digitales Startup? Gemeinsam entwickeln wir einen Prototyp, um deine Geschäftsidee unter realen Bedingungen zu testen.</p>
+                                <a href="/startup/">Agile Softwareentwicklung <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
         aria-hidden="true" focusable="false">
         <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
     </svg></a>
+                            </div>
                         </div>
-                    </div>
-                
+                    
             </div>
         </div>
     </div>
 
-            </article>
-            <article class="feature feature-parliament" aria-hidden="true">
-                
+                </article>
+            
+                <article class="feature feature-parliament" aria-hidden="true">
+                    
     
     
     <picture>
@@ -405,28 +467,29 @@
         loading="lazy">
     </picture>
 
-                
+                    
     <div class="grid-container feature-row">
         <div class="grid-x grid-padding-x align-right">
             <div class="cell small-12 medium-6 large-5">
                 
-                    <div class="feature-caption">
-                        <h2>Cloud für die <span>öffentliche Verwaltung.</span></h2>
-                        <div>
-                            <p>admin.digital ist die sichere und vertrauenswürdige Open Source Cloud-Plattform für Schweizer Kantone und Gemeinden.</p>
-                            <a href="https://www.admin.digital">admin.digital <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
+                        <div class="feature-caption">
+                            <h2>Cloud für die <span>öffentliche Verwaltung.</span></h2>
+                            <div>
+                                <p>admin.digital ist die sichere und vertrauenswürdige Open Source Cloud-Plattform für Schweizer Kantone und Gemeinden.</p>
+                                <a href="https://www.admin.digital">admin.digital <svg class="lucide lucide-arrow-right" width="21" height="21" viewBox="0 0 24 24"
         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
         aria-hidden="true" focusable="false">
         <use href="/static/img/lucide/icons.svg?h=7e44cf13#arrow-right"></use>
     </svg></a>
+                            </div>
                         </div>
-                    </div>
-                
+                    
             </div>
         </div>
     </div>
 
-            </article>
+                </article>
+            
         </div>
         
     <div class="grid-container feature-row">
@@ -496,7 +559,7 @@
         Gemeinsam zum Erfolg
     </p>
 
-                        <h2>Überzeugende Lösungen &ndash; erfolgreiche Kunden</h2>
+                        <h2>Überzeugende Lösungen – erfolgreiche Kunden</h2>
                     </div>
                     <div>
                         <p>Der Kunde steht immer im Zentrum. Mit unseren langjährigen Kunden pflegen wir offene und vertrauensvolle Beziehungen.</p>
@@ -507,7 +570,10 @@
     </svg></a>
                     </div>
                 </div>
-                <section class="customer-gallery" aria-label="Kundenlogos">
+                <section class="customer-gallery" aria-label="Kundenlogos"
+                    data-carousel="Karussell"
+                    data-range="Kundenlogos {start} bis {end} von {total}"
+                    data-all="Alle {total} Kundenlogos">
                     <div class="customer-logos" id="customer-logos">
                         <a href="http://www.pilatus-aircraft.com">
     <img src="/static/img/customers/pilatus.svg" alt="Pilatus Aircraft"
@@ -948,12 +1014,14 @@
                     <a href="http://www.mycontrol.aero">myControl.aero</a>
                 </nav>
                 <div class="footer-badges">
-                    <a href="https://www.berufsbildungplus.ch">
-                        <img src="/static/img/vignette-sbfi@160.png" alt="Lehrbetrieb" width="160" height="160"
+                    
+                        <a href="https://www.berufsbildungplus.ch">
+                            <img src="/static/img/vignette-sbfi@160.png" alt="Lehrbetrieb" width="160" height="160"
         srcset="/static/img/vignette-sbfi@80.png 80w, /static/img/vignette-sbfi@160.png 160w, /static/img/vignette-sbfi@240.png 240w"
         sizes="76px"
         loading="lazy">
-                    </a>
+                        </a>
+                    
                     <a href="/portrait/informationssicherheit-iso-27001/">
                         <img src="/static/img/attesta-iso-label-EN-27001-white@160.png" alt="ISO/IEC 27001:2022" width="160" height="160"
         srcset="/static/img/attesta-iso-label-EN-27001-white@80.png 80w, /static/img/attesta-iso-label-EN-27001-white@160.png 160w, /static/img/attesta-iso-label-EN-27001-white@240.png 240w"
@@ -1000,7 +1068,7 @@
 
     <script src="/static/js/what-input.min.js?h=d37c555d"></script>
     <script src="/static/js/foundation.min.js?h=507bf6ca"></script>
-    <script src="/static/js/app.js?h=9c2c835e"></script>
+    <script src="/static/js/app.js?h=c587102a"></script>
 
     <script>
          
