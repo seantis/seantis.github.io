@@ -3,6 +3,7 @@
 
 <head>
     
+    
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -73,11 +74,11 @@
     <meta property="og:title" content="Agile software development">
     <meta property="og:description" content="At the start of a project, you rarely know every feature you’ll need. We work in short development cycles and decide together what to build next.">
     
-    <meta property="og:image" content="https://www.seantis.ch/softwareentwicklung/mood@1200.jpg">
+    <meta property="og:image" content="https://www.seantis.ch/softwareentwicklung/mood-en.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="681">
-    <meta property="og:image:alt" content="A Git diagram shows how developers work on separate branches and merge their changes.">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Traditional planning fixes the scope and allows time and cost to vary. Agile planning fixes time and cost and keeps the scope flexible.">
     
         <link rel="alternate" hreflang="de-CH" href="https://www.seantis.ch/softwareentwicklung/">
         <link rel="alternate" hreflang="en-US" href="https://www.seantis.ch/en/software-development/">
@@ -90,6 +91,9 @@
 
     <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
     <link rel="stylesheet" href="/static/css/sidebar.css?h=cf08cf83">
+
+    <link rel="stylesheet" href="/static/css/iron-triangle.css?h=b63b1929">
+    <script defer src="/static/js/iron-triangle.js?h=f5b75533"></script>
 
 </head>
 
@@ -335,19 +339,74 @@
         <div class="grid-container sidebar-layout">
             
             
+            
+            
                 
-    <figure class="page-figure page-text" data-aos="fade-up">
+                
+                    
+                    
+    
+    
+    
+    <figure class="page-figure page-text iron-triangle" data-aos="fade-up">
         <div class="dotted">
-            
-                <img src="/softwareentwicklung/mood@800.jpg" alt="A Git diagram shows how developers work on separate branches and merge their changes." width="800" height="454"
-        srcset="/softwareentwicklung/mood@400.jpg 400w, /softwareentwicklung/mood@800.jpg 800w, /softwareentwicklung/mood@1440.jpg 1440w"
-        sizes="(max-width: 48em) calc(100vw - 40px), 696px"
-        loading="eager">
-            
+            <div class="triangle-chart">
+                <object class="triangle-drawing" type="image/svg+xml" data="/softwareentwicklung/mood.svg#en"
+                    width="600" height="390" role="img" aria-label="Traditional planning fixes the scope and allows time and cost to vary. Agile planning fixes time and cost and keeps the scope flexible." tabindex="-1">
+                    Traditional planning fixes the scope and allows time and cost to vary. Agile planning fixes time and cost and keeps the scope flexible.
+                </object>
+                <div class="triangle-points" role="group" aria-label="Drag or tap a corner" hidden>
+                    
+                        <button type="button" class="triangle-point" data-factor="time"
+                            aria-label="Traditional, Time" aria-pressed="false"
+                            aria-describedby="triangle-keyboard" aria-controls="triangle-example"></button>
+                    
+                        <button type="button" class="triangle-point" data-factor="cost"
+                            aria-label="Traditional, Cost" aria-pressed="false"
+                            aria-describedby="triangle-keyboard" aria-controls="triangle-example"></button>
+                    
+                        <button type="button" class="triangle-point" data-factor="agreed"
+                            aria-label="Traditional, Scope" aria-pressed="false"
+                            aria-describedby="triangle-keyboard" aria-controls="triangle-example"></button>
+                    
+                        <button type="button" class="triangle-point" data-factor="scope"
+                            aria-label="Agile, Scope" aria-pressed="false"
+                            aria-describedby="triangle-keyboard" aria-controls="triangle-example"></button>
+                    
+                </div>
+            </div>
         </div>
-        
+        <figcaption hidden>
+            <div class="triangle-heading">
+                <p class="triangle-title" id="triangle-title">Example · An extra feature</p>
+                <p class="triangle-prompt">
+                    <i class="far fa-hand-pointer" aria-hidden="true"></i>
+                    Drag or tap a corner
+                </p>
+            </div>
+            <span id="triangle-keyboard" class="show-for-sr">Move a corner with the arrow keys. Press Enter to add or remove the report. Escape restores the original plan.</span>
+            <div class="triangle-scenarios" role="group" aria-labelledby="triangle-title">
+                <button type="button" data-scenario="plan" aria-controls="triangle-example"
+                    aria-pressed="true">Original plan</button>
+                <button type="button" data-scenario="request" aria-controls="triangle-example"
+                    aria-pressed="false">+ Report</button>
+            </div>
+            <div id="triangle-example" role="status" aria-atomic="true">
+                <div class="triangle-answer" data-scenario="plan">
+                    <p class="triangle-event">We plan to add two features in the next release. Users will be able to search and export their data.</p>
+                    <p><strong>Traditional · Fixed scope</strong> We commit to both features and estimate they’ll take ten days to build.</p>
+                    <p><strong>Agile · Deadline and spending cap</strong> We agree on a ten-day cycle and a spending cap. We plan to deliver both features in that cycle.</p>
+                </div>
+                <div class="triangle-answer" data-scenario="request" hidden>
+                    <p class="triangle-event">During development, the client asks for an extra feature. The software should automatically generate a report every month.</p>
+                    <p><strong>Traditional · Scope grows</strong> We agreed on a fixed scope of two features. The report adds a third. Delivering all three takes more time and costs more.</p>
+                    <p><strong>Agile · New priorities</strong> The client puts the export on hold. We deliver search and reporting in ten days, within the agreed budget.</p>
+                </div>
+            </div>
+        </figcaption>
     </figure>
 
+                
             
             
                 
