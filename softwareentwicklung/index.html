@@ -92,7 +92,7 @@
     <script defer data-domain="seantis.ch" src="https://analytics.seantis.ch/js/script.js"></script>
     <link rel="stylesheet" href="/static/css/sidebar.css?h=cf08cf83">
 
-    <link rel="stylesheet" href="/static/css/iron-triangle.css?h=b63b1929">
+    <link rel="stylesheet" href="/static/css/iron-triangle.css?h=51dfa9f2">
     <script defer src="/static/js/iron-triangle.js?h=f5b75533"></script>
 
 </head>
@@ -389,20 +389,25 @@
             </div>
         </div>
         <figcaption hidden>
-            <div class="triangle-heading">
-                <p class="triangle-title" id="triangle-title">Beispiel · Zusätzliche Funktion</p>
+            <div class="triangle-controls">
+                <div class="triangle-scenarios" role="group" aria-label="Beispiel · Zusätzliche Funktion">
+                    <button type="button" data-scenario="plan"
+                        aria-controls="triangle-example" aria-pressed="true">
+                        <i class="far fa-file-alt" aria-hidden="true"></i>
+                        Ausgangsplan
+                    </button>
+                    <button type="button" data-scenario="request"
+                        aria-controls="triangle-example" aria-pressed="false">
+                        <i class="far fa-plus-square" aria-hidden="true"></i>
+                        Zusätzliche Funktion
+                    </button>
+                </div>
                 <p class="triangle-prompt">
                     <i class="far fa-hand-pointer" aria-hidden="true"></i>
                     Ecke ziehen oder antippen
                 </p>
             </div>
             <span id="triangle-keyboard" class="show-for-sr">Mit den Pfeiltasten verschieben. Eingabe fügt den Report hinzu oder entfernt ihn. Escape stellt den Ausgangsplan wieder her.</span>
-            <div class="triangle-scenarios" role="group" aria-labelledby="triangle-title">
-                <button type="button" data-scenario="plan" aria-controls="triangle-example"
-                    aria-pressed="true">Ausgangsplan</button>
-                <button type="button" data-scenario="request" aria-controls="triangle-example"
-                    aria-pressed="false">+ Report</button>
-            </div>
             <div id="triangle-example" role="status" aria-atomic="true">
                 <div class="triangle-answer" data-scenario="plan">
                     <p class="triangle-event">Für die nächste Version der Software planen wir eine Suchfunktion und einen Datenexport.</p>
